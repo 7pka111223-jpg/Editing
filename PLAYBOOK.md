@@ -15,7 +15,7 @@ running a GPU or desktop tool somewhere it cannot run.
 | Tool | Kind | Cloud container (this one) | Local Linux/Windows + NVIDIA GPU | macOS (Apple Silicon) |
 |---|---|---|---|---|
 | **rough-cut** | skill (ffmpeg + transcript) | ✅ needs a word-timed transcript | ✅ | ✅ |
-| **b-roll** (free-b-roll) | skill + 2 scripts | ✅ `assemble.py` verified; `stock.py` needs API keys | ✅ | ✅ |
+| **b-roll** (free-b-roll) | skill + 2 scripts | ✅ verified with no keys: ChatCut stock search → `curl` → `assemble.py`; `stock.py` needs keys (none set) | ✅ | ✅ |
 | **storyboard** | skill + review web page | ⚠️ `check`/`serve` work; launcher is macOS AppleScript; needs Deepgram key | ⚠️ same | ✅ designed for it |
 | **motion-graphics** | router skill (no code) | ✅ routes to HyperFrames/Remotion/etc. | ✅ | ✅ |
 | **rea-video** | CLI + skill, CPU | ✅ installed and verified (`rea-video decompose`) | ✅ | ✅ |
@@ -30,7 +30,8 @@ running a GPU or desktop tool somewhere it cannot run.
 to the usual package registries: `raea.io`, `huggingface.co` + its download hosts (`us.aws.cdn.hf.co`,
 `cdn-lfs.hf.co`, `cdn-lfs-us-1.hf.co`, and the Xet hosts `cas-bridge.xethub.hf.co`, `cas-server.xethub.hf.co`,
 `transfer.xethub.hf.co`), `download.pytorch.org`, `download-r2.pytorch.org`, `media.githubusercontent.com`,
-`modelscope.cn`, `www.modelscope.cn`. Its setup script runs
+`modelscope.cn`, `www.modelscope.cn`, and the stock-footage file hosts `videos.pexels.com`, `images.pexels.com`,
+`cdn.pixabay.com`. Its setup script runs
 `scripts/bootstrap.sh`. A session on the **Default** environment has none of these: if model downloads fail
 with a proxy 403, check which environment the session is on before debugging the tool. A host still missing
 shows up as `403 Forbidden (agent proxy: no rule or network setting allows this host)`; ask the user to
@@ -42,7 +43,7 @@ add exactly that host. Never work around the proxy.
 |---|---|---|
 | Deepgram | ✅ network secret for `api.deepgram.com` (saved 2026-12-06, verified: HTTP 200) | the proxy injects it; send `-H "Authorization: Token proxy-injected"`. There is no `DEEPGRAM_API_KEY` variable: set `DEEPGRAM_API_KEY=proxy-injected` for any command that checks for one |
 | Gemini (optional) | not set; the user declined for now. If wanted: network secret for `generativelanguage.googleapis.com`, header `x-goog-api-key` | run rea-video with `GEMINI_API_KEY=proxy-injected` |
-| Pexels / Unsplash / Pixabay | not set. Their auth can't be proxy-injected (raw or `Client-ID` header, or `?key=` in the URL), so the user adds them as **environment variables** in the environment's settings: `PEXELS_API_KEY`, `UNSPLASH_ACCESS_KEY`, `PIXABAY_API_KEY`. A new session picks them up. One source is enough; `stock.py` skips the others | `stock.py` reads them directly |
+| Pexels / Unsplash / Pixabay | **not set, and not needed**: b-roll uses ChatCut's stock search (§4.2). If ever added: environment variables `PEXELS_API_KEY`, `UNSPLASH_ACCESS_KEY`, `PIXABAY_API_KEY` (their auth can't be proxy-injected) | `stock.py` reads them directly |
 
 On your own machine, export the same variable names in your shell.
 
@@ -61,7 +62,7 @@ motion-graphics default the motion-graphics skill recommends.
 | Goal | First choice | Fallback / partner |
 |---|---|---|
 | Strip silences, ums, false starts, repeated takes from talking-head footage | **rough-cut** | ChatCut `clean_script` + Script edits if the project lives in ChatCut |
-| Add stock cutaways over a talking head, keep original audio | **b-roll** (`stock.py` → `assemble.py`) | ChatCut `search_stock_media` + `edit_item` |
+| Add stock cutaways over a talking head, keep original audio | **b-roll**: ChatCut `search_stock_media` → `curl` → `assemble.py` (§4.2) | `stock.py` if keys are set; ChatCut `edit_item` if the project lives in ChatCut |
 | Plan and approve motion graphics before building them | **storyboard** | a plain shot list (`storyboard.md`) if no Deepgram key |
 | Pick a tool for a title, lower third, 3D shot, explainer | **motion-graphics** (router) | builds with HyperFrames / Remotion / Three.js / raea |
 | "How was this video made? Is it AI? How do I remake it?" | **rea-video** | — |
@@ -129,7 +130,18 @@ Needs the desktop app and its MCP server on the user's machine; not possible in 
 ### 4.2 b-roll (free-b-roll) — free stock cutaways
 - **Repo:** matt-j-penny/free-b-roll · **Skill name:** `b-roll` · scripts in `.claude/skills/b-roll/scripts/`.
 - **Use when:** add stock footage / cutaways over an existing video while keeping its audio.
-- **Find footage** (keys: `PIXABAY_API_KEY`, `PEXELS_API_KEY`, `UNSPLASH_ACCESS_KEY`; sources without a key are skipped):
+- **Find footage: default route, no keys** (no stock keys are configured; verified 2026-12-06):
+  1. `mcp__chatcut__search_stock_media` with `kind:"video"`, a visual `query`, `orientation` matching the
+     edit, `platforms:"pexels,pixabay"`. ChatCut searches with its own keys.
+  2. Pick from title/tags/`durationSeconds`, then download a `downloadCandidates[].url` no larger than the
+     edit (e.g. 1920×1080 for a 1080p edit, not the 4K default `downloadUrl`):
+     `curl -sL -o broll/<id>.mp4 "<url>"`. Allowed hosts: `videos.pexels.com`, `images.pexels.com`,
+     `cdn.pixabay.com`. Unsplash's image host is not allowed (photos only anyway).
+  3. Append `author`, `license`, `pageUrl` to `broll/SOURCES.md` yourself (stock.py did this; ChatCut doesn't).
+  4. Check each clip before placing it: `cropdetect` for baked-in black bars (a Pixabay test clip had
+     them), and look at a frame.
+- **Find footage with your own keys** (`PIXABAY_API_KEY`, `PEXELS_API_KEY`, `UNSPLASH_ACCESS_KEY` as env
+  vars; sources without a key are skipped; skip this route when none is set):
   ```bash
   python3 .claude/skills/b-roll/scripts/stock.py search "drone shot of a city at night" --type video --n 6
   python3 .claude/skills/b-roll/scripts/stock.py get pexels:123456 --out-dir broll/   # appends credit to broll/SOURCES.md

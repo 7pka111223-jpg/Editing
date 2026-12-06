@@ -18,6 +18,8 @@ This repository is a video-editing workspace with a pinned toolkit of 11 upstrea
 ## Overrides for the ContentAgent skills (rough-cut, b-roll, storyboard, motion-graphics)
 These instructions take precedence over their `references/before-you-start.md`:
 - Skip step 1 (the `~/.contentagent/scripts/update.sh` update check): there is no ContentAgent install.
+- b-roll: no stock API keys are set, so skip `stock.py`. Find clips with ChatCut `search_stock_media`, download
+  them with `curl` into `broll/`, credit them in `broll/SOURCES.md`, then run the skill's `assemble.py` (PLAYBOOK §4.2).
 - Content OS is not available: work in standalone mode (`references/standalone.md`) without asking to
   connect it each time. If no Video Manifest exists, ask for the style or proceed with neutral defaults.
 
