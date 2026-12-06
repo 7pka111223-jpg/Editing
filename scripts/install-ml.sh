@@ -48,10 +48,10 @@ install_acestep() {
   if [ "$GPU" = 1 ]; then
     # Upstream's own path: its lockfile pins the CUDA 12.8 wheels.
     (cd "$src" && uv sync)
-    ln -sfn "$src/.venv" "$venv"
+    rm -rf "$venv"; ln -s "$src/.venv" "$venv"   # rm: ln into an old CPU venv dir would nest the link
   else
     # CPU: same torch version as upstream pins, CPU build; nano-vllm comes from the repo's own folder.
-    uv venv -q -p 3.12 "$venv"
+    uv venv -q --clear -p 3.12 "$venv"
     ov="$(mktemp)"
     printf 'torch==2.10.0+cpu\ntorchvision==0.25.0+cpu\ntorchaudio==2.10.0+cpu\n' > "$ov"
     VIRTUAL_ENV="$venv" uv pip install -q --no-sources --override "$ov" \

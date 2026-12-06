@@ -8,3 +8,5 @@ Video-editing workspace for Claude Code, with 11 open-source tools installed and
   `~/.claude/skills` for every project on your machine.
 - `.claude/skills/`: agent skills from those repos, committed so they load in every session.
 - `scripts/matte.py`: CPU background removal for people (RobustVideoMatting, ONNX).
+- `scripts/install-ml.sh mmaudio|acestep`: on-demand installs of the two audio models (CUDA or CPU PyTorch).
+- `scripts/music.py`: a music bed from a text prompt with ACE-Step (GPU, or CPU with ~14 GB RAM).

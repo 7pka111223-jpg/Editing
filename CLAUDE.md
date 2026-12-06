@@ -10,7 +10,9 @@ This repository is a video-editing workspace with a pinned toolkit of 11 upstrea
   if `vendor/` is missing, run `scripts/bootstrap.sh`.
 - `rea-video` and (in cloud sessions) `raea` are on PATH via the hook; otherwise use
   `vendor/.venvs/rea-video/bin/rea-video` and `~/.local/bin/raea`.
-- MMAudio and ACE-Step are installed on demand: `scripts/install-ml.sh mmaudio|acestep`.
+- MMAudio and ACE-Step are installed on demand: `scripts/install-ml.sh mmaudio|acestep`. Both run on CPU here,
+  slowly (PLAYBOOK §4.8–4.9). Wrapper scripts: `scripts/matte.py` (background removal), `scripts/music.py`
+  (music bed; needs ~14 GB RAM on CPU).
 - Skills in `.claude/skills/`: rough-cut, b-roll, storyboard, motion-graphics, rea-video, raea, openscreen-*.
 
 ## Overrides for the ContentAgent skills (rough-cut, b-roll, storyboard, motion-graphics)

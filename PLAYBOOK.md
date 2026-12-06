@@ -22,7 +22,7 @@ running a GPU or desktop tool somewhere it cannot run.
 | **raea** | GPU render engine + skill | ✅ **CPU via software Vulkan** (installed by the hook, verified, ~32 ms/frame at 720p) | ✅ (Vulkan driver) | ✅ best supported |
 | **RobustVideoMatting** | model | ✅ **CPU via `scripts/matte.py`** (ONNX, verified) | ✅ PyTorch/CUDA, real-time | ✅ CoreML / CPU |
 | **MMAudio** | model (video → sound) | ✅ **CPU, slow**: `small_16k` verified, ~2.5 min per ≤8 s clip (mostly model load) | ✅ ~6 GB VRAM | ⚠️ untested upstream |
-| **ACE-Step 1.5** | model (text → music) | ❌ weights on huggingface.co (blocked), CPU impractical | ✅ ≥4 GB VRAM | ✅ MLX scripts |
+| **ACE-Step 1.5** | model (text → music) | ✅ **CPU via `scripts/music.py`** (verified: ~47 s per 10–12 s clip + ~15–45 s load; peaks ~13.5 GB RAM) | ✅ ≥4 GB VRAM | ✅ MLX scripts |
 | **OpenScreen** | desktop app + MCP + 7 skills | ❌ needs a display and the installed app | ✅ (Linux: X11/PipeWire) | ✅ |
 | **gaze-correction-cam** | live webcam tool | ❌ webcam only, no file input | ⚠️ Python source only | ✅ prebuilt app |
 
@@ -57,8 +57,8 @@ motion-graphics default the motion-graphics skill recommends.
 | "How was this video made? Is it AI? How do I remake it?" | **rea-video** | — |
 | Split a video's audio into voice / music / effects stems | **rea-video** `stems` | ACE-Step track separation (GPU) |
 | Remove / replace the background behind a person (no green screen) | **RobustVideoMatting** via `scripts/matte.py` | ChatCut segmentation effects |
-| Generate synced sound effects / foley for a silent or AI clip | **MMAudio** (GPU) | ChatCut `submit_sound`; raea `raea make sao` |
-| Generate a music bed, cover, or stems; get BPM/key of a track | **ACE-Step 1.5** (GPU) | ChatCut `submit_music`, library music |
+| Generate synced sound effects / foley for a silent or AI clip | **MMAudio** (GPU; CPU works, ~2.5 min per clip) | ChatCut `submit_sound`; raea `raea make sao` |
+| Generate a music bed, cover, or stems; get BPM/key of a track | **ACE-Step 1.5** (`scripts/music.py` for beds; GPU for covers, stems, long tracks) | ChatCut `submit_music`, library music |
 | Code-rendered video, motion graphics, 3D scenes, games on GPU | **raea** | HyperFrames, Remotion |
 | Screen-recording demo of an app, auto zooms, cursor polish, PR video | **OpenScreen** (`openscreen-demo`) | raea / HyperFrames UI mock-ups |
 | Fix eye contact (speaker reading a script) | **gaze-correction-cam**, only live during recording | see §4.11 for what it cannot do |
@@ -76,7 +76,7 @@ motion-graphics default the motion-graphics skill recommends.
 3. **storyboard** (optional): one still per planned graphic, Accept / Revise / New idea, before building.
 4. **motion-graphics** → build the accepted graphics (alpha MOV when over footage).
 5. **b-roll**: shot list from what is *said*, `stock.py search` → `get` → `assemble.py`.
-6. **ACE-Step** or library music under the voice; **MMAudio** for foley on silent b-roll (GPU only).
+6. **ACE-Step** or library music under the voice; **MMAudio** for foley on silent b-roll (slow on CPU).
 7. Check frames before, during and after every cut and cutaway; check audio sync. Never overwrite the source.
 
 ### B. Reference video → remake
@@ -249,9 +249,25 @@ Needs the desktop app and its MCP server on the user's machine; not possible in 
 - **Repo:** ACE-Music/ACE-Step-1.5 (MIT; responsible-use disclaimer in README).
 - **Use when:** original music beds (10 s–10 min), covers, repaint a section, vocal → accompaniment,
   stems, BPM/key/caption extraction, LoRA on a few songs for a channel's sound.
-- **Install (Python 3.11–3.12, uv):**
+- **Install:** `scripts/install-ml.sh acestep` (needs `uv`; venv `vendor/.venvs/acestep`, Python 3.12;
+  GPU → upstream's own `uv sync` with CUDA 12.8 wheels, CPU → the same pinned torch 2.10 as a CPU build, ~10 s).
+- **Music bed, one command (GPU or CPU):**
   ```bash
-  cd vendor/ACE-Step-1.5 && uv sync
+  vendor/.venvs/acestep/bin/python scripts/music.py "calm lo-fi hip hop, soft piano, vinyl crackle" \
+      --duration 30 --bpm 80 --out music/bed.wav        # add --seed N to repeat a result
+  ```
+  Turbo DiT only, no language model (`thinking=False`). Output: 48 kHz stereo WAV, about -18 to -20 LUFS.
+  Verified on CPU in the cloud container (4 cores, 15 GB): 10 s clip in 46 s, 12 s in 47 s, plus 12–45 s
+  model load. First run downloads ~10 GB into `vendor/ACE-Step-1.5/checkpoints` (from Hugging Face, falling
+  back to ModelScope; ~35 min at the container's speed), including a 1.7B LM this path never loads.
+  - **Memory:** on CPU the DiT loads in float32 and the process peaks at ~13.5 GB. Upstream's default VAE
+    decode chunk was OOM-killed in a 15 GB container (exit 137); `music.py` sets
+    `ACESTEP_VAE_DECODE_CHUNK_SIZE=32` on CPU, which fixed it. Below ~16 GB RAM, expect failure.
+  - **Silent tail:** both CPU test clips ended in silence (1.8 s of 10 s, 2.5 s of 12 s). Ask for ~25% more
+    than the edit needs and trim, or loop/crossfade. Check with
+    `ffmpeg -i bed.wav -af silencedetect=n=-50dB:d=0.5 -f null -`.
+- **Full app (GPU recommended), from `vendor/ACE-Step-1.5`:**
+  ```bash
   uv run acestep          # Gradio UI on :7860 (models auto-download)
   uv run acestep-api      # REST on :8001: POST /release_task → POST /query_result → GET /v1/audio?path=
   ```
