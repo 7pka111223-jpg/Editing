@@ -22,6 +22,7 @@ const F=M.footage({dir:'../work/fx/png',fps:FPS,n:NF});
 F.idx=t=>clamp(Math.round(t*FPS),0,NF-1)+1;
 F.src=t=>`../work/fx/png/f_${String(F.idx(t)).padStart(5,'0')}.png`;
 const sp=(t,t0,s=M.MORPH)=>S(t-t0,s[0],s[1]);
+const PST={sc:1,filter:'none',svg:0};   // plate camera state, read by occluder()
 // calm overlay in/out: fade + rise 50->0 + blur 8->0 over 0.35 s; exit 0.3 s fade + 20 px lift
 const calm=(el,t,tin,tout,dy0=50)=>{
   const a=eo((t-tin)/0.35), b=tout==null?0:eo((t-tout)/0.3), o=a*(1-b);
@@ -58,6 +59,7 @@ function plate(){
     A.style.transform=sc!==1?`scale(${sc.toFixed(4)})`:'none';
     const f=[]; if(blur>0.05) f.push(`blur(${blur.toFixed(2)}px)`); if(bright>1.002) f.push(`brightness(${bright.toFixed(3)})`);
     A.style.filter=f.length?f.join(' '):'none';
+    PST.sc=sc; PST.filter=A.style.filter; PST.svg=svgBlur;
     strip.style.transform=x?`translateX(${x.toFixed(2)}px)`:'none';
     if(svgBlur>0.05){fbg.setAttribute('stdDeviation',svgBlur.toFixed(2)); strip.style.filter='url(#fb)';}
     else if(svgBlur===-1) strip.style.filter='url(#fw)';
@@ -65,11 +67,28 @@ function plate(){
   };
 }
 
+
+/* ---------- rotoscope: the speaker (RVM matte) drawn over the graphics where they cross a head ---------- */
+// cut-outs only for the hook, where the title and stamp overlap people (measured, frames 7-79)
+const CUT=n=>n>=1&&n<=84;
+function occluder(){
+  const L=M.layer(35);
+  const I=mk('img','position:absolute;left:0;top:0;width:1080px;height:1920px;transform-origin:50% 42%',L);
+  return t=>{
+    const n=F.idx(t);
+    if(!CUT(n)||PST.svg!==0||t>=C1){L.style.display='none';return;}
+    L.style.display='';
+    M.setSrc(I,`../work/fx/cut/c_${String(n).padStart(5,'0')}.png`);
+    I.style.transform=PST.sc!==1?`scale(${PST.sc.toFixed(4)})`:'none';
+    I.style.filter=PST.filter;
+  };
+}
+
 /* ---------- hook: viewfinder + REC, title panel, NO CAMERAS stamp ---------- */
 const HAND=44.5/30,   // between frames 44 and 45 so the motion blur never blends the two labels
       SAY_NO=1.76;
 function viewfinder(){
-  const L=M.layer(20), pd=56, br=96, bw=7;
+  const L=M.layer(36), pd=56, br=96, bw=7;
   for(const [x,y] of [[0,0],[1,0],[0,1],[1,1]]) mk('div',`position:absolute;${x?'right':'left'}:${pd}px;${y?'bottom':'top'}:${pd}px;width:${br}px;height:${br}px;border:${bw}px solid #fff;${x?'border-left':'border-right'}:0;${y?'border-top':'border-bottom'}:0;filter:drop-shadow(0 1px 3px rgba(0,0,0,.35))`,L);
   const rec=mk('div',`position:absolute;left:${pd+30}px;top:${pd+34}px;display:flex;align-items:center;gap:14px;font:700 34px 'JetBrains Mono';color:#fff;background:rgba(10,10,10,.78);padding:8px 14px 8px 12px`,L);
   const dot=mk('i','display:block;width:20px;height:20px;background:#E10600',rec), tx=mk('span','',rec);
@@ -152,6 +171,8 @@ function coachTag(){
 
 /* ---------- CTA: DM card types LADIES, sends on "الـDM", typing dots on "وهنبعتلك" ---------- */
 const DM_IN=18.85, TYPE0=19.60, TYPE1=19.95, SEND=20.20, REPLY=20.55;
+// leaves before her head reaches the card (contact at 21.6 s as she steps toward the lens; a matte there grabs the post behind her)
+const DM_OUT=21.40;
 function dmCard(){
   const L=M.layer(30);
   const card=mk('div',`position:absolute;left:130px;top:44px;width:820px;height:330px;background:#F4F4F4;border-radius:4px;box-shadow:0 18px 50px -12px rgba(10,10,10,.45);overflow:hidden`,L);
@@ -169,7 +190,7 @@ function dmCard(){
   const btn=mk('div',`display:flex;align-items:center;gap:12px;background:#E10600;color:#fff;font:700 28px/1 Inter;letter-spacing:.06em;padding:15px 20px;flex:none`,field,`SEND ${M.icon('send',30,'#fff',2.6)}`);
   const pr=M.track(0,[[SEND-0.06,1,[45,1]],[SEND+0.06,0,M.FAST]]);
   return t=>{
-    if(!calm(L,t,DM_IN,null)) return;
+    if(!calm(L,t,DM_IN,DM_OUT)) return;
     const W='LADIES', n=t<SEND?clamp(Math.floor((t-TYPE0)/((TYPE1-TYPE0)/W.length))+1,0,W.length):0;
     M.setText(txt,W.slice(0,n)); ph.style.display=n===0?'':'none';
     caret.style.opacity=(n>0&&n<W.length)||Math.floor(t*2.5)%2===0?1:0; caret.style.display=n===0&&t>SEND?'none':'';
@@ -211,7 +232,7 @@ function captions(){
 const _settle=window.settle; window.settle=async()=>{await document.fonts.ready; await _settle();};
 M.reel({W:1080,H:1920,T:LEN,bg:'#000',fx:()=>{
   mk('div','',document.getElementById('stage'),`<div id="preload"><span style="font:900 40px Cairo">عربي ABC</span><span style="font:400 40px 'Bebas Neue'">ABC</span><span style="font:700 40px 'JetBrains Mono'">01</span><span style="font:700 40px Inter">Ab</span></div>`);
-  const fs=[plate(),viewfinder(),hookTitle(),stamp(),panel(),coachTag(),dmCard(),flash(),captions()];
+  const fs=[plate(),viewfinder(),hookTitle(),stamp(),panel(),coachTag(),dmCard(),occluder(),flash(),captions()];
   return fs.map(f=>t=>f(t+OFF));
 }});
 </script>

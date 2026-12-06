@@ -36,7 +36,7 @@ def main():
     ap.add_argument("--device", default="auto", help="auto | cuda | cpu | mps")
     a = ap.parse_args()
 
-    out = Path(a.out)
+    out = Path(a.out).resolve()   # resolve before os.chdir(SRC) below, or a relative --out is lost after generation
     if out.exists():
         ap.error(f"{out} exists; refusing to overwrite")
     out.parent.mkdir(parents=True, exist_ok=True)

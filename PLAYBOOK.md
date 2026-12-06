@@ -297,6 +297,8 @@ Needs the desktop app and its MCP server on the user's machine; not possible in 
   - **Memory:** on CPU the DiT loads in float32 and the process peaks at ~13.5 GB. Upstream's default VAE
     decode chunk was OOM-killed in a 15 GB container (exit 137); `music.py` sets
     `ACESTEP_VAE_DECODE_CHUNK_SIZE=32` on CPU, which fixed it. Below ~16 GB RAM, expect failure.
+    Run nothing else heavy alongside it: a Playwright/Chromium render at the same time got it OOM-killed in
+    the decode step, after ~9 min of generation, with nothing written.
   - **Silent tail:** both CPU test clips ended in silence (1.8 s of 10 s, 2.5 s of 12 s). Ask for ~25% more
     than the edit needs and trim, or loop/crossfade. Check with
     `ffmpeg -i bed.wav -af silencedetect=n=-50dB:d=0.5 -f null -`.
