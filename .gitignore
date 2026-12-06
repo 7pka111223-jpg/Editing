@@ -2,3 +2,19 @@
 /vendor/
 __pycache__/
 .env
+
+# Video projects: keep sources and scripts, never media or render intermediates
+/projects/*/motion/work/
+/projects/*/motion/out/
+/projects/*/motion/dist/
+/projects/*/motion/clips/
+/projects/*/motion/fonts/
+/projects/*/motion/sfxlib/**/*.mp3
+/projects/*/motion/sfx/*.wav
+/projects/*/motion/node_modules/
+*.mp4
+*.mov
+*.mkv
+*.wav
+*.mp3
+/projects/*/motion/storyboard/*.png

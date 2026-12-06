@@ -1,0 +1,74 @@
+{
+ "revwhoosh": {
+  "dur": 0.662,
+  "peak": 0.131,
+  "onset": 0.066,
+  "rms_peak_t": 0.465
+ },
+ "boom": {
+  "dur": 1.998,
+  "peak": 0.89,
+  "onset": 0,
+  "rms_peak_t": 0.285
+ },
+ "hit": {
+  "dur": 0.447,
+  "peak": 0.972,
+  "onset": 0,
+  "rms_peak_t": 0.015
+ },
+ "shutter": {
+  "dur": 0.295,
+  "peak": 0.778,
+  "onset": 0.006,
+  "rms_peak_t": 0.105
+ },
+ "shutter2": {
+  "dur": 0.74,
+  "peak": 0.945,
+  "onset": 0.226,
+  "rms_peak_t": 0.375
+ },
+ "whoosh": {
+  "dur": 0.8,
+  "peak": 0.565,
+  "onset": 0.146,
+  "rms_peak_t": 0.195
+ },
+ "tick": {
+  "dur": 2.0,
+  "peak": 0.516,
+  "onset": 0.006,
+  "rms_peak_t": 1.02
+ },
+ "riser": {
+  "dur": 2.0,
+  "peak": 0.97,
+  "onset": 0.526,
+  "rms_peak_t": 1.965
+ },
+ "deepwhoosh": {
+  "dur": 3.156,
+  "peak": 0.806,
+  "onset": 0.266,
+  "rms_peak_t": 0.63
+ },
+ "swipe": {
+  "dur": 0.448,
+  "peak": 0.971,
+  "onset": 0.016,
+  "rms_peak_t": 0.045
+ },
+ "ping": {
+  "dur": 1.895,
+  "peak": 0.916,
+  "onset": 0.046,
+  "rms_peak_t": 0.225
+ },
+ "impact": {
+  "dur": 2.624,
+  "peak": 1.013,
+  "onset": 0.296,
+  "rms_peak_t": 0.75
+ }
+}

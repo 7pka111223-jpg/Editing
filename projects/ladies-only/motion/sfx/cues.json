@@ -1,0 +1,107 @@
+[
+ {
+  "file": "revwhoosh",
+  "label": "reverse whoosh into the zoom landing",
+  "cue": 0.78,
+  "starts_at": 0.315,
+  "peak_dbfs": -15
+ },
+ {
+  "file": "boom",
+  "label": "boom on the hook title",
+  "cue": 0.8,
+  "starts_at": 0.8,
+  "peak_dbfs": -12
+ },
+ {
+  "file": "hit",
+  "label": "NO CAMERAS stamp slam",
+  "cue": 1.76,
+  "starts_at": 1.76,
+  "peak_dbfs": -10
+ },
+ {
+  "file": "shutter2",
+  "label": "shutter on the flash cut",
+  "cue": 2.603,
+  "starts_at": 2.527,
+  "peak_dbfs": -12
+ },
+ {
+  "file": "whoosh",
+  "label": "whoosh on the flash cut",
+  "cue": 2.633,
+  "starts_at": 2.438,
+  "peak_dbfs": -16
+ },
+ {
+  "file": "whoosh",
+  "label": "row: NO GUYS",
+  "cue": 4.48,
+  "starts_at": 4.285,
+  "peak_dbfs": -18
+ },
+ {
+  "file": "whoosh",
+  "label": "row: NO CAMERAS",
+  "cue": 5.28,
+  "starts_at": 5.085,
+  "peak_dbfs": -18
+ },
+ {
+  "file": "whoosh",
+  "label": "row: NO ONE WATCHING",
+  "cue": 6.4,
+  "starts_at": 6.205,
+  "peak_dbfs": -18
+ },
+ {
+  "file": "tick",
+  "label": "timer lands (60:00)",
+  "cue": 7.04,
+  "starts_at": 7.034,
+  "peak_dbfs": -16
+ },
+ {
+  "file": "tick",
+  "label": "timer ticks (59:59)",
+  "cue": 8.04,
+  "starts_at": 8.034,
+  "peak_dbfs": -19
+ },
+ {
+  "file": "riser",
+  "label": "riser into transition 2",
+  "cue": 9.833,
+  "starts_at": 8.668,
+  "peak_dbfs": -19
+ },
+ {
+  "file": "deepwhoosh",
+  "label": "deep whoosh on the blur-through",
+  "cue": 9.833,
+  "starts_at": 9.343,
+  "peak_dbfs": -15
+ },
+ {
+  "file": "hit",
+  "label": "FEMALE COACH tag",
+  "cue": 16.3,
+  "starts_at": 16.3,
+  "peak_dbfs": -14
+ },
+ {
+  "file": "swipe",
+  "label": "whip pan into the CTA",
+  "cue": 17.567,
+  "starts_at": 17.522,
+  "peak_dbfs": -13
+ },
+ {
+  "file": "ping",
+  "label": "DM sent",
+  "cue": 20.2,
+  "starts_at": 20.154,
+  "peak_dbfs": -15
+ }
+]

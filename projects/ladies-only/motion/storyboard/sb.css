@@ -1,0 +1,34 @@
+@font-face{font-family:'Bebas Neue';src:url(/root/.claude/skills/synced/51c5d08a-114f-47b5-af39-c7133f4e7b01_03e591c6-6b9f-44ba-8d69-4511e557f9ad/t1motion/engine/fonts/BebasNeue.woff2)}
+@font-face{font-family:Inter;src:url(/root/.claude/skills/synced/51c5d08a-114f-47b5-af39-c7133f4e7b01_03e591c6-6b9f-44ba-8d69-4511e557f9ad/t1motion/engine/fonts/Inter-Variable.woff2);font-weight:100 900}
+@font-face{font-family:'JetBrains Mono';src:url(/root/.claude/skills/synced/51c5d08a-114f-47b5-af39-c7133f4e7b01_03e591c6-6b9f-44ba-8d69-4511e557f9ad/t1motion/engine/fonts/JetBrainsMono-Variable.woff2);font-weight:100 900}
+@font-face{font-family:Cairo;font-weight:900;src:url(../fonts/package/files/cairo-arabic-900-normal.woff2);unicode-range:U+0600-06FF,U+0750-077F,U+FB50-FDFF,U+FE70-FEFC,U+200C-200E}
+@font-face{font-family:Cairo;font-weight:900;src:url(../fonts/package/files/cairo-latin-900-normal.woff2);unicode-range:U+0000-00FF}
+body{margin:0;background:#F4F4F4;font-family:Inter;color:#0A0A0A;padding:40px;width:1960px}
+h1{font:400 64px 'Bebas Neue';margin:0}.sub{font:600 18px Inter;color:#525252;margin:4px 0 28px}
+.grid{display:grid;grid-template-columns:repeat(5,360px);gap:36px 30px}
+.frame{position:relative;width:360px;height:640px;overflow:hidden;background:#000}.frame img{width:360px;height:640px;display:block}
+.mono{font-family:'JetBrains Mono';font-weight:700}
+.meta{padding:10px 2px}.t{font-size:13px;color:#E10600}.n{font:400 26px 'Bebas Neue';margin:2px 0}.d{font-size:13px;line-height:1.35;color:#262626}.s{font-size:11px;color:#737373;margin-top:6px}
+.vf{position:absolute;inset:14px;border:0;background:
+ linear-gradient(#fff,#fff) top left/22px 3px no-repeat,linear-gradient(#fff,#fff) top left/3px 22px no-repeat,
+ linear-gradient(#fff,#fff) top right/22px 3px no-repeat,linear-gradient(#fff,#fff) top right/3px 22px no-repeat,
+ linear-gradient(#fff,#fff) bottom left/22px 3px no-repeat,linear-gradient(#fff,#fff) bottom left/3px 22px no-repeat,
+ linear-gradient(#fff,#fff) bottom right/22px 3px no-repeat,linear-gradient(#fff,#fff) bottom right/3px 22px no-repeat}
+.rec{position:absolute;top:26px;left:28px;color:#fff;font-size:12px;background:rgba(10,10,10,.75);padding:3px 6px}.rec i{display:inline-block;width:8px;height:8px;background:#E10600;margin-right:6px}
+.rec.off i{background:#737373}
+.hook{position:absolute;top:58px;left:0;right:0;text-align:center}.kick{display:inline-block;background:#E10600;color:#fff;font:400 18px 'Bebas Neue';padding:2px 8px;letter-spacing:.04em}
+.big{font:400 48px/0.95 'Bebas Neue';color:#fff;text-shadow:0 2px 12px rgba(0,0,0,.45);margin-top:6px}
+.stamp{position:absolute;top:70px;left:50%;transform:translateX(-50%) rotate(-6deg);border:4px solid #E10600;background:rgba(10,10,10,.9);color:#fff;font:400 46px/0.9 'Bebas Neue';padding:8px 14px;text-align:center}
+.flash{position:absolute;inset:0;background:rgba(255,255,255,.72)}
+.panel{position:absolute;top:36px;left:50%;transform:translateX(-50%);background:rgba(10,10,10,.9);padding:10px 14px;min-width:210px;border-left:4px solid #E10600}
+.row{font:400 26px 'Bebas Neue';color:#fff;letter-spacing:.02em;line-height:1.25}.row b{color:#E10600;font-weight:400;margin-right:10px}
+.timer{font-size:46px;color:#fff;text-align:center}.lbl{font:700 11px Inter;letter-spacing:.06em;color:#fff;text-align:center;margin-top:2px}
+.bar{height:12px;background:#262626;margin-top:8px}.bar i{display:block;height:12px;width:72%;background:#E10600}
+.tag{position:absolute;top:70px;right:22px;background:#E10600;color:#fff;font:400 30px 'Bebas Neue';padding:4px 10px}
+.dm{position:absolute;top:34px;left:50%;transform:translateX(-50%);width:250px;background:#F4F4F4;border-radius:4px;padding:10px 12px}
+.dmh{font-size:10px;color:#737373}.dmb{font:400 34px 'Bebas Neue';margin:4px 0}.caret{display:inline-block;width:2px;height:26px;background:#E10600;margin-left:3px;vertical-align:-3px}
+.send{position:absolute;right:10px;bottom:10px;background:#E10600;color:#fff;font:700 10px Inter;letter-spacing:.06em;padding:4px 8px}
+.cap{position:absolute;left:0;right:0;top:450px;text-align:center;direction:rtl}
+.cap span{display:inline-block;margin:0 4px;padding:0 5px;color:#fff;text-shadow:0 2px 8px rgba(0,0,0,.6);border-radius:1px}
+.cap .ar{font:900 26px Cairo}.cap .en{font:400 32px 'Bebas Neue';text-transform:uppercase;unicode-bidi:isolate}
+.cap .act{background:#E10600;text-shadow:none}
