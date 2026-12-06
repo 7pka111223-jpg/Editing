@@ -8,8 +8,8 @@ Source: the "TripleOneBars Design System" section of the `t1motion` skill (synce
 `anthropic-skills:t1motion`). Machine-readable: [`tokens.json`](tokens.json); CSS: [`tokens.css`](tokens.css);
 fonts: [`fonts/`](fonts/) (OFL 1.1, see `fonts/OFL.txt`).
 
-> **Static vs motion type.** The carousel skill (`t1carousel`, static 1080×1350 posts) sets headlines in
-> **Anton**. Motion uses **Bebas Neue**, as below. Don't mix them inside one video.
+> **One headline font everywhere.** Carousels use **Bebas Neue** too (decided 2026-12-06; the `t1carousel`
+> skill used Anton before). Anton is no longer a brand font.
 
 ## Colour
 
