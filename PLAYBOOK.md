@@ -36,6 +36,16 @@ with a proxy 403, check which environment the session is on before debugging the
 shows up as `403 Forbidden (agent proxy: no rule or network setting allows this host)`; ask the user to
 add exactly that host. Never work around the proxy.
 
+**API keys on the "Editing" environment.** Never ask the user to paste a key into chat.
+
+| Key | How it is supplied | How to use it in a cloud session |
+|---|---|---|
+| Deepgram | ✅ network secret for `api.deepgram.com` (saved 2026-12-06, verified: HTTP 200) | the proxy injects it; send `-H "Authorization: Token proxy-injected"`. There is no `DEEPGRAM_API_KEY` variable: set `DEEPGRAM_API_KEY=proxy-injected` for any command that checks for one |
+| Gemini (optional) | not set; the user declined for now. If wanted: network secret for `generativelanguage.googleapis.com`, header `x-goog-api-key` | run rea-video with `GEMINI_API_KEY=proxy-injected` |
+| Pexels / Unsplash / Pixabay | not set. Their auth can't be proxy-injected (raw or `Client-ID` header, or `?key=` in the URL), so the user adds them as **environment variables** in the environment's settings: `PEXELS_API_KEY`, `UNSPLASH_ACCESS_KEY`, `PIXABAY_API_KEY`. A new session picks them up. One source is enough; `stock.py` skips the others | `stock.py` reads them directly |
+
+On your own machine, export the same variable names in your shell.
+
 There is **no GPU** in cloud containers. Software Vulkan (Mesa lavapipe) makes raea work; PyTorch models run
 on CPU-only wheels (`scripts/install-ml.sh`).
 
