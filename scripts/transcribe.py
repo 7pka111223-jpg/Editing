@@ -22,7 +22,12 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 MODELS = {
-    # Egyptian Arabic + English code-switching fine-tune of large-v3-turbo (MIT), converted by install-ml.sh asr.
+    # Whisper large-v3 (MIT): lowest word error of the licensed local models in our Egyptian test, but it
+    # tidies speech (drops stutters, fillers, sometimes the last seconds) and runs ~1.7x real time on CPU.
+    "large": "large-v3",
+    # Default. Egyptian Arabic + English code-switching fine-tune of large-v3-turbo (MIT), ~0.55x real time
+    # on CPU. Verbatim (keeps stutters and fillers, which rough-cut needs), English words in Latin script,
+    # numbers as digits (which captions need).
     "egy": ROOT / "vendor" / "models" / "asr" / "egy-codeswitch-turbo-ct2",
 }
 DEFAULT_MODEL = "egy"
@@ -34,6 +39,19 @@ def srt_time(t):
     m, ms = divmod(ms, 60000)
     s, ms = divmod(ms, 1000)
     return f"{h:02d}:{m:02d}:{s:02d},{ms:03d}"
+
+
+def merge_article(words):
+    """Join a bare Arabic article to the Latin word after it: 'ال' + 'experiments' -> 'الـexperiments'."""
+    out = []
+    for w in words:
+        prev = out[-1] if out else None
+        if prev and prev["word"] in ("ال", "الـ") and w["word"][:1].isascii() and w["word"][:1].isalpha():
+            prev.update(word="الـ" + w["word"], punctuated_word="الـ" + w["punctuated_word"], end=w["end"],
+                        confidence=min(prev["confidence"], w["confidence"]))
+        else:
+            out.append(dict(w))
+    return out
 
 
 def caption_cues(words, max_words=7, max_secs=3.5):
@@ -66,7 +84,7 @@ def main():
             ap.error(f"{p} exists; refusing to overwrite")
 
     model = str(MODELS.get(a.model, a.model))
-    if a.model in MODELS and not Path(model).exists():
+    if a.model == "egy" and not Path(model).exists():
         sys.exit(f"model '{a.model}' is not installed: run scripts/install-ml.sh asr")
 
     from faster_whisper import WhisperModel
@@ -91,6 +109,7 @@ def main():
                 words.append({"word": tok.strip(".,!?؟،؛:\"'"), "punctuated_word": tok,
                               "start": round(w.start, 3), "end": round(w.end, 3),
                               "confidence": round(w.probability, 3)})
+    words = merge_article(words)
     took = time.time() - t0
 
     out = {"metadata": {"model": model, "language": info.language, "duration": round(info.duration, 3),

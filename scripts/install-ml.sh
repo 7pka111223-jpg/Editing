@@ -3,11 +3,13 @@
 #
 #   scripts/install-ml.sh mmaudio    MMAudio (video -> synced sound), Python 3, ~3 min build
 #   scripts/install-ml.sh acestep    ACE-Step 1.5 (music), Python 3.12 via uv, ~10 s
+#   scripts/install-ml.sh asr        speech-to-text for Egyptian Arabic: Whisper large-v3 + an Egyptian/English
+#                                    code-switching model (faster-whisper), ~4 GB of weights, a few minutes
 #   scripts/install-ml.sh all
 #
 # Picks the PyTorch build for the machine: CUDA wheels when `nvidia-smi` works, CPU-only wheels
 # otherwise (a fraction of the size; the default Linux wheels bundle ~3 GB of CUDA).
-# Model weights are NOT downloaded here: each tool fetches them on first run (MMAudio into
+# Model weights are NOT downloaded here, except for asr: each tool fetches them on first run (MMAudio into
 # vendor/MMAudio/{weights,ext_weights}, ACE-Step into vendor/ACE-Step-1.5/checkpoints), from GitHub
 # Releases and Hugging Face. Run scripts/bootstrap.sh first so vendor/ exists.
 set -euo pipefail
@@ -64,11 +66,43 @@ install_acestep() {
   echo "acestep: installed (GPU=$GPU) -> $venv"
 }
 
+install_asr() {
+  local venv="$V/.venvs/asr" models="$V/models/asr" stamp cs
+  stamp="$venv/.installed.sha256"; cs="$models/egy-codeswitch-turbo-ct2"
+  if stamp_ok "$stamp" && [ -f "$cs/model.bin" ]; then echo "asr: already installed"; return; fi
+  rm -f "$stamp"
+  python3 -m venv "$venv"
+  "$venv/bin/python" -m pip install -q --upgrade pip
+  # av<19: PyAV 19 dropped an argument faster-whisper 1.2 still passes (TypeError: metadata_errors).
+  "$venv/bin/python" -m pip install -q faster-whisper "av<19" huggingface_hub
+  # 1) Whisper large-v3 (MIT), already in CTranslate2 format: the most accurate licensed local model here.
+  "$venv/bin/python" -c "from huggingface_hub import snapshot_download as d; print(d('Systran/faster-whisper-large-v3'))" >/dev/null
+  # 2) Egyptian Arabic + English code-switching fine-tune of large-v3-turbo (MIT). Writes English words in
+  #    Latin script and numbers as digits: the better choice for captions. Converted to int8 CTranslate2 here;
+  #    the converter needs torch + transformers, which go in a throwaway venv.
+  if [ ! -f "$cs/model.bin" ]; then
+    local conv; conv="$(mktemp -d)"
+    python3 -m venv "$conv/venv"
+    "$conv/venv/bin/python" -m pip install -q --upgrade pip
+    "$conv/venv/bin/python" -m pip install -q ctranslate2 transformers torch --extra-index-url https://download.pytorch.org/whl/cpu
+    mkdir -p "$models"
+    # HF_HOME inside $conv: the 1.6 GB source weights are deleted with the throwaway venv.
+    HF_HOME="$conv/hf" "$conv/venv/bin/ct2-transformers-converter" --model mohammedaly22/whisper-large-v3-turbo-egyptian-code-switching \
+      --output_dir "$cs" --copy_files tokenizer.json --quantization int8 --force >/dev/null
+    # The fine-tune ships processor_config.json only; faster-whisper needs the base model's (128 mel bins).
+    curl -fsSL -o "$cs/preprocessor_config.json" https://huggingface.co/openai/whisper-large-v3-turbo/resolve/main/preprocessor_config.json
+    rm -rf "$conv"
+  fi
+  sha256sum "$0" > "$stamp"
+  echo "asr: installed -> $venv (models: large-v3 in the Hugging Face cache, $cs)"
+}
+
 for t in "$@"; do
   case "$t" in
     mmaudio) install_mmaudio ;;
     acestep) install_acestep ;;
-    all) install_mmaudio; install_acestep ;;
-    *) echo "unknown tool: $t (mmaudio | acestep | all)" >&2; exit 2 ;;
+    asr) install_asr ;;
+    all) install_mmaudio; install_acestep; install_asr ;;
+    *) echo "unknown tool: $t (mmaudio | acestep | asr | all)" >&2; exit 2 ;;
   esac
 done

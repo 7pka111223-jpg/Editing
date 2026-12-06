@@ -13,6 +13,10 @@ This repository is a video-editing workspace with a pinned toolkit of 11 upstrea
 - MMAudio and ACE-Step are installed on demand: `scripts/install-ml.sh mmaudio|acestep`. Both run on CPU here,
   slowly (PLAYBOOK §4.8–4.9). Wrapper scripts: `scripts/matte.py` (background removal), `scripts/music.py`
   (music bed; needs ~14 GB RAM on CPU).
+- Egyptian Arabic transcripts: Deepgram nova-3 `language=ar-EG` is the most accurate (network secret already set).
+  Offline: `scripts/install-ml.sh asr`, then `vendor/.venvs/asr/bin/python scripts/transcribe.py` (default `egy`,
+  verbatim with Latin English words, for rough-cut and captions; `--model large` for a tidier transcript).
+  Benchmark and commands: PLAYBOOK §4.12.
 - Skills in `.claude/skills/`: rough-cut, b-roll, storyboard, motion-graphics, rea-video, raea, openscreen-*.
 
 ## Design system: TripleOneBars (all motion graphics)

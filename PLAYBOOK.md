@@ -23,6 +23,7 @@ running a GPU or desktop tool somewhere it cannot run.
 | **RobustVideoMatting** | model | ✅ **CPU via `scripts/matte.py`** (ONNX, verified) | ✅ PyTorch/CUDA, real-time | ✅ CoreML / CPU |
 | **MMAudio** | model (video → sound) | ✅ **CPU, slow**: `small_16k` verified, ~2.5 min per ≤8 s clip (mostly model load) | ✅ ~6 GB VRAM | ⚠️ untested upstream |
 | **ACE-Step 1.5** | model (text → music) | ✅ **CPU via `scripts/music.py`** (verified: ~47 s per 10–12 s clip + ~15–45 s load; peaks ~13.5 GB RAM) | ✅ ≥4 GB VRAM | ✅ MLX scripts |
+| **Egyptian Arabic ASR** (`scripts/transcribe.py`) | local Whisper models, word timestamps | ✅ **CPU**: `egy` ~0.55× real time, `large` ~1.7× (verified) · Deepgram `ar-EG` in the cloud is more accurate | ✅ float16, much faster | ✅ CPU |
 | **OpenScreen** | desktop app + MCP + 7 skills | ❌ needs a display and the installed app | ✅ (Linux: X11/PipeWire) | ✅ |
 | **gaze-correction-cam** | live webcam tool | ❌ webcam only, no file input | ⚠️ Python source only | ✅ prebuilt app |
 
@@ -78,6 +79,7 @@ default style; its README says how to apply it per tool (ChatCut Design Style `d
 | Remove / replace the background behind a person (no green screen) | **RobustVideoMatting** via `scripts/matte.py` | ChatCut segmentation effects |
 | Generate synced sound effects / foley for a silent or AI clip | **MMAudio** (GPU; CPU works, ~2.5 min per clip) | ChatCut `submit_sound`; raea `raea make sao` |
 | Generate a music bed, cover, or stems; get BPM/key of a track | **ACE-Step 1.5** (`scripts/music.py` for beds; GPU for covers, stems, long tracks) | ChatCut `submit_music`, library music |
+| Word-timed transcript or captions of Egyptian Arabic (or Arabic + English) speech | **Deepgram nova-3 `language=ar-EG`** (most accurate, already configured) | `scripts/transcribe.py` (local, §4.12): `egy` for captions, `large` offline |
 | Code-rendered video, motion graphics, 3D scenes, games on GPU | **raea** | HyperFrames, Remotion |
 | Screen-recording demo of an app, auto zooms, cursor polish, PR video | **OpenScreen** (`openscreen-demo`) | raea / HyperFrames UI mock-ups |
 | Fix eye contact (speaker reading a script) | **gaze-correction-cam**, only live during recording | see §4.11 for what it cannot do |
@@ -132,6 +134,8 @@ Needs the desktop app and its MCP server on the user's machine; not possible in 
   ```
 - **Transcript:** skill defaults to Deepgram (`DEEPGRAM_API_KEY`). Any source **with word timestamps** works
   (ChatCut transcripts via `find_transcript … includeWordTimestamps`, Whisper). Ask before switching provider.
+  Egyptian Arabic: send Deepgram `model=nova-3&language=ar-EG`; offline, `scripts/transcribe.py` writes the same
+  JSON shape (§4.12).
 - **Gotchas:** tag HEVC output `-tag:v hvc1` for QuickTime. Don't switch editors mid-task: cut where the
   project already lives.
 
@@ -332,6 +336,43 @@ Needs the desktop app and its MCP server on the user's machine; not possible in 
 - **Source install:** Python 3.12+, Poetry, CMake, pkg-config; TensorFlow ≥2.19 + dlib + mediapipe; weights
   from the repo's Releases into `lm_feat/` and `weights/warping_model/flx/12/{L,R}/`.
 
+### 4.12 Egyptian Arabic speech-to-text (Deepgram `ar-EG`, or local Whisper)
+- **Install (local):** `scripts/install-ml.sh asr` (~1 min; ~4 GB: large-v3 2.9 GB in the Hugging Face cache, `egy` 0.8 GB, venv 0.4 GB): venv `vendor/.venvs/asr` (faster-whisper,
+  `av<19`), Whisper large-v3, and an int8 CTranslate2 copy of
+  `mohammedaly22/whisper-large-v3-turbo-egyptian-code-switching` in `vendor/models/asr/` (both MIT).
+- **Run:**
+  ```bash
+  vendor/.venvs/asr/bin/python scripts/transcribe.py talk.mp4 --out talk.words.json --srt talk.srt  # egy (default)
+  vendor/.venvs/asr/bin/python scripts/transcribe.py talk.mp4 --out talk.words.json --model large
+  ```
+  Output is a Deepgram-shaped `/v1/listen` JSON (`results.channels[0].alternatives[0].words[]`), so rough-cut and
+  storyboard read it unchanged. `--srt` writes ≤7-word / ≤3.5 s cues split at punctuation. VAD is on by default
+  (`--no-vad` to disable); `--language auto` for mixed or unknown languages. Never overwrites outputs.
+- **Cloud (best):** Deepgram nova-3 with `language=ar-EG` (nova-2 rejects Arabic with HTTP 400):
+  ```bash
+  curl -s "https://api.deepgram.com/v1/listen?model=nova-3&language=ar-EG&smart_format=true&punctuate=true" \
+       -H "Authorization: Token proxy-injected" -H "Content-Type: audio/mpeg" --data-binary @source.mp3 > talk.words.json
+  ```
+- **Measured** (2026-12-06; 20 clips, 503 s of Egyptian TV speech from the MGB-3 test set; WER after Arabic
+  normalisation; 4-core CPU, int8):
+
+  | Engine | WER | CER | Speed | Notes |
+  |---|---|---|---|---|
+  | Deepgram nova-3 `ar-EG` | **32.7%** | **20.4%** | 13 s total (cloud) | best; needs network |
+  | Whisper large-v3 (`--model large`) | 39.3% | 23.5% | 1.66× real time | tidies speech: drops stutters/fillers and sometimes the last seconds (not VAD: also with `--no-vad`) |
+  | large-v3-turbo (base) | 42.6% | 25.7% | 0.42× | not installed: no gain over `egy` |
+  | Egyptian code-switch turbo (`egy`, default) | 43.1% | 24.0% | 0.55× | verbatim, English in Latin script, digits; its WER is inflated by the reference spelling English and numbers in Arabic |
+  | Marwan101 Egyptian turbo | 38.6% | 22.2% | 0.44× | **not installed: no licence on the model card** |
+
+  Treat the gaps between local models as rough: 20 clips is a small sample, and the reference is broadcast TV,
+  not a phone-mic reel.
+- **Which to use:** rough-cut and storyboard → Deepgram `ar-EG`; if offline → `egy` (keeps the fillers and
+  stutters that rough-cut must see). Arabic captions → `egy` SRT (Latin English words, digits match the brand
+  rule), styled in Cairo 900. `large` only when a clean, tidied transcript matters more than verbatim timing.
+- **Gotchas:** PyAV 19 breaks faster-whisper (`metadata_errors` TypeError): keep `av<19`. Read every caption
+  before burning it in: all models still mishear names and technical terms. A bare "ال" before an English word
+  is merged into one token (`الـexperiments`).
+
 ---
 
 ## 5. House rules for any edit
@@ -357,7 +398,7 @@ private monorepo, so `scripts/sync-skills.sh` copies the real ones from motion-g
 | Task | Command |
 |---|---|
 | Install / repair (also runs automatically at session start; cloud adds `--with-raea`) | `scripts/bootstrap.sh [--with-raea]` |
-| Install MMAudio / ACE-Step (on demand, picks CUDA or CPU PyTorch) | `scripts/install-ml.sh mmaudio\|acestep\|all` |
+| Install MMAudio / ACE-Step / Egyptian ASR (on demand, picks CUDA or CPU PyTorch) | `scripts/install-ml.sh mmaudio\|acestep\|asr\|all` |
 | Make the skills available in every project on this machine | `scripts/bootstrap.sh --global` |
 | Re-copy skills from `vendor/` into `.claude/skills/` | `scripts/sync-skills.sh` |
 | Move pins to upstream HEAD (all or named; `raea-cli` = raea binary) | `scripts/update-tools.sh [name ...]`, review `git diff`, commit |
