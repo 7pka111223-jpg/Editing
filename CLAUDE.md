@@ -15,13 +15,24 @@ This repository is a video-editing workspace with a pinned toolkit of 11 upstrea
   (music bed; needs ~14 GB RAM on CPU).
 - Skills in `.claude/skills/`: rough-cut, b-roll, storyboard, motion-graphics, rea-video, raea, openscreen-*.
 
+## Design system: TripleOneBars (all motion graphics)
+- Every motion graphic, title, caption, lower third, end card and on-screen text uses the TripleOneBars design
+  system in `design/tripleonebars/` (README for rules, `tokens.json`/`tokens.css`, bundled fonts). It overrides
+  each skill's and plugin's default look and any Video Manifest style. Use another look only if the user says
+  the video is for a client or another brand.
+- For TripleOneBars talking-head reels, prefer the `t1motion` skill when it is listed; it has the look built in.
+- Plugins: ChatCut has the saved Design Style "TripleOneBars" (`d01c0f76f0`): apply it to the project before
+  making MGs or captions. HyperFrames `compose` has no brand slot: pass `designSource: "tripleonebars"` and
+  spell out the colours, fonts and banned list in the prompt.
+- Render one still and check it against the README before rendering the full animation.
+
 ## Overrides for the ContentAgent skills (rough-cut, b-roll, storyboard, motion-graphics)
 These instructions take precedence over their `references/before-you-start.md`:
 - Skip step 1 (the `~/.contentagent/scripts/update.sh` update check): there is no ContentAgent install.
 - b-roll: no stock API keys are set, so skip `stock.py`. Find clips with ChatCut `search_stock_media`, download
   them with `curl` into `broll/`, credit them in `broll/SOURCES.md`, then run the skill's `assemble.py` (PLAYBOOK §4.2).
 - Content OS is not available: work in standalone mode (`references/standalone.md`) without asking to
-  connect it each time. If no Video Manifest exists, ask for the style or proceed with neutral defaults.
+  connect it each time. If no Video Manifest exists, use the TripleOneBars design system (above) instead of asking for a style.
 
 ## Rules
 - Never overwrite source media; write outputs to new paths, and keep media out of git.

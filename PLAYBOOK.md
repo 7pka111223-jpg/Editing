@@ -57,6 +57,14 @@ motion-graphics default the motion-graphics skill recommends.
 
 ---
 
+**Design system.** All motion graphics use **TripleOneBars** (`design/tripleonebars/README.md`): Triple Red
+`#E10600` as the only accent, onyx `#0A0A0A` / chalk `#F4F4F4` bases, Bebas Neue (uppercase display), Inter (UI),
+JetBrains Mono (stats), Cairo 900 (Arabic), square corners, calm non-bouncy motion. It overrides every tool's
+default style; its README says how to apply it per tool (ChatCut Design Style `d01c0f76f0`, HyperFrames prompt,
+`tokens.css` for HTML tools, ffmpeg `drawtext`).
+
+---
+
 ## 2. "I want to…" → use this
 
 | Goal | First choice | Fallback / partner |
@@ -64,7 +72,7 @@ motion-graphics default the motion-graphics skill recommends.
 | Strip silences, ums, false starts, repeated takes from talking-head footage | **rough-cut** | ChatCut `clean_script` + Script edits if the project lives in ChatCut |
 | Add stock cutaways over a talking head, keep original audio | **b-roll**: ChatCut `search_stock_media` → `curl` → `assemble.py` (§4.2) | `stock.py` if keys are set; ChatCut `edit_item` if the project lives in ChatCut |
 | Plan and approve motion graphics before building them | **storyboard** | a plain shot list (`storyboard.md`) if no Deepgram key |
-| Pick a tool for a title, lower third, 3D shot, explainer | **motion-graphics** (router) | builds with HyperFrames / Remotion / Three.js / raea |
+| Pick a tool for a title, lower third, 3D shot, explainer | **motion-graphics** (router), styled with TripleOneBars; **t1motion** skill first for TripleOneBars talking-head reels | builds with HyperFrames / Remotion / Three.js / raea |
 | "How was this video made? Is it AI? How do I remake it?" | **rea-video** | — |
 | Split a video's audio into voice / music / effects stems | **rea-video** `stems` | ACE-Step track separation (GPU) |
 | Remove / replace the background behind a person (no green screen) | **RobustVideoMatting** via `scripts/matte.py` | ChatCut segmentation effects |

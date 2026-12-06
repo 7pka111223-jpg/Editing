@@ -1,0 +1,37 @@
+/* TripleOneBars design tokens. Source of truth: design/tripleonebars/README.md.
+   Import from HTML/CSS-based tools (HyperFrames local, Remotion, t1motion pages, storyboard frames):
+   <link rel="stylesheet" href="design/tripleonebars/tokens.css"> (adjust the relative path). */
+@font-face{font-family:'Bebas Neue';src:url(fonts/BebasNeue.woff2) format('woff2');font-weight:400;font-display:block}
+@font-face{font-family:'Inter';src:url(fonts/Inter-Variable.woff2) format('woff2');font-weight:100 900;font-display:block}
+@font-face{font-family:'JetBrains Mono';src:url(fonts/JetBrainsMono-Variable.woff2) format('woff2');font-weight:100 800;font-display:block}
+/* Arabic: Cairo 900 is not bundled; load it from Google Fonts (family "Cairo") where the network allows. */
+
+:root{
+  --t1-red:#E10600;        /* Triple Red: the only accent, one thing per frame */
+  --t1-red-pressed:#B30500;
+  --t1-onyx:#0A0A0A;       /* dark base */
+  --t1-steel:#1A1A1A;
+  --t1-graphite:#262626;
+  --t1-white:#FFFFFF;
+  --t1-bone:#FAFAFA;       /* light surface */
+  --t1-chalk:#F4F4F4;      /* light base */
+  --t1-panel-dark:rgba(10,10,10,.9);   /* text panel over dark footage */
+
+  --t1-font-display:'Bebas Neue',Impact,sans-serif;  /* always uppercase */
+  --t1-font-ui:'Inter',system-ui,sans-serif;
+  --t1-font-mono:'JetBrains Mono',ui-monospace,monospace;
+  --t1-font-arabic:'Cairo',sans-serif;               /* weight 900 */
+
+  --t1-radius:0px;         /* 0-4px max; no pills */
+  --t1-radius-max:4px;
+  --t1-label-tracking:.06em;
+
+  --t1-enter-duration:.35s;   /* fade + 50px rise + blur 8->0 */
+  --t1-exit-duration:.3s;     /* fade + 20px lift */
+  --t1-ease:cubic-bezier(.2,.8,.2,1);  /* decisive, no overshoot */
+}
+
+.t1-display{font-family:var(--t1-font-display);font-weight:400;text-transform:uppercase;letter-spacing:.02em;line-height:.9}
+.t1-label{font-family:var(--t1-font-ui);font-weight:700;text-transform:uppercase;letter-spacing:var(--t1-label-tracking)}
+.t1-mono{font-family:var(--t1-font-mono);font-weight:700;font-feature-settings:"tnum" 1}
+.t1-arabic{font-family:var(--t1-font-arabic);font-weight:900}
