@@ -1,0 +1,15 @@
+# name	url	commit	role
+# Pinned upstream repos cloned into vendor/<name> by scripts/bootstrap.sh.
+# Bump a pin with scripts/update-tools.sh (it also re-copies the agent skills).
+raea	https://github.com/shinyobjectz/raea.git	00e1825cd6d37877410d090b0701799202afcbd5	engine-source
+raea-skills	https://github.com/shinyobjectz/raea-skills.git	e9fac21df66a303281cb927950143640af6952ba	skills
+rea-video	https://github.com/JuneYaooo/rea-video.git	93fd51cbeeeb21d4f1a6f0f77256fe816369a0cc	cli+skill
+motion-graphics	https://github.com/matt-j-penny/motion-graphics.git	5586b389f74ac3655a9d8baa735b9331a02a448b	skill
+free-b-roll	https://github.com/matt-j-penny/free-b-roll.git	ad0a142dd4cd3d86d3ff8635a9743d7331121dae	skill
+storyboard	https://github.com/matt-j-penny/storyboard.git	a37bbabef6f7d417f1ea05ab2083e0d7b94e16f4	skill
+rough-cut	https://github.com/matt-j-penny/rough-cut.git	ade6f091b7907847dc26ae2e56f58833c8fa886c	skill
+RobustVideoMatting	https://github.com/PeterL1n/RobustVideoMatting.git	53d74c6826735f01f4406b5ca9075eee27bec094	ml-gpu
+MMAudio	https://github.com/hkchengrex/MMAudio.git	974010a026c731054592d8f777218bd9d85a6c24	ml-gpu
+ACE-Step-1.5	https://github.com/ACE-Music/ACE-Step-1.5.git	ca1e85fe9430179831e6bc6be790c332190a3866	ml-gpu
+openscreen	https://github.com/getopenscreen/openscreen.git	7949d409335c207508ea3abea48cd03183f4a9b3	desktop-app+skills
+gaze-correction-cam	https://github.com/WangWilly/gaze-correction-cam.git	a94ec5979b634a7bc812a879a2ebe15ca7d4f6c1	live-cam

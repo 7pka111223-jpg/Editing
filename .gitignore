@@ -1,0 +1,4 @@
+# Upstream tool checkouts and their virtualenvs (recreated by scripts/bootstrap.sh)
+/vendor/
+__pycache__/
+.env

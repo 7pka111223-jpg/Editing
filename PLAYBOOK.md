@@ -1,0 +1,299 @@
+# Video Editing Playbook
+
+The agent's field guide to the toolkit installed in this repository: what each tool is, when to reach for
+it, when not to, and the exact commands. Read section 1 before promising anything. Most failures come from
+running a GPU or desktop tool somewhere it cannot run.
+
+- Pinned versions: [`tools/repos.tsv`](tools/repos.tsv)
+- Full upstream checkouts: `vendor/<name>/` (git-ignored, recreated by `scripts/bootstrap.sh`)
+- Agent skills: `.claude/skills/<name>/` (committed, so they load in every session of this repo)
+
+---
+
+## 1. What runs where (check this first)
+
+| Tool | Kind | Cloud container (this one) | Local Linux/Windows + NVIDIA GPU | macOS (Apple Silicon) |
+|---|---|---|---|---|
+| **rough-cut** | skill (ffmpeg + transcript) | ✅ needs a word-timed transcript | ✅ | ✅ |
+| **b-roll** (free-b-roll) | skill + 2 scripts | ✅ `assemble.py` verified; `stock.py` needs API keys | ✅ | ✅ |
+| **storyboard** | skill + review web page | ⚠️ `check`/`serve` work; launcher is macOS AppleScript; needs Deepgram key | ⚠️ same | ✅ designed for it |
+| **motion-graphics** | router skill (no code) | ✅ routes to HyperFrames/Remotion/etc. | ✅ | ✅ |
+| **rea-video** | CLI + skill, CPU | ✅ installed and verified (`rea-video decompose`) | ✅ | ✅ |
+| **raea** | GPU render engine + skill | ❌ installer host `raea.io` is blocked; no GPU | ✅ (Vulkan driver) | ✅ best supported |
+| **RobustVideoMatting** | model | ✅ **CPU via `scripts/matte.py`** (ONNX, verified) | ✅ PyTorch/CUDA, real-time | ✅ CoreML / CPU |
+| **MMAudio** | model (video → sound) | ❌ weights on huggingface.co (blocked), needs ~6 GB VRAM | ✅ | ⚠️ untested upstream |
+| **ACE-Step 1.5** | model (text → music) | ❌ weights on huggingface.co (blocked), CPU impractical | ✅ ≥4 GB VRAM | ✅ MLX scripts |
+| **OpenScreen** | desktop app + MCP + 7 skills | ❌ needs a display and the installed app | ✅ (Linux: X11/PipeWire) | ✅ |
+| **gaze-correction-cam** | live webcam tool | ❌ webcam only, no file input | ⚠️ Python source only | ✅ prebuilt app |
+
+Network facts for this cloud environment (tested 2026-12-06): github.com (clones and release downloads),
+PyPI and npm are reachable; `raea.io`, `huggingface.co` and `download.pytorch.org` are **blocked**. A model
+that downloads from Hugging Face will fail here; say so instead of retrying. To unblock, the user adds those
+hosts to the environment's network allowlist (Claude Code web → environment settings). A GPU is still needed
+for MMAudio and ACE-Step to be practical.
+
+When a tool cannot run here, the connected **ChatCut** MCP (`mcp__chatcut__*`) covers much of the same
+ground in the cloud: timeline edits, captions, `submit_music`, `submit_sound`, `isolate_voice`, stock media.
+**HyperFrames** (`mcp__HyperFrames_by_HeyGen__*` or `npx skills add heygen-com/hyperframes`) is the
+motion-graphics default the motion-graphics skill recommends.
+
+---
+
+## 2. "I want to…" → use this
+
+| Goal | First choice | Fallback / partner |
+|---|---|---|
+| Strip silences, ums, false starts, repeated takes from talking-head footage | **rough-cut** | ChatCut `clean_script` + Script edits if the project lives in ChatCut |
+| Add stock cutaways over a talking head, keep original audio | **b-roll** (`stock.py` → `assemble.py`) | ChatCut `search_stock_media` + `edit_item` |
+| Plan and approve motion graphics before building them | **storyboard** | a plain shot list (`storyboard.md`) if no Deepgram key |
+| Pick a tool for a title, lower third, 3D shot, explainer | **motion-graphics** (router) | builds with HyperFrames / Remotion / Three.js / raea |
+| "How was this video made? Is it AI? How do I remake it?" | **rea-video** | — |
+| Split a video's audio into voice / music / effects stems | **rea-video** `stems` | ACE-Step track separation (GPU) |
+| Remove / replace the background behind a person (no green screen) | **RobustVideoMatting** via `scripts/matte.py` | ChatCut segmentation effects |
+| Generate synced sound effects / foley for a silent or AI clip | **MMAudio** (GPU) | ChatCut `submit_sound`; raea `raea make sao` |
+| Generate a music bed, cover, or stems; get BPM/key of a track | **ACE-Step 1.5** (GPU) | ChatCut `submit_music`, library music |
+| Code-rendered video, motion graphics, 3D scenes, games on GPU | **raea** | HyperFrames, Remotion |
+| Screen-recording demo of an app, auto zooms, cursor polish, PR video | **OpenScreen** (`openscreen-demo`) | raea / HyperFrames UI mock-ups |
+| Fix eye contact (speaker reading a script) | **gaze-correction-cam**, only live during recording | see §4.11 for what it cannot do |
+
+---
+
+## 3. Standard pipelines
+
+### A. Talking-head video, raw take → publishable
+
+1. **rough-cut**: transcribe the *original* file with word timestamps → find dead air and bad takes from
+   the transcript → refine each cut in a ±2 s `silencedetect` window → one keep-list → one ffmpeg pass.
+2. **RobustVideoMatting** (optional): `scripts/matte.py rough.mp4 --alpha-mov speaker.mov` when the speaker
+   goes over a new background or graphics go *behind* them.
+3. **storyboard** (optional): one still per planned graphic, Accept / Revise / New idea, before building.
+4. **motion-graphics** → build the accepted graphics (alpha MOV when over footage).
+5. **b-roll**: shot list from what is *said*, `stock.py search` → `get` → `assemble.py`.
+6. **ACE-Step** or library music under the voice; **MMAudio** for foley on silent b-roll (GPU only).
+7. Check frames before, during and after every cut and cutaway; check audio sync. Never overwrite the source.
+
+### B. Reference video → remake
+
+1. `rea-video survey ref.mp4 -o out/ref` (agent looks at the tiles), then `decompose`, `review`,
+   `apply-review`, `summary`.
+2. Read `out/ref/VIDEO.md` first, then `video/timeline.md`. Do not read `breakdown.json` (hundreds of KB).
+3. Follow the per-shot route: live shots → shooting plan; code shots → motion-graphics / raea / Remotion;
+   AI shots → capsule-cinema or ChatCut; music → ACE-Step; SFX → MMAudio.
+
+### C. Software demo / PR video
+
+OpenScreen `openscreen-demo` end to end (record → zoom/callouts → sound → review → export → attach to PR).
+Needs the desktop app and its MCP server on the user's machine; not possible in a cloud container.
+
+---
+
+## 4. Tool cards
+
+### 4.1 rough-cut — first-pass cut of talking-head footage
+- **Repo:** matt-j-penny/rough-cut · **Skill:** `.claude/skills/rough-cut` · instructions only, no scripts.
+- **Use when:** "rough cut", "remove silences / ums / bad takes", "jump cuts", raw narration to clean up.
+- **Not for:** creative editing, music-driven cuts, multi-cam.
+- **Method (non-negotiable):** derive *every* cut from a word-level transcript. Default gap threshold
+  ≥0.4 s, keep ~120 ms padding each side. Use `silencedetect` only on a narrow window around one known
+  timestamp, never as a global scan (music beds and room tone defeat fixed dB thresholds).
+  For repeated takes keep the **last** clean one. Combine all cuts into one keep-list and cut once:
+  ```bash
+  ffmpeg -i input.mp4 -vn -acodec libmp3lame -q:a 2 source.mp3
+  ffmpeg -i source.mp3 -ss <t-2> -t 4 -af silencedetect=noise=-30dB:d=0.15 -f null - 2>&1 | grep silence_
+  ffmpeg -i input.mp4 -vf "select='between(t,0,4.1)+between(t,5.3,9.8)',setpts=N/FRAME_RATE/TB" \
+         -af "aselect='between(t,0,4.1)+between(t,5.3,9.8)',asetpts=N/SR/TB" \
+         -c:v libx264 -c:a aac -b:a 256k output.mp4
+  ```
+- **Transcript:** skill defaults to Deepgram (`DEEPGRAM_API_KEY`). Any source **with word timestamps** works
+  (ChatCut transcripts via `find_transcript … includeWordTimestamps`, Whisper). Ask before switching provider.
+- **Gotchas:** tag HEVC output `-tag:v hvc1` for QuickTime. Don't switch editors mid-task: cut where the
+  project already lives.
+
+### 4.2 b-roll (free-b-roll) — free stock cutaways
+- **Repo:** matt-j-penny/free-b-roll · **Skill name:** `b-roll` · scripts in `.claude/skills/b-roll/scripts/`.
+- **Use when:** add stock footage / cutaways over an existing video while keeping its audio.
+- **Find footage** (keys: `PIXABAY_API_KEY`, `PEXELS_API_KEY`, `UNSPLASH_ACCESS_KEY`; sources without a key are skipped):
+  ```bash
+  python3 .claude/skills/b-roll/scripts/stock.py search "drone shot of a city at night" --type video --n 6
+  python3 .claude/skills/b-roll/scripts/stock.py get pexels:123456 --out-dir broll/   # appends credit to broll/SOURCES.md
+  ```
+  Search with a *visual description* per shot-list line, not the spoken words. Download only chosen clips.
+- **Render** (verified here): cutaways full-frame, centre-cropped, original audio untouched, never overwrites.
+  ```json
+  {"video":"original.mp4","cutaways":[{"file":"broll/clip.mp4","at":4.0,"source_start":1.0,"duration":2.5}]}
+  ```
+  ```bash
+  python3 .claude/skills/b-roll/scripts/assemble.py cutaways.json --out new-video.mp4
+  ```
+  Cutaways must be ordered, non-overlapping, inside both files; source dimensions must be even.
+- **Test:** `python3 vendor/free-b-roll/tests/test_assemble.py` (a plain script, not pytest).
+
+### 4.3 storyboard — review board for motion graphics
+- **Repo:** matt-j-penny/storyboard · **Skill:** `.claude/skills/storyboard` · `scripts/storyboard.py`
+  (`serve`, `check`, `next`, `apply`, `selftest`), `revise.py`, `proxy.py`.
+- **Use when:** the user wants to see and approve each graphic as a still before it is built.
+- **Needs:** `python3`, `ffmpeg`, `DEEPGRAM_API_KEY`, the `claude` CLI for "Apply comments", and a
+  **Video Manifest** (`manifest.json`, from a `video-manifest` skill that is *not* installed here; ask for
+  the creator's style or work without it).
+- **Flow:** `timeline.json` (`fps`, `totalFrames`) + `words.json` (Deepgram nova-2) + `media/cam.mp4`
+  (`ffmpeg -i v.mp4 -an -vf scale=960:540 -c:v libx264 -g 15 media/cam.mp4`) + `board.json` →
+  `python3 $S/storyboard.py check <board>` until no `ERROR` → open the page.
+- **Gotchas:** the launcher is an AppleScript `.app` (macOS only). Elsewhere run
+  `python3 $S/storyboard.py serve <board> [port]` (default 8774) and open that port. `selftest` passes here. Never rename option IDs: reviews are keyed on them.
+
+### 4.4 motion-graphics — router to the right graphics tool
+- **Repo:** matt-j-penny/motion-graphics · **Skill:** `.claude/skills/motion-graphics` · catalogue in
+  `references/catalogue.md` (HyperFrames default, Remotion, lemo-opuscar, Three.js, React Three Rapier,
+  Postprocessing, pixelfx, librosa for beat timing, video-shotcraft, …).
+- **Use when:** a graphic is described but no tool is named, or "which repo fits this?".
+- **Flow:** restate (what, length, aspect, full-screen vs over footage → alpha) → score catalogue → name the
+  pick and runner-up → install only that, with the user's OK → render one key-frame still first → full render
+  → watch → report path.
+- **raea is not in its catalogue:** consider it alongside Three.js when the user has a GPU machine.
+- **Learn:** append user feedback to the entry's `Notes` line in the catalogue.
+
+### 4.5 rea-video — reverse-engineer how a video was made
+- **Repo:** JuneYaooo/rea-video (Apache-2.0) · **CLI:** `rea-video` (on PATH via the SessionStart hook;
+  else `vendor/.venvs/rea-video/bin/rea-video`) · **Skill:** `.claude/skills/rea-video` (written in Chinese;
+  reply in the user's language).
+- **Use when:** "how was this made / is it AI / what footage / how to remake it", shot lists, stems.
+- **Core commands** (all verified here except `--vlm`):
+  ```bash
+  rea-video memory                                  # stored prefs and corrections
+  rea-video survey ref.mp4 -o out/ref               # agent-as-VLM: look at images, answer, rerun until done
+  rea-video decompose ref.mp4 -o out/ref --lang en  # ~26 s for 8 s of video on CPU
+  rea-video review out/ref && rea-video apply-review out/ref --by claude
+  rea-video summary out/ref/breakdown.json
+  rea-video stems ref.mp4 -o out/ref                # stems/vocals.wav, music.wav, effects.wav
+  rea-video tiles ref.mp4 --start 12.3 --end 13.1 --every 0.1 -o out/ref/check.jpg
+  ```
+- **Outputs:** `VIDEO.md` (read first, ~2k tokens), `video/timeline.md`, `report.html`, `storyboard.jpg`,
+  `audio.png`, `shots/`, `stems/`.
+- **Rules:** never call "live vs AI" without looking at frames. The tool alone is weak on re-encoded platform
+  downloads (88.6% accuracy vs 99%+ with visual review). Optional VLM: `GEMINI_API_KEY`, or
+  `REA_VLM_BASE_URL` / `REA_VLM_API_KEY` / `REA_VLM_MODEL`.
+- **Here:** separation models download from GitHub and work; the face-detector download is blocked (falls back
+  to Haar). Models cache in `~/.cache/rea-video/models`. OCR extras (`pip install -e "vendor/rea-video[ocr]"`)
+  and ASR extras (`[asr]`) are not installed by default.
+
+### 4.6 raea — Render Anything Engine (GPU)
+- **Repo:** shinyobjectz/raea (FSL-1.1-ALv2) · **Skill:** `.claude/skills/raea` (from shinyobjectz/raea-skills),
+  with sub-guides `motion.md`, `3d.md`, `sound.md`, `footage.md`, `graphics.md`, `plan.md`.
+- **Use when:** code-rendered video and motion graphics in React/TS on the GPU, 3D (Bevy, glTF, splats,
+  R3F), games, `raea cut` (cut footage by what is said), `raea check` (clipped text, contrast, safe areas,
+  freezes, loudness).
+- **Install (user's machine):** `curl -fsSL https://raea.io/install | sh` (Linux/macOS; read it first), or
+  `irm https://raea.io/install.ps1 | iex` on Windows. Puts `raea` in `~/.local/bin` and its skill in
+  `~/.claude/skills`. Needs a Vulkan / Metal / DX12 GPU. From source: `vendor/raea`, Rust + bun + CMake,
+  `cargo build --release -p raea-cli --no-default-features`.
+- **Hello:** `raea render hello.tsx -o hello.mp4`; one frame: `-o frame.png --frame 45`; QA: `raea check hello.mp4`.
+- **Skill step 0 every time:** settle workspace and project (`raea workspace --json`, `raea project --json`)
+  before making anything.
+- **Here:** unavailable (installer host blocked, no GPU). Do not claim a raea render happened.
+
+### 4.7 RobustVideoMatting — background removal for people
+- **Repo:** PeterL1n/RobustVideoMatting (GPL-3.0) · **Helper:** `scripts/matte.py` (this repo).
+- **Use when:** cut a person out of normal footage (no green screen): new background, text behind the
+  speaker, alpha overlay. Human-specific; poor on objects or animals.
+- **CPU (works here, verified):**
+  ```bash
+  PY=vendor/.venvs/rea-video/bin/python
+  $PY scripts/matte.py in.mp4 --alpha-mov speaker.mov   # ProRes 4444 + alpha, original audio
+  $PY scripts/matte.py in.mp4 --green green.mp4          # composite on green, H.264
+  $PY scripts/matte.py in.mp4 --matte matte.mp4          # greyscale alpha
+  ```
+  `--model resnet50` for slightly better edges; `--downsample` 0.25 (4K/1080p close-up) … 0.6 (≤512 px or
+  full body). Measured ~7.7 fps at 648×376 on this container. Long 1080p clips are slow on CPU: trim first.
+- **GPU (user's machine):** `pip install torch torchvision av tqdm pims` (the pinned torch 1.9 in
+  `requirements_inference.txt` won't install on modern Python), then `convert_video(...)` from
+  `vendor/RobustVideoMatting/inference.py`; README shows HD at ~104 fps on a 1080 Ti.
+- **Check:** look at hair, hands and the frame bottom edge on a contact sheet before using the matte.
+
+### 4.8 MMAudio — synced sound effects from video (or text)
+- **Repo:** hkchengrex/MMAudio (code MIT; **weights CC-BY-NC 4.0, non-commercial**).
+- **Use when:** silent b-roll, AI-generated clips, or screen motion that needs foley timed to on-screen events.
+- **Not for:** speech (it produces gibberish voices) or music (low quality).
+- **Install (GPU machine, Python 3.9+, PyTorch ≥2.5.1):**
+  ```bash
+  pip install torch torchvision torchaudio --index-url https://download.pytorch.org/whl/cu118
+  cd vendor/MMAudio && pip install -e .
+  python demo.py --duration=8 --video=clip.mp4 --prompt "footsteps on gravel" --negative_prompt "music"
+  ```
+  Output `.flac` + muxed `.mp4` in `./output`. Default model `large_44k_v2` (~3.9 GB, auto-download from
+  Hugging Face), ~6 GB VRAM in fp16. Omit `--video` for text-to-audio. Keep clips near 8 s; for longer
+  scenes generate per shot and mix.
+- **Commercial work:** the license forbids it. Use ChatCut `submit_sound` or licensed SFX instead, and tell the user why.
+
+### 4.9 ACE-Step 1.5 — music generation and editing
+- **Repo:** ACE-Music/ACE-Step-1.5 (MIT; responsible-use disclaimer in README).
+- **Use when:** original music beds (10 s–10 min), covers, repaint a section, vocal → accompaniment,
+  stems, BPM/key/caption extraction, LoRA on a few songs for a channel's sound.
+- **Install (Python 3.11–3.12, uv):**
+  ```bash
+  cd vendor/ACE-Step-1.5 && uv sync
+  uv run acestep          # Gradio UI on :7860 (models auto-download)
+  uv run acestep-api      # REST on :8001: POST /release_task → POST /query_result → GET /v1/audio?path=
+  ```
+  Python API: `AceStepHandler().initialize_service(config_path="acestep-v15-turbo")`,
+  `GenerationParams(caption=..., bpm=..., duration=...)`, `generate_music(...)` (see `docs/en/INFERENCE.md`).
+  Non-interactive CLI: `python cli.py --config config.toml` (make the toml once with `--configure`).
+- **Model choice:** ≤6 GB VRAM → `acestep-v15-turbo`, no LM; 8–16 GB → turbo + `acestep-5Hz-lm-0.6B/1.7B`;
+  ≥20 GB → XL. macOS: `start_gradio_ui_macos.sh` (MLX).
+- **Editing use:** set `duration` to the edit length and `bpm` to the cut rhythm; align cuts to beats
+  (librosa onset detection). Rule of thumb: sit music well under the voice (often quoted as 18–24 dB below dialogue), or duck it.
+
+### 4.10 OpenScreen — screen-recording demos (desktop app)
+- **Repo:** getopenscreen/openscreen (MIT) · **Skills:** `openscreen-demo` (entry point), `-capture`,
+  `-motion`, `-effects`, `-sound`, `-review`, `-deliver`.
+- **Use when:** demo video of an app/feature, PR video, launch clip for X/LinkedIn/README: zooms that follow
+  the cursor, callouts, webcam bubble, captions, GIF/MP4 export.
+- **Install (user's machine):** macOS `brew install --cask openscreen`; Windows Microsoft Store; Linux
+  `.deb` / `.rpm` / AppImage from Releases. Then `claude mcp add openscreen -- "<app executable>" mcp`.
+- **Headless CLI:** `openscreen record --duration 20 --project demo.openscreen --json`,
+  `openscreen export demo.openscreen -o demo.mp4 --json`.
+- **Rules:** nothing is posted without the user's explicit yes. Not runnable in a cloud container.
+
+### 4.11 gaze-correction-cam — eye contact while recording
+- **Repo:** WangWilly/gaze-correction-cam · prebuilt macOS 14+ app (Google Drive link in its README) that
+  exposes a "Gaze Correction Camera" virtual camera; Python source runs a preview window only.
+- **Use when:** *before* recording: the speaker reads notes and should look into the lens. Select the virtual
+  camera in OBS / QuickTime / Zoom and record through it.
+- **Cannot:** fix already-recorded footage. The Python CLI takes a webcam ID (`--camera` is an int) and shows a
+  `cv2.imshow` window; there is no file input or output. Making it process files needs new code (feed
+  `cv2.VideoCapture(path)` frames through `GazeCorrector` and write with ffmpeg). Offer that as a project, not
+  a quick step.
+- **Source install:** Python 3.12+, Poetry, CMake, pkg-config; TensorFlow ≥2.19 + dlib + mediapipe; weights
+  from the repo's Releases into `lm_feat/` and `weights/warping_model/flx/12/{L,R}/`.
+
+---
+
+## 5. House rules for any edit
+
+1. Never overwrite source media; render to a new path (b-roll and matte.py refuse to overwrite).
+2. Look before claiming: extract frames (`ffmpeg -ss T -i f -frames:v 1 x.png`) or contact sheets at every
+   cut, cutaway and graphic, and check audio sync, before saying it's done.
+3. Cut from transcripts, not loudness. Word timestamps or it isn't a cut list.
+4. Record source and license of every outside asset (`broll/SOURCES.md`). MMAudio weights are non-commercial;
+   RVM is GPL-3.0 if you redistribute it in software (outputs are yours).
+5. Say plainly when a tool can't run in the current environment, and name the fallback. Never simulate a render.
+
+## 6. ContentAgent skills (rough-cut, b-roll, storyboard, motion-graphics)
+
+These four come from the "ContentAgent" suite and open with `references/before-you-start.md`, which asks to
+run `~/.contentagent/scripts/update.sh` and to connect "Content OS". Neither exists here. Per `CLAUDE.md`,
+skip the update check and Content OS and work in **standalone mode** (`references/standalone.md`): local files
+in `contentagent/`, user-supplied style. Upstream ships those reference files as symlinks into the author's
+private monorepo, so `scripts/sync-skills.sh` copies the real ones from motion-graphics.
+
+## 7. Maintaining the toolkit
+
+| Task | Command |
+|---|---|
+| Install / repair (also runs automatically at session start) | `scripts/bootstrap.sh` |
+| Make the skills available in every project on this machine | `scripts/bootstrap.sh --global` |
+| Re-copy skills from `vendor/` into `.claude/skills/` | `scripts/sync-skills.sh` |
+| Move pins to upstream HEAD (all or named) | `scripts/update-tools.sh [name ...]`, review `git diff`, commit |
+| Add a repo | add a line to `tools/repos.tsv` (`name url commit role`), run bootstrap, add a `copy` line in `sync-skills.sh` if it ships a skill, add a card here |
+
+The SessionStart hook (`.claude/hooks/session-start.sh`) runs bootstrap synchronously: about 25 s on a fresh
+container, about 0.05 s when everything is in place. It puts `rea-video` on PATH for the session.
