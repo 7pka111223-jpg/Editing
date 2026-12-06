@@ -19,18 +19,24 @@ running a GPU or desktop tool somewhere it cannot run.
 | **storyboard** | skill + review web page | ⚠️ `check`/`serve` work; launcher is macOS AppleScript; needs Deepgram key | ⚠️ same | ✅ designed for it |
 | **motion-graphics** | router skill (no code) | ✅ routes to HyperFrames/Remotion/etc. | ✅ | ✅ |
 | **rea-video** | CLI + skill, CPU | ✅ installed and verified (`rea-video decompose`) | ✅ | ✅ |
-| **raea** | GPU render engine + skill | ❌ installer host `raea.io` is blocked; no GPU | ✅ (Vulkan driver) | ✅ best supported |
+| **raea** | GPU render engine + skill | ✅ **CPU via software Vulkan** (installed by the hook, verified, ~32 ms/frame at 720p) | ✅ (Vulkan driver) | ✅ best supported |
 | **RobustVideoMatting** | model | ✅ **CPU via `scripts/matte.py`** (ONNX, verified) | ✅ PyTorch/CUDA, real-time | ✅ CoreML / CPU |
 | **MMAudio** | model (video → sound) | ❌ weights on huggingface.co (blocked), needs ~6 GB VRAM | ✅ | ⚠️ untested upstream |
 | **ACE-Step 1.5** | model (text → music) | ❌ weights on huggingface.co (blocked), CPU impractical | ✅ ≥4 GB VRAM | ✅ MLX scripts |
 | **OpenScreen** | desktop app + MCP + 7 skills | ❌ needs a display and the installed app | ✅ (Linux: X11/PipeWire) | ✅ |
 | **gaze-correction-cam** | live webcam tool | ❌ webcam only, no file input | ⚠️ Python source only | ✅ prebuilt app |
 
-Network facts for this cloud environment (tested 2026-12-06): github.com (clones and release downloads),
-PyPI and npm are reachable; `raea.io`, `huggingface.co` and `download.pytorch.org` are **blocked**. A model
-that downloads from Hugging Face will fail here; say so instead of retrying. To unblock, the user adds those
-hosts to the environment's network allowlist (Claude Code web → environment settings). A GPU is still needed
-for MMAudio and ACE-Step to be practical.
+**Cloud environment "Editing"** (personal, linked to this repo; created 2026-12-06). It adds these hosts
+to the usual package registries: `raea.io`, `huggingface.co` + its download hosts (`us.aws.cdn.hf.co`,
+`cdn-lfs.hf.co`, `cdn-lfs-us-1.hf.co`, `cas-bridge.xethub.hf.co`), `download.pytorch.org`,
+`download-r2.pytorch.org`, `media.githubusercontent.com`, `www.modelscope.cn`. Its setup script runs
+`scripts/bootstrap.sh`. A session on the **Default** environment has none of these: if model downloads fail
+with a proxy 403, check which environment the session is on before debugging the tool. A host still missing
+shows up as `403 Forbidden (agent proxy: no rule or network setting allows this host)`; ask the user to
+add exactly that host. Never work around the proxy.
+
+There is **no GPU** in cloud containers. Software Vulkan (Mesa lavapipe) makes raea work; PyTorch models run
+on CPU-only wheels (`scripts/install-ml.sh`).
 
 When a tool cannot run here, the connected **ChatCut** MCP (`mcp__chatcut__*`) covers much of the same
 ground in the cloud: timeline edits, captions, `submit_music`, `submit_sound`, `isolate_voice`, stock media.
@@ -172,11 +178,12 @@ Needs the desktop app and its MCP server on the user's machine; not possible in 
 - **Rules:** never call "live vs AI" without looking at frames. The tool alone is weak on re-encoded platform
   downloads (88.6% accuracy vs 99%+ with visual review). Optional VLM: `GEMINI_API_KEY`, or
   `REA_VLM_BASE_URL` / `REA_VLM_API_KEY` / `REA_VLM_MODEL`.
-- **Here:** separation models download from GitHub and work; the face-detector download is blocked (falls back
-  to Haar). Models cache in `~/.cache/rea-video/models`. OCR extras (`pip install -e "vendor/rea-video[ocr]"`)
+- **Here:** separation models download from GitHub and work. Its face-detector URL (`github.com/.../raw/`) is
+  refused by the cloud session's GitHub scoping, so `bootstrap.sh` pre-fetches the same pinned file from
+  `media.githubusercontent.com` (verified: no more Haar fallback). Models cache in `~/.cache/rea-video/models`. OCR extras (`pip install -e "vendor/rea-video[ocr]"`)
   and ASR extras (`[asr]`) are not installed by default.
 
-### 4.6 raea — Render Anything Engine (GPU)
+### 4.6 raea — Render Anything Engine (GPU; CPU fallback in the cloud)
 - **Repo:** shinyobjectz/raea (FSL-1.1-ALv2) · **Skill:** `.claude/skills/raea` (from shinyobjectz/raea-skills),
   with sub-guides `motion.md`, `3d.md`, `sound.md`, `footage.md`, `graphics.md`, `plan.md`.
 - **Use when:** code-rendered video and motion graphics in React/TS on the GPU, 3D (Bevy, glTF, splats,
@@ -189,7 +196,14 @@ Needs the desktop app and its MCP server on the user's machine; not possible in 
 - **Hello:** `raea render hello.tsx -o hello.mp4`; one frame: `-o frame.png --frame 45`; QA: `raea check hello.mp4`.
 - **Skill step 0 every time:** settle workspace and project (`raea workspace --json`, `raea project --json`)
   before making anything.
-- **Here:** unavailable (installer host blocked, no GPU). Do not claim a raea render happened.
+- **Cloud sessions:** the hook runs `scripts/bootstrap.sh --with-raea`, which installs the version in
+  `tools/raea-version` (checksum-verified GitHub release) and Mesa's software Vulkan driver. Verified:
+  `raea render` of a 1280×720, 60-frame composition at ~32 ms/frame. Expect heavy 3D, splats or long
+  4K renders to be far slower than on a GPU. Render a single frame first.
+- **Known raea bug (0.1.17-rc4):** after a successful render, `raea render` may exit 1 with
+  `Could not find export 'spawn' in module 'raea:node/child_process'` (its post-render goal check).
+  Judge success by the `APPLIED  N frames rendered` line and by looking at frames, not by the exit code.
+- `raea doctor` checks the folder and skill against the installed version.
 
 ### 4.7 RobustVideoMatting — background removal for people
 - **Repo:** PeterL1n/RobustVideoMatting (GPL-3.0) · **Helper:** `scripts/matte.py` (this repo).
@@ -289,11 +303,13 @@ private monorepo, so `scripts/sync-skills.sh` copies the real ones from motion-g
 
 | Task | Command |
 |---|---|
-| Install / repair (also runs automatically at session start) | `scripts/bootstrap.sh` |
+| Install / repair (also runs automatically at session start; cloud adds `--with-raea`) | `scripts/bootstrap.sh [--with-raea]` |
+| Install MMAudio / ACE-Step (on demand, picks CUDA or CPU PyTorch) | `scripts/install-ml.sh mmaudio\|acestep\|all` |
 | Make the skills available in every project on this machine | `scripts/bootstrap.sh --global` |
 | Re-copy skills from `vendor/` into `.claude/skills/` | `scripts/sync-skills.sh` |
-| Move pins to upstream HEAD (all or named) | `scripts/update-tools.sh [name ...]`, review `git diff`, commit |
+| Move pins to upstream HEAD (all or named; `raea-cli` = raea binary) | `scripts/update-tools.sh [name ...]`, review `git diff`, commit |
 | Add a repo | add a line to `tools/repos.tsv` (`name url commit role`), run bootstrap, add a `copy` line in `sync-skills.sh` if it ships a skill, add a card here |
 
-The SessionStart hook (`.claude/hooks/session-start.sh`) runs bootstrap synchronously: about 25 s on a fresh
-container, about 0.05 s when everything is in place. It puts `rea-video` on PATH for the session.
+The SessionStart hook (`.claude/hooks/session-start.sh`) runs bootstrap synchronously: well under a minute on a
+fresh container (the Editing environment's setup script has usually done the clones already), about 0.1 s when
+everything is in place. It puts `rea-video` and `raea` (`~/.local/bin`) on PATH for the session.

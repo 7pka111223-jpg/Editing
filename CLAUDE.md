@@ -3,11 +3,14 @@
 This repository is a video-editing workspace with a pinned toolkit of 11 upstream repos.
 
 ## Before any video task
-- Read `PLAYBOOK.md`: §1 says what can run in the current environment (a cloud container has no GPU,
-  and raea.io / huggingface.co are blocked), §2 maps the request to a tool, §4 has exact commands.
+- Read `PLAYBOOK.md`: §1 says what can run in the current environment (cloud containers have no GPU;
+  model hosts are reachable only on the "Editing" cloud environment), §2 maps the request to a tool,
+  §4 has exact commands.
 - Tools live in `vendor/<name>/` at the commits in `tools/repos.tsv`. The SessionStart hook installs them;
   if `vendor/` is missing, run `scripts/bootstrap.sh`.
-- `rea-video` is on PATH via the hook; otherwise use `vendor/.venvs/rea-video/bin/rea-video`.
+- `rea-video` and (in cloud sessions) `raea` are on PATH via the hook; otherwise use
+  `vendor/.venvs/rea-video/bin/rea-video` and `~/.local/bin/raea`.
+- MMAudio and ACE-Step are installed on demand: `scripts/install-ml.sh mmaudio|acestep`.
 - Skills in `.claude/skills/`: rough-cut, b-roll, storyboard, motion-graphics, rea-video, raea, openscreen-*.
 
 ## Overrides for the ContentAgent skills (rough-cut, b-roll, storyboard, motion-graphics)

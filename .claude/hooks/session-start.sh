@@ -4,8 +4,13 @@
 set -euo pipefail
 cd "${CLAUDE_PROJECT_DIR:-$(cd "$(dirname "$0")/../.." && pwd)}"
 
-scripts/bootstrap.sh >&2
+# In cloud sessions also install raea (+ software Vulkan); on your own machine use its installer or app.
+if [ "${CLAUDE_CODE_REMOTE:-}" = "true" ]; then
+  scripts/bootstrap.sh --with-raea >&2
+else
+  scripts/bootstrap.sh >&2
+fi
 
 if [ -n "${CLAUDE_ENV_FILE:-}" ] && [ -x vendor/.venvs/rea-video/bin/rea-video ]; then
-  echo "export PATH=\"$PWD/vendor/.venvs/rea-video/bin:\$PATH\"" >> "$CLAUDE_ENV_FILE"
+  echo "export PATH=\"$PWD/vendor/.venvs/rea-video/bin:$HOME/.local/bin:\$PATH\"" >> "$CLAUDE_ENV_FILE"
 fi
