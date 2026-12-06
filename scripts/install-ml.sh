@@ -28,9 +28,10 @@ install_mmaudio() {
   python3 -m venv "$venv"
   "$venv/bin/python" -m pip install -q --upgrade pip
   if [ "$GPU" = 1 ]; then
-    "$venv/bin/python" -m pip install -q torch torchvision torchaudio
+    "$venv/bin/python" -m pip install -q torch torchvision torchaudio torchcodec
   else
-    "$venv/bin/python" -m pip install -q torch torchvision torchaudio --index-url https://download.pytorch.org/whl/cpu
+    # torchcodec too: its PyPI wheel is a CUDA build that fails to load without libnvrtc.
+    "$venv/bin/python" -m pip install -q torch torchvision torchaudio torchcodec --index-url https://download.pytorch.org/whl/cpu
   fi
   "$venv/bin/python" -m pip install -q -e "$src"
   sha256sum "$src/pyproject.toml" "$0" > "$stamp"

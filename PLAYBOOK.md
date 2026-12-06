@@ -21,15 +21,16 @@ running a GPU or desktop tool somewhere it cannot run.
 | **rea-video** | CLI + skill, CPU | ✅ installed and verified (`rea-video decompose`) | ✅ | ✅ |
 | **raea** | GPU render engine + skill | ✅ **CPU via software Vulkan** (installed by the hook, verified, ~32 ms/frame at 720p) | ✅ (Vulkan driver) | ✅ best supported |
 | **RobustVideoMatting** | model | ✅ **CPU via `scripts/matte.py`** (ONNX, verified) | ✅ PyTorch/CUDA, real-time | ✅ CoreML / CPU |
-| **MMAudio** | model (video → sound) | ❌ weights on huggingface.co (blocked), needs ~6 GB VRAM | ✅ | ⚠️ untested upstream |
+| **MMAudio** | model (video → sound) | ✅ **CPU, slow**: `small_16k` verified, ~2.5 min per ≤8 s clip (mostly model load) | ✅ ~6 GB VRAM | ⚠️ untested upstream |
 | **ACE-Step 1.5** | model (text → music) | ❌ weights on huggingface.co (blocked), CPU impractical | ✅ ≥4 GB VRAM | ✅ MLX scripts |
 | **OpenScreen** | desktop app + MCP + 7 skills | ❌ needs a display and the installed app | ✅ (Linux: X11/PipeWire) | ✅ |
 | **gaze-correction-cam** | live webcam tool | ❌ webcam only, no file input | ⚠️ Python source only | ✅ prebuilt app |
 
 **Cloud environment "Editing"** (personal, linked to this repo; created 2026-12-06). It adds these hosts
 to the usual package registries: `raea.io`, `huggingface.co` + its download hosts (`us.aws.cdn.hf.co`,
-`cdn-lfs.hf.co`, `cdn-lfs-us-1.hf.co`, `cas-bridge.xethub.hf.co`), `download.pytorch.org`,
-`download-r2.pytorch.org`, `media.githubusercontent.com`, `www.modelscope.cn`. Its setup script runs
+`cdn-lfs.hf.co`, `cdn-lfs-us-1.hf.co`, and the Xet hosts `cas-bridge.xethub.hf.co`, `cas-server.xethub.hf.co`,
+`transfer.xethub.hf.co`), `download.pytorch.org`, `download-r2.pytorch.org`, `media.githubusercontent.com`,
+`modelscope.cn`, `www.modelscope.cn`. Its setup script runs
 `scripts/bootstrap.sh`. A session on the **Default** environment has none of these: if model downloads fail
 with a proxy 403, check which environment the session is on before debugging the tool. A host still missing
 shows up as `403 Forbidden (agent proxy: no rule or network setting allows this host)`; ask the user to
@@ -227,15 +228,21 @@ Needs the desktop app and its MCP server on the user's machine; not possible in 
 - **Repo:** hkchengrex/MMAudio (code MIT; **weights CC-BY-NC 4.0, non-commercial**).
 - **Use when:** silent b-roll, AI-generated clips, or screen motion that needs foley timed to on-screen events.
 - **Not for:** speech (it produces gibberish voices) or music (low quality).
-- **Install (GPU machine, Python 3.9+, PyTorch ≥2.5.1):**
+- **Install:** `scripts/install-ml.sh mmaudio` (venv `vendor/.venvs/mmaudio`, CUDA or CPU PyTorch picked
+  automatically, ~35 s). On CPU, torchcodec must also come from the CPU index: the PyPI wheel is a CUDA
+  build and fails with `libnvrtc.so.13: cannot open shared object file`. The script handles this.
+- **Run** (from the repo dir, because demo.py downloads weights into `./weights` and `./ext_weights`):
   ```bash
-  pip install torch torchvision torchaudio --index-url https://download.pytorch.org/whl/cu118
-  cd vendor/MMAudio && pip install -e .
-  python demo.py --duration=8 --video=clip.mp4 --prompt "footsteps on gravel" --negative_prompt "music"
+  cd vendor/MMAudio
+  ../.venvs/mmaudio/bin/python demo.py --variant small_16k --duration 8 --video clip.mp4 \
+      --prompt "footsteps on gravel" --negative_prompt "music" --output /path/to/out
   ```
-  Output `.flac` + muxed `.mp4` in `./output`. Default model `large_44k_v2` (~3.9 GB, auto-download from
-  Hugging Face), ~6 GB VRAM in fp16. Omit `--video` for text-to-audio. Keep clips near 8 s; for longer
-  scenes generate per shot and mix.
+  Output `<name>.flac` + `<name>.mp4` (video with the new audio, cut to the shorter of clip and duration).
+  Verified on CPU in the cloud container: `small_16k`, 8 s clip, ~2.5 min wall time. First run downloads
+  ~6.3 GB (601 MB model into `weights/`, 2 GB synchformer/VAE into `ext_weights/`, 3.7 GB CLIP into
+  `~/.cache/huggingface`). On CPU use `small_16k`. The default `large_44k_v2` (~3.9 GB, 44.1 kHz, better
+  quality) is untested here; on a GPU it needs ~6 GB VRAM in fp16. Omit `--video` for text-to-audio. Keep
+  clips near 8 s; for longer scenes generate per shot and mix.
 - **Commercial work:** the license forbids it. Use ChatCut `submit_sound` or licensed SFX instead, and tell the user why.
 
 ### 4.9 ACE-Step 1.5 — music generation and editing
