@@ -17,7 +17,8 @@ This repository is a video-editing workspace with a pinned toolkit of 11 upstrea
   Offline: `scripts/install-ml.sh asr`, then `vendor/.venvs/asr/bin/python scripts/transcribe.py` (default `egy`,
   verbatim with Latin English words, for rough-cut and captions; `--model large` for a tidier transcript).
   Benchmark and commands: PLAYBOOK §4.12.
-- Skills in `.claude/skills/`: rough-cut, b-roll, storyboard, motion-graphics, rea-video, raea, openscreen-*.
+- Skills in `.claude/skills/`: rough-cut, b-roll, storyboard, motion-graphics, rea-video, raea, openscreen-*,
+  and the house skill pixel-style (written here, not vendored).
 
 ## Design system: TripleOneBars (all motion graphics)
 - Every motion graphic, title, caption, lower third, end card and on-screen text uses the TripleOneBars design
@@ -44,3 +45,4 @@ These instructions take precedence over their `references/before-you-start.md`:
 - If a tool can't run here, say so and name the fallback from PLAYBOOK.md (often the ChatCut MCP).
 - Don't edit files under `.claude/skills/` by hand: change pins in `tools/repos.tsv` and run
   `scripts/update-tools.sh` or `scripts/sync-skills.sh`.
+  Exception: `.claude/skills/pixel-style/` is a house skill with no upstream; edit it directly.

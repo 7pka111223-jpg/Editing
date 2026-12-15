@@ -26,6 +26,7 @@ running a GPU or desktop tool somewhere it cannot run.
 | **Egyptian Arabic ASR** (`scripts/transcribe.py`) | local Whisper models, word timestamps | ✅ **CPU**: `egy` ~0.55× real time, `large` ~1.7× (verified) · Deepgram `ar-EG` in the cloud is more accurate | ✅ float16, much faster | ✅ CPU |
 | **OpenScreen** | desktop app + MCP + 7 skills | ❌ needs a display and the installed app | ✅ (Linux: X11/PipeWire) | ✅ |
 | **gaze-correction-cam** | live webcam tool | ❌ webcam only, no file input | ⚠️ Python source only | ✅ prebuilt app |
+| **pixel-style** (house skill) | skill + `pixel_style.py` (ffmpeg + numpy + Pillow) + Resolve guide | ✅ **CPU, verified**: ~0.5 s/frame at 1080×1920 with motion blur ×3; previews in seconds | ✅ | ✅ (Resolve steps untested) |
 
 **Cloud environment "Editing"** (personal, linked to this repo; created 2026-12-06). It adds these hosts
 to the usual package registries: `raea.io`, `huggingface.co` + its download hosts (`us.aws.cdn.hf.co`,
@@ -83,6 +84,7 @@ default style; its README says how to apply it per tool (ChatCut Design Style `d
 | Code-rendered video, motion graphics, 3D scenes, games on GPU | **raea** | HyperFrames, Remotion |
 | Screen-recording demo of an app, auto zooms, cursor polish, PR video | **OpenScreen** (`openscreen-demo`) | raea / HyperFrames UI mock-ups |
 | Fix eye contact (speaker reading a script) | **gaze-correction-cam**, only live during recording | see §4.11 for what it cannot do |
+| Edit a talking head in the "pixel style" (word-by-word text with one popping keyword, video cards, red pixel trails, face zoom → pull-out, SFX on every move) | **pixel-style** (`pixel_style.py`, §4.13); `"variant": "tripleonebars"` for TOB videos | DaVinci Resolve steps in `references/resolve.md`; overlay MOV + Resolve (hybrid); t1motion for plain TOB graphics |
 
 ---
 
@@ -99,6 +101,9 @@ default style; its README says how to apply it per tool (ChatCut Design Style `d
 5. **b-roll**: shot list from what is *said*, `stock.py search` → `get` → `assemble.py`.
 6. **ACE-Step** or library music under the voice; **MMAudio** for foley on silent b-roll (slow on CPU).
 7. Check frames before, during and after every cut and cutaway; check audio sync. Never overwrite the source.
+
+For the **pixel style**, run steps 1 and 5 as usual, then replace step 4 with **pixel-style** on the
+rough cut (it grades, moves the camera, adds text/cards and the SFX layer); add music after.
 
 ### B. Reference video → remake
 
@@ -374,6 +379,29 @@ Needs the desktop app and its MCP server on the user's machine; not possible in 
 - **Gotchas:** PyAV 19 breaks faster-whisper (`metadata_errors` TypeError): keep `av<19`. Read every caption
   before burning it in: all models still mishear names and technical terms. A bare "ال" before an English word
   is merged into one token (`الـexperiments`).
+
+### 4.13 pixel-style — the "pixel style" talking-head look (house skill)
+
+- **What:** Vlad Sateev's "pixel style" (YouTube `CmM7GLr6j60`) turned into a skill: grade, word-by-word text
+  with one popping keyword, video pop-up cards, red pixel trails, guide line, zoom on the face then a
+  fast-then-slow pull-out onto a background plate, and a sound on every move. Built from the tutorial's
+  narration (the video itself was blocked by the proxy), so its timings are his and its sizes/colours are
+  chosen defaults; see `references/source-breakdown.md`.
+- **Use when:** someone asks for this look or its parts, with FFmpeg or DaVinci Resolve.
+- **Commands:**
+  ```bash
+  S=.claude/skills/pixel-style/scripts/pixel_style.py
+  python3 $S spec.json --words talk.words.json --preview 1.3    # one still
+  python3 $S spec.json --words talk.words.json                  # full render + SFX mix
+  python3 $S spec.json --words talk.words.json --overlay-only   # ProRes 4444 alpha for Resolve
+  ```
+  Times in the spec can be `"word:video"` (needs the word-timed transcript). Spec reference and plain-ffmpeg
+  recipes: `references/ffmpeg.md`; Resolve: `references/resolve.md`.
+- **Brand:** `"variant": "tripleonebars"` for TOB videos: no overshoot, no glow, no pixel trails, square cards,
+  Triple Red, Bebas Neue (`references/tripleonebars.md`). `"faithful"` only for client/other-brand work.
+- **Gotchas:** synth SFX (`synth:*`) are placeholders, use ChatCut `submit_sound` or library sounds for
+  delivery; `--overlay-only` has no footage, grade or camera move; it refuses to overwrite the source.
+  This is a **house skill**: not vendored, survives `sync-skills.sh`, and is edited by hand.
 
 ---
 

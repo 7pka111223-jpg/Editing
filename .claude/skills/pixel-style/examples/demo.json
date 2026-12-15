@@ -1,0 +1,28 @@
+{
+  "_comment": "Demo beat sheet. Paths are relative to this file. All times are SOURCE seconds; with --words you can write \"word:VIDEO\" instead of a number. Make the test media with: bash ../scripts/make_test_media.sh <dir>",
+  "source": "media/talk.mp4",
+  "out": "media/pixel_demo.mp4",
+  "variant": "faithful",
+  "start": 0,
+  "end": 7,
+  "size": [1080, 1920],
+  "grade": {"contrast": 1.12, "saturation": 1.28, "brightness": -0.02, "crush": 0.06},
+  "camera": [
+    {"t": 0.0, "scale": 1.6, "x": 0.5, "y": 0.32},
+    {"t": 2.2, "scale": 0.92, "x": 0.5, "y": 0.5, "ease": "expo"}
+  ],
+  "background": "auto",
+  "text": [
+    {"role": "line", "text": "How to animate a proper", "t": 0.6, "y": 0.27, "out": 6.4},
+    {"role": "keyword", "text": "video", "t": 1.2, "y": 0.355, "out": 6.4},
+    {"role": "sub", "text": "in After Effects", "t": 1.65, "y": 0.44, "out": 6.4}
+  ],
+  "cards": [
+    {"clip": "media/c1.mp4", "t": 1.35, "x": 0.22, "y": 0.66, "w": 0.26, "out": 6.2},
+    {"clip": "media/c2.mp4", "t": 1.48, "x": 0.50, "y": 0.68, "w": 0.26, "out": 6.25},
+    {"clip": "media/c3.mp4", "t": 1.61, "x": 0.78, "y": 0.66, "w": 0.26, "out": 6.3}
+  ],
+  "pixels": {"t": 1.2, "block": 12, "width": 2, "travel": 0.7, "lag": 0.25},
+  "guide": {"t": 1.5},
+  "sound": {"auto": {"whoosh": "synth:whoosh", "ui": "synth:ui", "pixels": "synth:tick"}}
+}
