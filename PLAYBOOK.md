@@ -4,9 +4,77 @@ The agent's field guide to the toolkit installed in this repository: what each t
 it, when not to, and the exact commands. Read section 1 before promising anything. Most failures come from
 running a GPU or desktop tool somewhere it cannot run.
 
+**Making a TikTok / Instagram Reel** (the main job here): §0 is the delivery spec every reel must meet,
+§1 says what runs where, §3.A–E are the reel pipelines, §4.7 is rotoscoping (cutting a subject out).
+
 - Pinned versions: [`tools/repos.tsv`](tools/repos.tsv)
 - Full upstream checkouts: `vendor/<name>/` (git-ignored, recreated by `scripts/bootstrap.sh`)
 - Agent skills: `.claude/skills/<name>/` (committed, so they load in every session of this repo)
+- Research notes: [`docs/research/`](docs/research/) (e.g. `rotoscoping-tools.md`, with sources)
+
+---
+
+## 0. Short-form reel spec (TikTok / Instagram Reels): every reel meets this
+
+The tools disagree on canvas, frame rate, safe zones and loudness (several default to 16:9 or 24 fps). This
+section wins over any skill's default. Sources: Instagram Help Center "Reel size & aspect ratios"
+(help.instagram.com/1038071743007909), TikTok Studio upload help as quoted 2026-12 (its pages refused our
+fetch), Meta Ads Guide safe zones; the rest is house practice proven on `projects/ladies-only/`.
+
+**Canvas and file**
+
+| Setting | Value | Why |
+|---|---|---|
+| Frame | **1080×1920, 9:16**, square pixels | fills both apps; IG accepts 1.91:1–9:16, TikTok min 720×1280 |
+| Frame rate | **30 fps CFR** (or the footage's own 25/60, constant) | **IG asks ≥ 30 fps: never deliver 24 fps** (lemo-opuscar and animate default to 24: pass 30) |
+| Length | 15–60 s typical; hook in the first 1–2 s, the proposition by 3 s | TikTok's ad guidance: proposition within 3 s, hook developed by 6 s (`tesseract-video/references/ad-hooks.md`) |
+| Video | H.264 High, `yuv420p`, BT.709, CRF 18 (`-preset slow`), `+faststart` | plays everywhere; both apps re-encode anyway |
+| Audio | AAC-LC 48 kHz stereo 192 kb/s, **−14 LUFS integrated, true peak ≤ −1 dBTP** | the target nearly every skill here uses; music under voice, ducked |
+| Frame 0 | a real picture of the hook, never black or a logo | it is the thumbnail and what a scroller sees |
+| Sound off | every claim readable without audio (captions burned in) | feeds autoplay muted |
+
+**Safe zones (1080×1920).** The apps' buttons, captions and progress bar cover the edges. Two tiers:
+
+| Tier | Top | Bottom | Right | Left | Use |
+|---|---|---|---|---|---|
+| **Keep-out (organic posts)** | 210 px | 420 px (nothing below y 1500) | 140 px (x ≤ 940) | 60 px | all text, faces in close-ups, logos, CTAs |
+| **Strict (ads, or unsure)** | 270 px | 672 px (nothing below y 1248) | 140 px | 65 px | Meta Ads Guide: 14 % top, 35 % bottom, 6 % sides |
+
+Captions sit with their **bottom edge between y 1250 and 1450** for organic reels (Ladies Only: y 1333–1460),
+≤ y 1248 when the reel may run as an ad. Check a still against the keep-out boxes:
+
+```bash
+ffmpeg -ss 1.5 -i reel.mp4 -frames:v 1 -vf "drawbox=x=0:y=0:w=1080:h=210:color=red@0.35:t=fill,\
+drawbox=x=0:y=1500:w=1080:h=420:color=red@0.35:t=fill,drawbox=x=940:y=0:w=140:h=1920:color=red@0.35:t=fill,\
+drawbox=x=0:y=0:w=60:h=1920:color=red@0.35:t=fill,drawbox=x=0:y=1248:w=1080:h=2:color=yellow:t=fill" safe.png
+```
+
+Engine checkers do the same: `npx hyperframes check --safe-zone tiktok|reels`, `raea check out.mp4 --shape 9:16
+--platform tiktok`, animate's `tools/review.mjs`. Their numbers differ slightly from these; this table wins.
+
+**Final encode** (from any master: ProRes, lossless x264, PNG sequence → mp4):
+
+```bash
+ffmpeg -i master.mov -af loudnorm=I=-14:TP=-1:LRA=11:print_format=summary \
+  -vf "scale=1080:1920:flags=lanczos,fps=30,format=yuv420p" -c:v libx264 -profile:v high -preset slow -crf 18 \
+  -color_primaries bt709 -color_trc bt709 -colorspace bt709 -c:a aac -b:a 192k -ar 48000 \
+  -movflags +faststart -n reel.mp4
+ffmpeg -i reel.mp4 -af ebur128=peak=true -f null - 2>&1 | tail -12    # PowerShell: | Select-Object -Last 12
+ffprobe -v error -show_entries stream=width,height,r_frame_rate,codec_name:format=duration -of compact reel.mp4
+```
+
+Single-pass `loudnorm` lands within ~1 LU; for an exact level run it twice (measure with `print_format=json`,
+then feed `measured_*`). **Exception:** Tesseract's own export is already mixed to target; its skill forbids
+re-normalising it with ffmpeg, so only remux.
+
+**Reframing 16:9 → 9:16.** Recompose (re-lay graphics, move the camera) rather than crop when the source is a
+graphic. For a centred talking head, a crop is fine: `-vf "crop=ih*9/16:ih,scale=1080:1920"`; shift the crop
+`x` to keep the face on the vertical third line.
+
+**Delivery QA (look, don't assume):** frame 0 is the hook; a contact sheet across every cut
+(`ffmpeg -i reel.mp4 -vf "fps=2,scale=270:-1,tile=8x4" -frames:v 1 sheet.png`); captions inside the keep-out
+boxes and readable muted; one red thing per frame (TripleOneBars); loudness and true peak measured; `ffprobe`
+shows 1080×1920, 30 fps, the expected duration. Say what was measured vs. what you could not hear.
 
 ---
 
@@ -20,13 +88,22 @@ running a GPU or desktop tool somewhere it cannot run.
 | **motion-graphics** | router skill (no code) | ✅ routes to HyperFrames/Remotion/etc. | ✅ | ✅ |
 | **rea-video** | CLI + skill, CPU | ✅ installed and verified (`rea-video decompose`) | ✅ | ✅ |
 | **raea** | GPU render engine + skill | ✅ **CPU via software Vulkan** (installed by the hook, verified, ~32 ms/frame at 720p) | ✅ (Vulkan driver) | ✅ best supported |
-| **RobustVideoMatting** | model | ✅ **CPU via `scripts/matte.py`** (ONNX, verified) | ✅ PyTorch/CUDA, real-time | ✅ CoreML / CPU |
+| **RobustVideoMatting** | model (people cutout) | ✅ **CPU via `scripts/matte.py`** (ONNX, verified) | ✅ PyTorch/CUDA, real-time | ✅ CoreML / CPU |
+| **SAM 2.1** (`scripts/roto.py`) | model (any-object cutout from points/box) | ⚠️ CPU works, slow: trim to the shot (`scripts/install-ml.sh roto`) | ✅ CUDA (verified on the RTX 2000 Ada laptop, §4.7) | ⚠️ CPU/MPS, untested |
+| **rembg** (stills) | CLI, ONNX | ✅ CPU (in the `roto` venv) | ✅ | ✅ |
 | **MMAudio** | model (video → sound) | ✅ **CPU, slow**: `small_16k` verified, ~2.5 min per ≤8 s clip (mostly model load) | ✅ ~6 GB VRAM | ⚠️ untested upstream |
 | **ACE-Step 1.5** | model (text → music) | ✅ **CPU via `scripts/music.py`** (verified: ~47 s per 10–12 s clip + ~15–45 s load; peaks ~13.5 GB RAM) | ✅ ≥4 GB VRAM | ✅ MLX scripts |
 | **Egyptian Arabic ASR** (`scripts/transcribe.py`) | local Whisper models, word timestamps | ✅ **CPU**: `egy` ~0.55× real time, `large` ~1.7× (verified) · Deepgram `ar-EG` in the cloud is more accurate | ✅ float16, much faster | ✅ CPU |
 | **OpenScreen** | desktop app + MCP + 7 skills | ❌ needs a display and the installed app | ✅ (Linux: X11/PipeWire) | ✅ |
 | **gaze-correction-cam** | live webcam tool | ❌ webcam only, no file input | ⚠️ Python source only | ✅ prebuilt app |
 | **pixel-style** (house skill) | skill + `pixel_style.py` (ffmpeg + numpy + Pillow) + Resolve guide | ✅ **CPU, verified**: ~0.5 s/frame at 1080×1920 with motion blur ×3; previews in seconds | ✅ | ✅ (Resolve steps untested) |
+| **lemo-opuscar** | 99 code film styles + skill | ⚠️ Node 20+, ffmpeg 7+, Python 3.11+, headless Chromium; default 1920×1080 **24 fps**: pass `--size 1080x1920` and 30 fps for reels; ✦ styles need an image generator | ✅ | ✅ |
+| **Tesseract** (`tsrct`) | CLI binary + 6 skills | ⚠️ CLI 0.10.0 not installed by bootstrap (GitHub Releases zip, §4.15); Vulkan (lavapipe on CPU); Linux H.264 needs an external ffmpeg | ✅ (Windows bundle unsigned: SmartScreen) | ✅ |
+| **HyperFrames** | CLI (`npx hyperframes`) + 9 skills | ✅ Node ≥ 22.19 + ffmpeg + Chrome (`npx hyperframes browser ensure`); default canvas 16:9: init with `--resolution portrait` | ✅ | ✅ |
+| **Remotion** | React video framework + 14 skills | ✅ Node; set 1080×1920 on `<Composition>`; whisper-webgpu captions and video-matting need a GPU | ✅ | ✅ |
+| **animate** | canvas procedural animation skill | ✅ Node 18+, Playwright Chromium, ffmpeg; intake default 9:16 at **24 fps**: set 30 for Reels | ✅ | ✅ |
+| **yt-dlp** | Python CLI | ✅ `vendor/.venvs/yt-dlp` (Unlicense) | ✅ | ✅ |
+| **Agent-Reach** | Python CLI + skill | ✅ `vendor/.venvs/agent-reach` (MIT); research only, **no TikTok channel**, Instagram shallow | ✅ | ✅ |
 
 **Cloud environment "Editing"** (personal, linked to this repo; created 2026-12-06). It adds these hosts
 to the usual package registries: `raea.io`, `huggingface.co` + its download hosts (`us.aws.cdn.hf.co`,
@@ -52,6 +129,23 @@ On your own machine, export the same variable names in your shell.
 There is **no GPU** in cloud containers. Software Vulkan (Mesa lavapipe) makes raea work; PyTorch models run
 on CPU-only wheels (`scripts/install-ml.sh`).
 
+**The user's Windows laptop** (checked 2026-12-20): Windows 11, i7-13850HX, 64 GB RAM, **NVIDIA RTX 2000 Ada
+Laptop GPU, 8 GB** (driver 596.71), Node 24, Python 3.12, ffmpeg 9.1, Git Bash at
+`%LOCALAPPDATA%\Programs\Git\bin\bash.exe` (not on PATH: run the repo's `.sh` scripts with it). Differences
+from the cloud:
+- venvs keep executables in `Scripts\` (`vendor\.venvs\roto\Scripts\python.exe`), not `bin/`.
+- **Hugging Face is blocked by the corporate network** (Parsons app filter, HTTP 503 "Application Blocked").
+  GitHub releases, `dl.fbaipublicfiles.com`, PyPI and `download.pytorch.org` work. Anything whose weights come
+  only from the Hub (ACE-Step, MMAudio's CLIP, the Arabic ASR models, SAM 3, BEN2, Remotion matting models)
+  runs in the cloud session instead. Never route around the filter.
+- Installed here: `vendor/` for the 8 newest repos (the older pins are fetched by `bootstrap.sh` when run),
+  venvs `yt-dlp`, `agent-reach`, `roto`. Not installed: `tsrct`, `raea`, Playwright Chromium, OpenScreen.
+- **Transient launch/network failures** happen on this managed machine: a child process dying with
+  `0xC0000142` (3221225794) or Python's `WinError 10013` on a download. Both cleared on a plain retry; retry
+  once before debugging. `scripts/roto.py` retries ffmpeg launches by itself.
+- PowerShell 5 wraps anything a native tool writes to stderr as `NativeCommandError` and sets exit code 1
+  when you redirect `2>&1`; judge success by the tool's own output and files, or run through `cmd /c`.
+
 When a tool cannot run here, the connected **ChatCut** MCP (`mcp__chatcut__*`) covers much of the same
 ground in the cloud: timeline edits, captions, `submit_music`, `submit_sound`, `isolate_voice`, stock media.
 **HyperFrames** (`mcp__HyperFrames_by_HeyGen__*` or `npx skills add heygen-com/hyperframes`) is the
@@ -69,54 +163,112 @@ default style; its README says how to apply it per tool (ChatCut Design Style `d
 
 ## 2. "I want to…" → use this
 
+When two tools can do a job, take the first choice unless its row in §1 says it can't run where you are.
+
+**Cut, captions, sound (the talking-head reel)**
+
 | Goal | First choice | Fallback / partner |
 |---|---|---|
-| Strip silences, ums, false starts, repeated takes from talking-head footage | **rough-cut** | ChatCut `clean_script` + Script edits if the project lives in ChatCut |
-| Add stock cutaways over a talking head, keep original audio | **b-roll**: ChatCut `search_stock_media` → `curl` → `assemble.py` (§4.2) | `stock.py` if keys are set; ChatCut `edit_item` if the project lives in ChatCut |
-| Plan and approve motion graphics before building them | **storyboard** | a plain shot list (`storyboard.md`) if no Deepgram key |
-| Pick a tool for a title, lower third, 3D shot, explainer | **motion-graphics** (router), styled with TripleOneBars; **t1motion** skill first for TripleOneBars talking-head reels | builds with HyperFrames / Remotion / Three.js / raea |
-| "How was this video made? Is it AI? How do I remake it?" | **rea-video** | — |
-| Split a video's audio into voice / music / effects stems | **rea-video** `stems` | ACE-Step track separation (GPU) |
-| Remove / replace the background behind a person (no green screen) | **RobustVideoMatting** via `scripts/matte.py` | ChatCut segmentation effects |
-| Generate synced sound effects / foley for a silent or AI clip | **MMAudio** (GPU; CPU works, ~2.5 min per clip) | ChatCut `submit_sound`; raea `raea make sao` |
-| Generate a music bed, cover, or stems; get BPM/key of a track | **ACE-Step 1.5** (`scripts/music.py` for beds; GPU for covers, stems, long tracks) | ChatCut `submit_music`, library music |
-| Word-timed transcript or captions of Egyptian Arabic (or Arabic + English) speech | **Deepgram nova-3 `language=ar-EG`** (most accurate, already configured) | `scripts/transcribe.py` (local, §4.12): `egy` for captions, `large` offline |
-| Code-rendered video, motion graphics, 3D scenes, games on GPU | **raea** | HyperFrames, Remotion |
-| Screen-recording demo of an app, auto zooms, cursor polish, PR video | **OpenScreen** (`openscreen-demo`) | raea / HyperFrames UI mock-ups |
-| Fix eye contact (speaker reading a script) | **gaze-correction-cam**, only live during recording | see §4.11 for what it cannot do |
-| Edit a talking head in the "pixel style" (word-by-word text with one popping keyword, video cards, red pixel trails, face zoom → pull-out, SFX on every move) | **pixel-style** (`pixel_style.py`, §4.13); `"variant": "tripleonebars"` for TOB videos | DaVinci Resolve steps in `references/resolve.md`; overlay MOV + Resolve (hybrid); t1motion for plain TOB graphics |
+| Word-timed transcript (any language) | **Deepgram nova-3** (`language=ar-EG` for Egyptian Arabic; configured in the cloud) | `scripts/transcribe.py` offline (§4.12); `npx hyperframes transcribe --model small --language <code>` (its default `small.en` *translates* non-English) |
+| Strip silences, ums, false starts, repeated takes | **rough-cut** (cuts from the transcript) | ChatCut `clean_script`; never a global `silencedetect` or `auto-editor` threshold pass |
+| Burned-in captions, TripleOneBars, word highlight | **t1motion** when the skill is listed (account skill, not in this repo); else **HyperFrames** portrait captions styled with `tokens.css` (§3.A step 6) | pixel-style (its own word-by-word look); raea `<Captions/>` on a GPU machine. One caption system per reel |
+| Add stock cutaways, keep the voice | **b-roll**: ChatCut `search_stock_media` → `curl` → `assemble.py` (§4.2) | `stock.py` if keys are set |
+| The "pixel style" (word-by-word text, popping keyword, cards, face zoom → pull-out, SFX on every move) | **pixel-style** (§4.13), `"variant": "tripleonebars"` for TOB | Resolve guide in the skill |
+| Music bed | **ACE-Step** `scripts/music.py` (cloud: Hub weights) | ChatCut `submit_music`; HyperFrames `media-use` catalog (sign-in) |
+| Sound effects | **Openverse CC0/CC-BY**, licence verified per ID (`projects/ladies-only/motion/sfxlib/openverse/verify.sh`; `media-use`) | ChatCut `submit_sound`; MMAudio for foley (**non-commercial weights**) |
+| Loudness to −14 LUFS / −1 dBTP | the §0 final encode | `npx hyperframes normalize-audio --lufs=-14` (its default is −16) |
+| Fix eye contact | **gaze-correction-cam**, live while recording only | §4.11 |
+
+**Cut a subject out (rotoscoping, §4.7)**
+
+| Goal | First choice | Fallback |
+|---|---|---|
+| A **person** over new graphics / text behind the speaker / background swap | **RVM** `scripts/matte.py` (automatic, temporal) | `npx hyperframes remove-background` (per-frame, quick WebM + hole-cut plate) |
+| **Any object** or **one person of several** (product, pet, hand, prop) | **SAM 2.1** `scripts/roto.py` with points/box the agent picks on a grid | Cutie; SAM 3 text prompt (cloud only, gated weights) |
+| A **still** cutout (thumbnail, sticker, freeze-frame) | **rembg** `-m birefnet-general` / `birefnet-portrait -dc` | `rembg -m sam` with a point; `npx hyperframes remove-background x.jpg -o x.png` |
+
+**Make graphics and whole reels in code**
+
+| Goal | First choice | Fallback |
+|---|---|---|
+| Titles, lower thirds, overlays, kinetic text over footage | **HyperFrames** (§4.16), TOB tokens | Remotion (§4.17), raea (§4.6); `motion-graphics` router when unsure |
+| Faceless explainer / story reel in a strong illustrated style | **animate** (§4.18: cut paper, riso, math, pixel…) or **lemo-opuscar** (§4.14: 99 styles) | HyperFrames `types/explainer.md` |
+| 3D, games, GPU motion, cut takes by their words | **raea** (§4.6) | Tesseract-3d (§4.15) |
+| Editable project the user can reopen (`.tsrct`), DAW-grade audio | **Tesseract** (§4.15), after the licence check | HyperFrames |
+| Port an old Remotion / Lottie / Three.js piece | **remotion-to-hyperframes** | keep it in Remotion |
+| Screen-recording demo, PR video | **OpenScreen** `openscreen-demo` (desktop app) | HyperFrames UI mock-ups, stageshow |
+| Plan and approve graphics as stills first | **storyboard** | a plain `storyboard.md` / HTML board as in `projects/ladies-only/motion/storyboard/` |
+
+**Research and reference**
+
+| Goal | First choice | Fallback |
+|---|---|---|
+| "How was this reel made? Is it AI? How do I remake it?" | **rea-video** (§4.5) | HyperFrames `reverse-any-video` (Pro, paid) to rebuild |
+| Download a reference video/audio/subtitles | **yt-dlp** (§4.19), media the user may use | — |
+| Read posts, comments, transcripts, trends on X, Reddit, YouTube, Bilibili… | **Agent-Reach** (§4.20); no TikTok channel | built-in web tools |
+| Split a video's audio into voice / music / effects | **rea-video** `stems` | ACE-Step track separation (GPU) |
 
 ---
 
 ## 3. Standard pipelines
 
-### A. Talking-head video, raw take → publishable
+Every pipeline ends in the §0 encode and QA. Masters are lossless (`-qp 0`) or ProRes; only the last step is lossy.
 
-1. **rough-cut**: transcribe the *original* file with word timestamps → find dead air and bad takes from
-   the transcript → refine each cut in a ±2 s `silencedetect` window → one keep-list → one ffmpeg pass.
-2. **RobustVideoMatting** (optional): `scripts/matte.py rough.mp4 --alpha-mov speaker.mov` when the speaker
-   goes over a new background or graphics go *behind* them.
-3. **storyboard** (optional): one still per planned graphic, Accept / Revise / New idea, before building.
-4. **motion-graphics** → build the accepted graphics (alpha MOV when over footage).
-5. **b-roll**: shot list from what is *said*, `stock.py search` → `get` → `assemble.py`.
-6. **ACE-Step** or library music under the voice; **MMAudio** for foley on silent b-roll (slow on CPU).
-7. Check frames before, during and after every cut and cutaway; check audio sync. Never overwrite the source.
+### A. Talking-head reel, raw take → posted
 
-For the **pixel style**, run steps 1 and 5 as usual, then replace step 4 with **pixel-style** on the
-rough cut (it grades, moves the camera, adds text/cards and the SFX layer); add music after.
+0. **Ingest.** `ffprobe` the take. Phone footage is often variable frame rate: convert once to a CFR
+   mezzanine (`ffmpeg -i raw.mov -vf fps=30 -c:v libx264 -crf 12 -c:a aac -b:a 256k take30.mp4`) and edit that,
+   so mattes, captions and audio stay in sync. Never overwrite the original.
+1. **Transcript** with word times (Deepgram nova-3; `ar-EG` for Egyptian Arabic), from the original take.
+2. **rough-cut**: dead air and bad takes from the transcript → one keep-list → one ffmpeg pass (§4.1).
+   Re-transcribe the cut (or shift the word times) before captions.
+3. **Frame**: 1080×1920. Crop a 16:9 talking head with the face on the upper third line; check a still
+   against the §0 keep-out boxes.
+4. **Hook and plan.** First 1–2 s: the strongest line or picture, motion before the first word (Ladies Only:
+   blur-zoom lands at 0.78 s, first word at 1.12 s). Plan each graphic with its time and its word; optional
+   **storyboard** for approval.
+5. **Rotoscope** only where a graphic must sit *behind* the speaker or the background changes (§4.7). Matte
+   just those frames (Ladies Only matted frames 1–84 only) and exit graphics before a head crosses them
+   rather than trusting the matte at contact.
+6. **Captions and graphics** in TripleOneBars. Engines, in order: t1motion (if listed) → HyperFrames portrait
+   (`npx hyperframes init reel --resolution portrait`, link `design/tripleonebars/tokens.css`; groups of 2–5
+   words; one red highlight block gliding between words, as in `projects/ladies-only/motion/src/reel.html`;
+   bottom edge y 1250–1450) → pixel-style for its look. Arabic in Cairo 900, English loanwords in Bebas Neue.
+7. **B-roll** over lines that name something visual (§4.2); keep the voice.
+8. **Music and SFX.** Bed ~25 % longer than needed (ACE-Step tails go silent), EQ'd out of the voice
+   (−4 dB at 2.5 kHz, −2 dB at 350 Hz in Ladies Only), bed at about −23 LUFS before ducking ~5 dB under the
+   voice. One SFX per visible event, aligned on its transient, CC0/CC-BY verified per ID, credited.
+9. **Render** the master (HyperFrames `render --quality delivery`, or a frame-exact Playwright renderer like
+   `projects/ladies-only/motion/render_hq.js` with **fps 30**, not its default 29.97), then §0.
 
-### B. Reference video → remake
+### B. Reference reel → remake
 
-1. `rea-video survey ref.mp4 -o out/ref` (agent looks at the tiles), then `decompose`, `review`,
-   `apply-review`, `summary`.
-2. Read `out/ref/VIDEO.md` first, then `video/timeline.md`. Do not read `breakdown.json` (hundreds of KB).
-3. Follow the per-shot route: live shots → shooting plan; code shots → motion-graphics / raea / Remotion;
-   AI shots → capsule-cinema or ChatCut; music → ACE-Step; SFX → MMAudio.
+1. `yt-dlp -f "bv*+ba/b" -o "ref/%(id)s.%(ext)s" <url>` (only media the user may analyse; `ref/` stays out of git).
+2. `rea-video survey ref/x.mp4 -o out/ref` (look at the tiles), then `decompose`, `review`, `apply-review`,
+   `summary`. Read `out/ref/VIDEO.md` first, then `video/timeline.md`; skip `breakdown.json`.
+3. Route each shot: live → shooting plan; code → HyperFrames / animate / raea; captions → step A.6;
+   music → ACE-Step; SFX → step A.8. Copy the structure and timing, never the creator's assets or identity.
 
-### C. Software demo / PR video
+### C. Faceless explainer / story reel, all in code
 
-OpenScreen `openscreen-demo` end to end (record → zoom/callouts → sound → review → export → attach to PR).
-Needs the desktop app and its MCP server on the user's machine; not possible in a cloud container.
+1. Pick the engine: **animate** for its procedural styles (intake default 9:16; set fps 30), **lemo-opuscar**
+   for one of 99 named styles (`--size 1080x1920`, 30 fps), **HyperFrames** for TOB-branded explainers
+   (`references/types/explainer.md`, `types/vertical.md`), **raea** for 3D on a GPU machine.
+2. Style: a named animate/lemo style brings its own look; use it when the user asked for that style or for a
+   client. Otherwise TripleOneBars.
+3. Voice: the user's recording, or a TTS they approve; time pictures to the words.
+4. Each engine's own review (`node tools/review.mjs`, `npx hyperframes check`, `raea check`), then §0.
+
+### D. Product / object reel with cutouts
+
+1. `scripts/roto.py clip.mp4 --grid f0.png`, look, pick points/box → `--check` → `--alpha-mov`/`--webm` (§4.7).
+2. Stills for stickers and thumbnails: `rembg i -m birefnet-general -dc product.jpg product.png`.
+3. Text behind the object: plate → text → cutout (layering recipes in §4.7), then §0.
+
+### E. Software demo reel
+
+OpenScreen `openscreen-demo` end to end with 9:16 export (`openscreen-deliver`). Needs the desktop app and its
+MCP server on the user's machine; not possible in a cloud container. Otherwise mock the UI in HyperFrames.
 
 ---
 
@@ -245,23 +397,101 @@ Needs the desktop app and its MCP server on the user's machine; not possible in 
   Judge success by the `APPLIED  N frames rendered` line and by looking at frames, not by the exit code.
 - `raea doctor` checks the folder and skill against the installed version.
 
-### 4.7 RobustVideoMatting — background removal for people
-- **Repo:** PeterL1n/RobustVideoMatting (GPL-3.0) · **Helper:** `scripts/matte.py` (this repo).
-- **Use when:** cut a person out of normal footage (no green screen): new background, text behind the
-  speaker, alpha overlay. Human-specific; poor on objects or animals.
-- **CPU (works here, verified):**
+### 4.7 Rotoscoping — cut a subject out of its background (RVM, SAM 2.1, rembg)
+
+Research with sources, licences and the tools not chosen: [`docs/research/rotoscoping-tools.md`](docs/research/rotoscoping-tools.md).
+Install once: `scripts/install-ml.sh roto` (venv `vendor/.venvs/roto`: PyTorch CUDA or CPU, SAM 2.1 from the
+pinned `vendor/sam2`, rembg, onnxruntime; SAM 2.1 tiny/small weights into `vendor/models/` from Meta's CDN).
+On Windows the same venv is `vendor\.venvs\roto\Scripts\python.exe` (below: `$PY`).
+
+| Subject | Tool | Prompt | Output |
+|---|---|---|---|
+| A person (talking head, dancer, athlete) | **RVM** `scripts/matte.py` | none, automatic | ProRes 4444 + audio, green comp, matte |
+| Any object, or one person among several | **SAM 2.1** `scripts/roto.py` | points / box picked on a grid | ProRes 4444 + audio, VP9 WebM alpha, matte, PNG masks, contact sheet |
+| A still (thumbnail, sticker, freeze-frame) | **rembg** | none (or a point with `-m sam`) | PNG with alpha |
+
+**The loop, whatever the tool:** trim to the shot first → cut out → look at a contact sheet (hair, hands,
+fast motion, the frame edges, the frames where the subject touches a graphic) → fix (more points, another
+prompt frame, `--model resnet50`) → composite. Matte only the frames that need it.
+
+#### 4.7a RobustVideoMatting: people, automatic
+- **Repo:** PeterL1n/RobustVideoMatting (GPL-3.0; using it to make videos is fine) · **Helper:** `scripts/matte.py`.
+- Recurrent (temporally stable) human matting; poor on objects and animals; it mattes **every** person in frame.
   ```bash
-  PY=vendor/.venvs/rea-video/bin/python
   $PY scripts/matte.py in.mp4 --alpha-mov speaker.mov   # ProRes 4444 + alpha, original audio
   $PY scripts/matte.py in.mp4 --green green.mp4          # composite on green, H.264
   $PY scripts/matte.py in.mp4 --matte matte.mp4          # greyscale alpha
   ```
-  `--model resnet50` for slightly better edges; `--downsample` 0.25 (4K/1080p close-up) … 0.6 (≤512 px or
-  full body). Measured ~7.7 fps at 648×376 on this container. Long 1080p clips are slow on CPU: trim first.
-- **GPU (user's machine):** `pip install torch torchvision av tqdm pims` (the pinned torch 1.9 in
-  `requirements_inference.txt` won't install on modern Python), then `convert_video(...)` from
-  `vendor/RobustVideoMatting/inference.py`; README shows HD at ~104 fps on a 1080 Ti.
-- **Check:** look at hair, hands and the frame bottom edge on a contact sheet before using the matte.
+  Any Python with numpy + onnxruntime works (`roto` venv; in the cloud also `vendor/.venvs/rea-video/bin/python`).
+  `--model resnet50` for slightly better edges; `--downsample` 0.25 (1080p–4K close-up) … 0.6 (≤ 512 px or full
+  body). CPU measured ~7.7 fps at 648×376 in the cloud container; on the laptop 90 frames at 1080×1920 took 25 s
+  including the first-run weight download (verified to run on Windows 2026-12-20); trim long clips first.
+- Shipped on `projects/ladies-only`: the speaker drawn over the title where it crossed her head, frames 1–84
+  only; the DM card was timed to exit before her head reached it instead of trusting the matte at contact.
+
+#### 4.7b SAM 2.1 via `scripts/roto.py`: any object, from points or a box
+- **Repo:** facebookresearch/sam2 (code and weights Apache-2.0), pinned in `tools/repos.tsv`. Install from the
+  repo only: the PyPI package named `sam2` is a third party's.
+- **Agent loop** (coordinates are source pixels):
+  ```bash
+  $PY scripts/roto.py clip.mp4 --grid f0.png                         # 1. prompt frame + labelled 100 px grid: look at it
+  $PY scripts/roto.py clip.mp4 --point 540,1100 --check chk.png      # 2. track, 6-frame sheet on a checkerboard: look
+  $PY scripts/roto.py clip.mp4 --point 540,1100 --neg 300,400 \
+      --alpha-mov cut.mov --webm cut.webm --matte matte.mp4          # 3. deliver (never overwrites)
+  ```
+  `--box X0,Y0,X1,Y1` instead of / with points; `--neg` to exclude; `--obj "p=X,Y;box=…"` adds more objects
+  (merged into one alpha); `--frame N` puts the prompt on a later frame (tracks forward and back);
+  `--start/--duration` trims; `--model tiny|small|base_plus|large` (default small); `--hard` for a binary
+  mask; `--feather` px of edge blur (default 1). It warns which frames lost the subject: add a prompt there.
+- **Speed and memory:** CUDA when available (`--device cpu` to force). Measured on the laptop (RTX 2000 Ada,
+  model small, 1080×1920, 90 frames): tracking ~9.6 fps, whole run 67 s including model load, frame extraction
+  and four encodes. Every trimmed frame is held at 1024×1024 in RAM (~12 MB) plus a uint8 alpha per frame:
+  trim to the shot. On CPU expect a slow run: time 2–3 s first.
+- **Verified** 2026-12-20 on a synthetic 1080×1920 clip (a disc crossing a busy test pattern): point on frame 0
+  and on frame 45 (forward + backward tracking), ProRes 4444 + PCM audio, VP9 WebM alpha, matte, masks,
+  contact sheet, and the §4.7e "text behind" composite. Not yet tested on real footage: check the first real
+  run's contact sheet closely.
+- Edges are a segmentation, not a hair-level matte. For a person, prefer RVM; for soft hair/fur in
+  non-commercial work MatAnyone 2 can refine SAM's first mask (S-Lab licence, **non-commercial only**).
+- **Text prompts** ("the red mug"): SAM 3 (gated Hugging Face weights → cloud session only). On the laptop the
+  agent looks at the grid and picks the point itself, which works as well for a single subject.
+
+#### 4.7c rembg: stills
+```bash
+RB=vendor/.venvs/roto/bin/rembg        # Windows: vendor\.venvs\roto\Scripts\rembg.exe
+$RB i -m birefnet-general -dc product.jpg product.png       # objects, products, pets
+$RB i -m birefnet-portrait -dc face.jpg face.png            # people
+$RB i -m sam -x '{"sam_prompt":[{"type":"point","data":[724,740],"label":1}]}' in.jpg out.png
+```
+Always pass `-m`: the default `bria-rmbg` needs a paid BRIA licence for commercial use. Freeze-frame
+sticker: `ffmpeg -ss T -i clip.mp4 -frames:v 1 f.png`, then rembg. Installed in the `roto` venv but not yet
+run here: the first run of each model downloads its weights from GitHub (birefnet-general is large).
+
+#### 4.7d Other cutout routes already in the skills
+- `npx hyperframes remove-background in.mp4 -o subject.webm --background-output plate.webm` (`media-use`):
+  people, per frame at 320×320, ~2 fps at 1080p on CPU; flickers on held objects. Fine for a quick HyperFrames
+  layer; RVM is cleaner.
+- HeyGen cloud cutout (`media-use generate --type cutout`): paid credits.
+- Remotion `@remotion/video-matting`: needs a GPU and Hub weights. Tesseract `personMatte`: only inside a
+  `.tsrct` render.
+
+#### 4.7e Compositing recipes (ffmpeg)
+```bash
+# Text BEHIND the subject: plate → graphics (alpha MOV) → cutout on top
+ffmpeg -i plate.mp4 -i graphics.mov -i cut.mov -filter_complex \
+  "[0:v][1:v]overlay=format=auto[a];[a][2:v]overlay=format=auto,format=yuv420p[v]" \
+  -map "[v]" -map 0:a? -c:v libx264 -crf 14 -c:a copy -n behind.mp4
+# New background: background → cutout
+ffmpeg -i bg.mp4 -i speaker.mov -filter_complex "[0:v][1:v]overlay=format=auto,format=yuv420p[v]" \
+  -map "[v]" -map 1:a? -c:v libx264 -crf 14 -c:a aac -shortest -n swapped.mp4
+# A cutout of seconds 4–6.5 only: trim with roto.py --start 4 --duration 2.5, then place it in time
+ffmpeg -i plate.mp4 -i cut.mov -filter_complex "[1:v]setpts=PTS+4/TB[c];[0:v][c]overlay=eof_action=pass:format=auto[v]" \
+  -map "[v]" -map 0:a? -c:v libx264 -crf 14 -c:a copy -n out.mp4
+```
+Graphics with alpha come from HyperFrames `render --format mov`, pixel-style `--overlay-only`, or a
+Playwright renderer with a transparent page. Inside HyperFrames, put the cutout WebM on the top layer and mark
+the text `data-layout-allow-occlusion` (`hyperframes/references/captions.md`). If the plate is zoomed or
+blurred, apply the same transform to the cutout (Ladies Only copies the plate's scale and filter each frame).
 
 ### 4.8 MMAudio — synced sound effects from video (or text)
 - **Repo:** hkchengrex/MMAudio (code MIT; **weights CC-BY-NC 4.0, non-commercial**).
@@ -403,17 +633,107 @@ Needs the desktop app and its MCP server on the user's machine; not possible in 
   delivery; `--overlay-only` has no footage, grade or camera move; it refuses to overwrite the source.
   This is a **house skill**: not vendored, survives `sync-skills.sh`, and is edited by hand.
 
+### 4.14 lemo-opuscar — 99 code-made film styles
+- **Repo:** lemomo-ai/lemo-opuscar · **Skill:** `.claude/skills/lemo-opuscar` (a loader) · library in `vendor/lemo-opuscar/`.
+- **Use when:** a faceless reel in a *named* style (ukiyo-e, watercolor, blueprint, Swiss motion, LiDAR, …)
+  or the user wants to keep a custom style. The skill runs its own brief → treatment → look → produce loop
+  (`AGENTS.md` in the library); a film takes 30–60 min of agent time.
+- **Reels:** default is 1920×1080 at 24 fps: pass `--size 1080x1920` to every render tool and render at 30 fps
+  (§0). Subtitles burned in + `.srt`; `core/render/mux.sh` normalises to −14 LUFS.
+- **Setup:** `LEMO_OPUSCAR_HOME=vendor/lemo-opuscar sh .claude/skills/lemo-opuscar/scripts/setup.sh`, then
+  `… setup.sh deps` (Node 20+, ffmpeg 7+, Python 3.11+; on Windows via Git Bash). ✦ styles need an image
+  generator the user provides.
+- **Licence:** code MIT, docs CC BY-NC 4.0, demos CC BY 4.0; films you make are yours, commercial included; six
+  demo TTS voices and Clawd are excluded (`UPSTREAM-LICENSE`). Each style brings its own look: TripleOneBars
+  does not apply unless the user asks for a TOB version.
+
+### 4.15 Tesseract — editable `.tsrct` video, motion, 3D, audio and design
+- **Repo:** mirage-hq/Tesseract · **Skills:** `tesseract-video` (footage edits), `-motion` (2D overlays),
+  `-audio` (DAW, ducking, loudness report), `-design` (PNG stills, thumbnails), `-3d`, `-editor` (browser editor).
+- **CLI:** `tsrct` 0.10.0 (`references/cli-version.txt`), not installed by bootstrap. Windows: download
+  `tesseract-0.10.0-windows-x86_64.zip` + `.sha256` from the GitHub release, check the hash, `Expand-Archive`,
+  `powershell -ExecutionPolicy Bypass -File <dir>\install.ps1` → `%LOCALAPPDATA%\Tesseract\bin\tsrct.cmd`
+  (unsigned: SmartScreen may warn; follow the org's approval, never bypass). Linux: Vulkan + external ffmpeg for H.264.
+- **Reels:** `tsrct project create` is 1080×1920 by default; export H.264/AAC 1080p30 (~10 Mbps), loudness
+  −16 to −14 LUFS measured on the encoded file (don't re-normalise it). Its caption default (rounded box at
+  y 1550–1770) sits **inside** the bottom UI zone: move it to §0's caption band and square the corners.
+- **Licence (decide first):** proprietary Mirage terms; a business with ≥ US$1M annual revenue needs a separate
+  written agreement for commercial use; telemetry is opt-out. Ask before using it for client work.
+
+### 4.16 HyperFrames — HTML/CSS/GSAP video, captions, cutouts, catalog
+- **Repo:** heygen-com/hyperframes (Apache-2.0) · **Skills:** `hyperframes` (start here), `hyperframes-cli`,
+  `hyperframes-registry` (~450 blocks), `media-use` (music, SFX, voice, cutouts, grades), `reverse-any-video`
+  (Pro), `style-sampling` (Pro, long-form), `figma`, `remotion-to-hyperframes`, `slideshow` (live decks only:
+  never for reels). Community skills are not synced.
+- **Reels:** `npx hyperframes init <dir> --resolution portrait` (the default is 16:9); read
+  `references/types/vertical.md` and `references/captions.md`. Then `check` (with `--safe-zone tiktok|reels`),
+  `snapshot`, `render --quality delivery --fps 30 -o out.mp4`, `ffprobe` the result. Needs Node ≥ 22.19,
+  ffmpeg, Chrome (`npx hyperframes browser ensure`). The skills ask to send a usage beacon once; say no if the
+  user prefers.
+- **Captions:** `npx hyperframes transcribe take.mp4 --model small --language <code> --json` (the default
+  `small.en` translates other languages; for Arabic use Deepgram and convert). Groups of 2–5 words, each with a
+  hard exit.
+- **TripleOneBars:** link `design/tripleonebars/tokens.css`. Registry caption presets that bounce, glow, use
+  pills, particles or gradients (`caption-neon-glow`, `-pill-karaoke`, `-emoji-pop`, media-use's "Social"
+  and "Hype") are off-brand; `caption-highlight` restyled with TOB tokens is the closest fit.
+- Paid parts: cloud render, `reverse-any-video`, `style-sampling`, HeyGen catalogs/cutouts (sign-in/credits).
+
+### 4.17 Remotion — programmatic React video
+- **Repo:** remotion-dev/remotion · **Skills:** `remotion-best-practices` (router), `-create`, `-render`,
+  `-captions`, `-markup`, `-studio`, `-maps`, `-elements`, … (contributor skills in `.agents/` are not synced).
+- **Reels:** `npx create-video@latest --yes --blank --no-tailwind reel`, set `width={1080} height={1920}
+  fps={30}` on `<Composition>`, `npx remotion render <id> out/reel.mp4`; alpha overlays with
+  `--codec=prores --prores-profile=4444 --pixel-format=yuva444p10le`. Its layout guide's 80/100 px margins are
+  smaller than §0's: use §0.
+- whisper-webgpu captions and `@remotion/video-matting` need a GPU; `remotion.media` meme SFX carry no stated
+  licence: don't use them for client work.
+- **Licence:** free for individuals and companies of up to 3 people; larger teams need a company licence
+  (`remotion-license`). Prefer HyperFrames when that is unresolved.
+
+### 4.18 animate — procedural canvas reels
+- **Repo:** cth9191/animate (MIT) · **Skill:** `.claude/skills/animate` (tools are relative to it).
+- **Use when:** a 20–60 s explainer, history or story in cut paper, crosshatch, riso, sketchbook, math (manim
+  look), pixel, isometric, or a look matched from references. It runs three check-ins (story, look, storyboard)
+  before animating.
+- **Reels:** intake default 9:16 1080×1920 at 24 fps: set 30. `node tools/export.mjs pieces/<name> --share
+  --formats 9:16,1:1,16:9` lays each shape out (not a crop); `node tools/review.mjs pieces/<name>` fails text
+  under the phone UI and measures loudness (−14 LUFS).
+- **Needs:** Node 18+, `npm i -g playwright && npx playwright install chromium`, ffmpeg; `faster-whisper` for
+  voice-over word times. Fonts must be installed system fonts (no web fonts in its single file), so a TOB
+  version needs Bebas Neue / Inter / Cairo installed on the machine.
+
+### 4.19 yt-dlp — download references
+- **Repo:** yt-dlp/yt-dlp (Unlicense) · **Venv:** `vendor/.venvs/yt-dlp` (bootstrap; on PATH via the hook).
+  ```bash
+  yt-dlp -f "bv*+ba/b" -o "ref/%(id)s.%(ext)s" "<url>"                    # best video+audio
+  yt-dlp --write-auto-subs --sub-langs "en.*,ar.*" --skip-download "<url>" # captions only
+  yt-dlp -x --audio-format wav -o "ref/%(id)s.%(ext)s" "<url>"            # audio only
+  ```
+  Windows path: `vendor\.venvs\yt-dlp\Scripts\yt-dlp.exe`. Only media the user may use; keep it out of git
+  (`*.mp4` etc. are ignored). Feed downloads to rea-video (§3.B).
+
+### 4.20 Agent-Reach — read-only research across platforms
+- **Repo:** Panniantong/Agent-Reach (MIT) · **Skill:** `agent-reach` · **Venv:** `vendor/.venvs/agent-reach`.
+- `agent-reach channels`, `agent-reach read "<url>"`, `agent-reach youtube search "<topic>"`. JSON out.
+- **Use when:** researching hooks, comments, transcripts and trends (YouTube subtitles, Reddit, X, Bilibili,
+  XiaoHongShu…). **No TikTok channel**; Instagram returns profile and post descriptions only. Never posts,
+  never logs in for the user; login channels copy a site's session from Chrome only after the user agrees.
+
 ---
 
 ## 5. House rules for any edit
 
-1. Never overwrite source media; render to a new path (b-roll and matte.py refuse to overwrite).
+1. Never overwrite source media; render to a new path (b-roll, matte.py and roto.py refuse to overwrite).
 2. Look before claiming: extract frames (`ffmpeg -ss T -i f -frames:v 1 x.png`) or contact sheets at every
-   cut, cutaway and graphic, and check audio sync, before saying it's done.
+   cut, cutaway, graphic and matte, and check audio sync, before saying it's done.
 3. Cut from transcripts, not loudness. Word timestamps or it isn't a cut list.
-4. Record source and license of every outside asset (`broll/SOURCES.md`). MMAudio weights are non-commercial;
-   RVM is GPL-3.0 if you redistribute it in software (outputs are yours).
+4. Record source and license of every outside asset (`broll/SOURCES.md`, `sfx/CREDITS.md`). Licences that
+   need a decision before client or monetised work: MMAudio weights and MatAnyone (non-commercial),
+   Tesseract (businesses ≥ US$1M revenue need an agreement), Remotion (teams > 3 need a company licence),
+   rembg's default `bria-rmbg` (paid), lemo-opuscar docs (CC BY-NC; films are yours). RVM is GPL-3.0 if you
+   redistribute it in software (outputs are yours).
 5. Say plainly when a tool can't run in the current environment, and name the fallback. Never simulate a render.
+6. Every reel meets §0 (1080×1920, 30 fps, −14 LUFS, safe zones) whatever the engine's default.
 
 ## 6. ContentAgent skills (rough-cut, b-roll, storyboard, motion-graphics)
 
@@ -428,7 +748,7 @@ private monorepo, so `scripts/sync-skills.sh` copies the real ones from motion-g
 | Task | Command |
 |---|---|
 | Install / repair (also runs automatically at session start; cloud adds `--with-raea`) | `scripts/bootstrap.sh [--with-raea]` |
-| Install MMAudio / ACE-Step / Egyptian ASR (on demand, picks CUDA or CPU PyTorch) | `scripts/install-ml.sh mmaudio\|acestep\|asr\|all` |
+| Install MMAudio / ACE-Step / Egyptian ASR / rotoscoping (on demand, picks CUDA or CPU PyTorch) | `scripts/install-ml.sh mmaudio\|acestep\|asr\|roto\|all` (Windows: run it with Git Bash, `%LOCALAPPDATA%\Programs\Git\bin\bash.exe`) |
 | Make the skills available in every project on this machine | `scripts/bootstrap.sh --global` |
 | Re-copy skills from `vendor/` into `.claude/skills/` | `scripts/sync-skills.sh` |
 | Move pins to upstream HEAD (all or named; `raea-cli` = raea binary) | `scripts/update-tools.sh [name ...]`, review `git diff`, commit |
@@ -436,4 +756,6 @@ private monorepo, so `scripts/sync-skills.sh` copies the real ones from motion-g
 
 The SessionStart hook (`.claude/hooks/session-start.sh`) runs bootstrap synchronously: well under a minute on a
 fresh container (the Editing environment's setup script has usually done the clones already), about 0.1 s when
-everything is in place. It puts `rea-video` and `raea` (`~/.local/bin`) on PATH for the session.
+everything is in place. It puts `rea-video`, `yt-dlp`, `agent-reach` and `raea` (`~/.local/bin`) on PATH for
+the session. Skills from HyperFrames, Remotion and Tesseract are copied selectively (see `sync-skills.sh`):
+their contributor-only and community skills stay in `vendor/`.

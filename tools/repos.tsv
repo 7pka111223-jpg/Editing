@@ -13,3 +13,11 @@ MMAudio	https://github.com/hkchengrex/MMAudio.git	974010a026c731054592d8f777218b
 ACE-Step-1.5	https://github.com/ACE-Music/ACE-Step-1.5.git	ca1e85fe9430179831e6bc6be790c332190a3866	ml-gpu
 openscreen	https://github.com/getopenscreen/openscreen.git	7949d409335c207508ea3abea48cd03183f4a9b3	desktop-app+skills
 gaze-correction-cam	https://github.com/WangWilly/gaze-correction-cam.git	a94ec5979b634a7bc812a879a2ebe15ca7d4f6c1	live-cam
+lemo-opuscar	https://github.com/lemomo-ai/lemo-opuscar.git	439b98af08b04400f8fd8a8dd19cd773c0c96532	styles+skill
+Tesseract	https://github.com/mirage-hq/Tesseract.git	e45f1e0f566e259f74c7ba98e1fefe2f740fe928	cli+skills
+hyperframes	https://github.com/heygen-com/hyperframes.git	a06b2f699b83fe53d987c3158f31c94f91ee1a5c	cli+skills
+remotion	https://github.com/remotion-dev/remotion.git	f7bf0e882db6f7b06e0069bb418c6792f1ec2473	framework+skills
+animate	https://github.com/cth9191/animate.git	7e5eb56feb2dd573f890e1b7b34748af43d58263	skill
+yt-dlp	https://github.com/yt-dlp/yt-dlp.git	5069ada7332af7fa0f9ac3c770f402489621cbd7	cli
+Agent-Reach	https://github.com/Panniantong/Agent-Reach.git	3bf3f00078d32d023b3ee150906e7cd006312e8a	cli+skill
+sam2	https://github.com/facebookresearch/sam2.git	2b90b9f5ceec907a1c18123530e92e794ad901a4	ml-roto

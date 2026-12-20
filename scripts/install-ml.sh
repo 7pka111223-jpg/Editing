@@ -5,6 +5,8 @@
 #   scripts/install-ml.sh acestep    ACE-Step 1.5 (music), Python 3.12 via uv, ~10 s
 #   scripts/install-ml.sh asr        speech-to-text for Egyptian Arabic: Whisper large-v3 + an Egyptian/English
 #                                    code-switching model (faster-whisper), ~4 GB of weights, a few minutes
+#   scripts/install-ml.sh roto       rotoscoping: SAM 2.1 (any object, from points/box; scripts/roto.py) +
+#                                    rembg (still cutouts) + onnxruntime (scripts/matte.py), ~0.3 GB of weights
 #   scripts/install-ml.sh all
 #
 # Picks the PyTorch build for the machine: CUDA wheels when `nvidia-smi` works, CPU-only wheels
@@ -97,12 +99,43 @@ install_asr() {
   echo "asr: installed -> $venv (models: large-v3 in the Hugging Face cache, $cs)"
 }
 
+install_roto() {
+  local venv="$V/.venvs/roto" src="$V/sam2" stamp py
+  stamp="$venv/.installed.sha256"
+  [ -f "$src/setup.py" ] || { echo "run scripts/bootstrap.sh first (vendor/sam2 missing)" >&2; return 1; }
+  if stamp_ok "$stamp"; then echo "roto: already installed"; return; fi
+  rm -f "$stamp"
+  python3 -m venv "$venv"
+  py="$venv/bin/python"; [ -x "$py" ] || py="$venv/Scripts/python.exe"   # Git Bash on Windows
+  "$py" -m pip install -q --upgrade pip
+  if [ "$GPU" = 1 ]; then
+    "$py" -m pip install -q torch torchvision --index-url https://download.pytorch.org/whl/cu128
+  else
+    "$py" -m pip install -q torch torchvision --index-url https://download.pytorch.org/whl/cpu
+  fi
+  # Meta's package from the pinned repo: the PyPI name "sam2" belongs to a third party. No CUDA extension
+  # (it only fills small holes in masks; SAM 2 runs without it).
+  SAM2_BUILD_CUDA=0 "$py" -m pip install -q -e "$src"
+  "$py" -m pip install -q "rembg[cpu,cli]" onnxruntime numpy pillow
+  mkdir -p "$V/models"
+  for m in tiny small; do
+    f="$V/models/sam2.1_hiera_$m.pt"
+    if [ ! -s "$f" ]; then
+      curl -fsSL -o "$f.part" "https://dl.fbaipublicfiles.com/segment_anything_2/092824/sam2.1_hiera_$m.pt"
+      mv "$f.part" "$f"
+    fi
+  done
+  sha256sum "$src/setup.py" "$0" > "$stamp"
+  echo "roto: installed (GPU=$GPU) -> $venv (weights in vendor/models)"
+}
+
 for t in "$@"; do
   case "$t" in
     mmaudio) install_mmaudio ;;
     acestep) install_acestep ;;
     asr) install_asr ;;
-    all) install_mmaudio; install_acestep; install_asr ;;
-    *) echo "unknown tool: $t (mmaudio | acestep | asr | all)" >&2; exit 2 ;;
+    roto) install_roto ;;
+    all) install_mmaudio; install_acestep; install_asr; install_roto ;;
+    *) echo "unknown tool: $t (mmaudio | acestep | asr | roto | all)" >&2; exit 2 ;;
   esac
 done

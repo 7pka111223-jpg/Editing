@@ -42,6 +42,7 @@ while IFS=$'\t' read -r name url commit _role; do
     git init -q "$dir"
     git -C "$dir" remote add origin "$url"
   fi
+  git -C "$dir" config core.longpaths true 2>/dev/null || true
   if git -C "$dir" fetch -q --depth 1 origin "$commit" && git -C "$dir" checkout -q --force FETCH_HEAD; then
     :
   else
@@ -67,6 +68,50 @@ if [ -f "$REA_SRC/pyproject.toml" ]; then
     else
       tail -20 "$log" >&2
       echo "[bootstrap] FAILED to install rea-video (full log: $log)" >&2
+      failed=1
+    fi
+  fi
+fi
+
+# 2b. yt-dlp CLI (light, pure Python): its own venv, editable so the pin is what runs.
+YTDLP_VENV="$VENDOR/.venvs/yt-dlp"
+YTDLP_SRC="$VENDOR/yt-dlp"
+if [ -f "$YTDLP_SRC/pyproject.toml" ]; then
+  stamp="$YTDLP_VENV/.installed.sha256"
+  if ! sha256sum --check --status "$stamp" 2>/dev/null || [ ! -x "$YTDLP_VENV/bin/yt-dlp" ]; then
+    rm -f "$stamp"
+    echo "[bootstrap] installing yt-dlp CLI into vendor/.venvs/yt-dlp"
+    log="$VENDOR/.venvs/yt-dlp-install.log"
+    mkdir -p "$VENDOR/.venvs"
+    if { python3 -m venv "$YTDLP_VENV" \
+         && "$YTDLP_VENV/bin/python" -m pip install -q --upgrade pip \
+         && "$YTDLP_VENV/bin/python" -m pip install -q -e "$YTDLP_SRC[default]"; } >"$log" 2>&1; then
+      sha256sum "$YTDLP_SRC/pyproject.toml" "$ROOT/tools/repos.tsv" > "$stamp"
+    else
+      tail -20 "$log" >&2
+      echo "[bootstrap] FAILED to install yt-dlp (full log: $log)" >&2
+      failed=1
+    fi
+  fi
+fi
+
+# 2c. Agent-Reach CLI (light, pure Python): its own venv, editable so the pin is what runs.
+AR_VENV="$VENDOR/.venvs/agent-reach"
+AR_SRC="$VENDOR/Agent-Reach"
+if [ -f "$AR_SRC/pyproject.toml" ]; then
+  stamp="$AR_VENV/.installed.sha256"
+  if ! sha256sum --check --status "$stamp" 2>/dev/null || [ ! -x "$AR_VENV/bin/agent-reach" ]; then
+    rm -f "$stamp"
+    echo "[bootstrap] installing Agent-Reach CLI into vendor/.venvs/agent-reach"
+    log="$VENDOR/.venvs/agent-reach-install.log"
+    mkdir -p "$VENDOR/.venvs"
+    if { python3 -m venv "$AR_VENV" \
+         && "$AR_VENV/bin/python" -m pip install -q --upgrade pip \
+         && "$AR_VENV/bin/python" -m pip install -q -e "$AR_SRC"; } >"$log" 2>&1; then
+      sha256sum "$AR_SRC/pyproject.toml" "$ROOT/tools/repos.tsv" > "$stamp"
+    else
+      tail -20 "$log" >&2
+      echo "[bootstrap] FAILED to install Agent-Reach (full log: $log)" >&2
       failed=1
     fi
   fi

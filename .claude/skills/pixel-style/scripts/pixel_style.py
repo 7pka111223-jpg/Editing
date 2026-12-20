@@ -40,16 +40,16 @@ def font(name, size):
     """Inter-* from the system Inter install (static weights); BebasNeue from the repo's design system."""
     cands = []
     if name == "BebasNeue":
-        cands = [T1_FONTS / "BebasNeue.woff2"]
+        cands = [T1_FONTS / "BebasNeue.ttf", T1_FONTS / "BebasNeue.woff2"]
     elif name.startswith("Inter"):
         cands = [Path(f"/usr/share/fonts/opentype/inter/{name}.otf"), Path(f"/usr/share/fonts/truetype/inter/{name}.ttf")]
-        cands.append(T1_FONTS / "Inter-Variable.woff2")
+        cands += [T1_FONTS / "Inter-Variable.ttf", T1_FONTS / "Inter-Variable.woff2"]
     else:
         cands = [Path(name)]
     for c in cands:
         if c.exists():
             f = ImageFont.truetype(str(c), size)
-            if c.name == "Inter-Variable.woff2":
+            if c.name.startswith("Inter-Variable."):
                 try:
                     f.set_variation_by_name(name.split("-", 1)[1] if "-" in name else "Bold")
                 except Exception:

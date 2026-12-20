@@ -87,7 +87,7 @@ ffmpeg -hide_banner -nostats -i out.mp4 -af silencedetect=n=-45dB:d=0.05 -f null
 
 ### Grade + pull-out zoom + keyword pop, one pass
 ```bash
-FONT=/usr/share/fonts/opentype/inter/Inter-Black.otf   # Bebas: design/tripleonebars/fonts/BebasNeue.woff2 (+ expansion=none)
+FONT=/usr/share/fonts/opentype/inter/Inter-Black.otf   # Bebas: design/tripleonebars/fonts/BebasNeue.ttf (+ expansion=none; the .woff2 falls back to serif on Windows ffmpeg)
 ffmpeg -i talk.mp4 -t 4 -filter_complex "\
 [0:v]eq=contrast=1.12:saturation=1.28:brightness=-0.02,curves=all='0/0 0.06/0 0.5/0.48 0.88/0.92 1/1',\
 zoompan=z='1+0.6*exp(-3*it)':x='iw/2-iw/zoom/2':y='max(0,min(ih-ih/zoom,ih*0.32-ih/zoom/2))':d=1:s=1080x1920:fps=30,\
