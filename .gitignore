@@ -18,3 +18,4 @@ __pycache__/
 *.wav
 *.mp3
 /projects/*/motion/storyboard/*.png
+.claude/skills/tob-reels/engine/node_modules/

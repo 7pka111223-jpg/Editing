@@ -4,8 +4,7 @@
 @font-face{font-family:'Bebas Neue';src:url(fonts/BebasNeue.woff2) format('woff2');font-weight:400;font-display:block}
 @font-face{font-family:'Inter';src:url(fonts/Inter-Variable.woff2) format('woff2');font-weight:100 900;font-display:block}
 @font-face{font-family:'JetBrains Mono';src:url(fonts/JetBrainsMono-Variable.woff2) format('woff2');font-weight:100 800;font-display:block}
-/* Arabic: Cairo 900 is not bundled; load it from Google Fonts (family "Cairo") where the network allows. */
-
+@font-face{font-family:'Cairo';src:url(fonts/Cairo-Variable.woff2) format('woff2');font-weight:200 1000;font-display:block}
 :root{
   --t1-red:#E10600;        /* Triple Red: the only accent, one thing per frame */
   --t1-red-pressed:#B30500;
