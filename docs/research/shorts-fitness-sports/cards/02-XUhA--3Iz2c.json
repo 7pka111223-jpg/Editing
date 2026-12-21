@@ -1,0 +1,186 @@
+{
+  "id": "XUhA--3Iz2c",
+  "rank": 2,
+  "duration_s": 154.73,
+  "format": "challenge",
+  "shots": 52,
+  "cuts_per_min": 19.8,
+  "avg_shot_s": 2.98,
+  "first_cut_s": 2.43,
+  "first_text_s": 0.0,
+  "hook": {
+    "type": "visual_size_contrast + authority_badge + split_screen_physique_reveal",
+    "first_frame": "Wide dark-gym turf shot (1080x1920): shirtless 265lb IFBB Pro Larry Wheels flexing massively on left next to 165lb Jeff Nippard pointing at him on right, with white sentence-case caption 'This is the world's' already visible at y~1326px.",
+    "technique": "Instant 100lb size shock paired with a crisp lower-third authority badge ('Larry Wheels / World's Strongest IFBB PRO', 0.2-2.4s), hard-cutting at 2.43s into a matte-black top/bottom studio posing split-screen (front and rear double biceps side by side) before launching the 3-lift challenge."
+  },
+  "captions": {
+    "present": true,
+    "style": "phrase_by_phrase_single_line",
+    "words_per_group": "2-6",
+    "position_y_px": "1115-1190 (default center ~1152; shifts to ~1326 in shot 1 to clear lower-third, ~960 on split seam in shot 2, ~482-520 under scoreboard in shot 17, and ~645 in shot 26 to clear Challenge Two bottom banner)",
+    "case": "sentence_case",
+    "font_look": "tall condensed medium/regular grotesque sans-serif (DIN Condensed / Barlow Condensed / Helvetica Condensed style)",
+    "colors": "pure white fill (#FFFFFF) with thin black outer stroke",
+    "highlight": null,
+    "box_or_stroke": "thin crisp black outer stroke (~2-3px) + subtle dark drop shadow; no box",
+    "animation": "clean hard cut swaps per spoken phrase (no bounce or karaoke highlight)"
+  },
+  "text_overlays_count": 12,
+  "motion_graphics": [
+    {
+      "t": 0.2,
+      "type": "lower_third_badge",
+      "desc": "Two-line intro badge: white bold 'Larry Wheels' over dark translucent rounded pill 'World's Strongest IFBB PRO' centered over Larry's waist (0.2-2.4s)."
+    },
+    {
+      "t": 5.1,
+      "type": "blurred_mystery_pip_cards",
+      "desc": "Three numbered thin-bordered preview boxes ('1', '2', '3') pop in sequentially across top of frame (5.1s, 5.7s, 6.3s) heavily blurred; at 10.1s box 1 unblurs and enlarges (~1.2x) showing bench press preview while boxes 2 and 3 remain blurred across the 10.37s jump cut."
+    },
+    {
+      "t": 19.6,
+      "type": "holographic_3d_projection",
+      "desc": "Glowing neon-cyan 3D-perspective light beam projecting upward from the digital scale LCD screen topped with glowing cyan '265lbs' text (19.6-20.87s)."
+    },
+    {
+      "t": 24.3,
+      "type": "weight_comparison_labels",
+      "desc": "Clean white condensed '265lbs' (24.3s) and '165lbs' (27.1s) pop in above Larry and Jeff in the bottom panel of the top/bottom studio posing split-screen."
+    },
+    {
+      "t": 29.0,
+      "type": "glowing_title_banner",
+      "desc": "Glowing fiery-orange ALL-CAPS 'CHALLENGE ONE' (29.0s) followed by crisp white 'BENCH PRESS' (29.7s) overhead (y~370-552px)."
+    },
+    {
+      "t": 34.8,
+      "type": "persistent_scoreboard_hud",
+      "desc": "Challenge 1 frosted-glass sports broadcast scoreboard at top-center (34.8-82.0s) with Jeff & Larry headshots, live rep counters (0|0 -> 34|0 -> 34|35), weight sub-labels (165lbs/74.8kg, 265lbs/120.2kg), and bright green winner fill + Hulk-tinted Larry face swap at 79.8s."
+    },
+    {
+      "t": 79.77,
+      "type": "rotoscoped_hulk_flash",
+      "desc": "21-frame (0.70s, 79.77-80.43s) rotoscoped Hulk-green subject tint flash covering Larry Wheels' entire body on winning bench press rep 35."
+    },
+    {
+      "t": 84.4,
+      "type": "glowing_title_banner",
+      "desc": "Glowing yellow-lime ALL-CAPS 'CHALLENGE TWO' (84.4s) + crisp white 'WEIGHTED PULL UPS' (85.7s) anchored at bottom-center (y~1168-1426px), pushing captions up to y~645px."
+    },
+    {
+      "t": 92.2,
+      "type": "persistent_scoreboard_hud",
+      "desc": "Challenge 2 frosted-glass Scoreboard HUD (92.2-123.77s, hidden during 118.2-120.6s replay) tracking pull-ups 0|0 -> 10|0 -> 10|11 with green winner highlight + Hulk avatar swap at 117.4s."
+    },
+    {
+      "t": 114.0,
+      "type": "floor_spotlight_highlight",
+      "desc": "Feathered glowing crimson radial floor spotlight composited beneath Larry's sneakers (114.0-116.0s in shot 36 and 118.2-119.8s in shot 37 replay) highlighting his foot-touch pause before rep 11."
+    },
+    {
+      "t": 117.43,
+      "type": "rotoscoped_hulk_flash",
+      "desc": "18-frame (0.60s, 117.43-118.00s) rotoscoped Hulk-green subject tint flash covering Larry Wheels' body + hanging 45lb plate on winning pull-up rep 11."
+    },
+    {
+      "t": 118.17,
+      "type": "camcorder_instant_replay_hud",
+      "desc": "Full-frame 4K camcorder viewfinder HUD over ~1.7x punched-in real-time replay (118.17-120.57s): white corner brackets, blinking red dot + 'REC', running 60fps timecode (00:00:09:16-00:00:11:24), '4K HD / FPS 60' badge, and bold white 'INSTANT REPLAY' title."
+    },
+    {
+      "t": 125.0,
+      "type": "glowing_title_banner",
+      "desc": "Glowing crimson-red ALL-CAPS 'CHALLENGE THREE' (125.0s) + crisp white 'STRICT CURL' (126.3s) overhead (y~345-492px)."
+    },
+    {
+      "t": 131.6,
+      "type": "persistent_scoreboard_hud + rotoscoped_hulk_flash",
+      "desc": "Challenge 3 Scoreboard HUD (131.6-149.37s, 0|0 -> 0|1 -> 0|2) paired with 22-frame (0.73s, 143.43-144.13s) rotoscoped Hulk-green body flash #3 + green Hulk avatar swap on Larry's winning strict curl rep 1."
+    }
+  ],
+  "rotoscoping": {
+    "text_behind_subject": false,
+    "subject_cutout": true,
+    "background_replace": false,
+    "other": "3 frame-accurate rotoscoped Hulk-green subject color flashes isolating Larry Wheels' moving silhouette from the barbell, bench, gym background, and Jeff Nippard (79.77-80.43s, 117.43-118.00s, 143.43-144.13s); top/bottom split-screen studio posing composites (shots 2 & 12); floor-plane red radial spotlight masked beneath Larry's sneakers (114-116s, 118.2-119.8s).",
+    "evidence_t": [
+      0.7,
+      2.8,
+      10.55,
+      20.25,
+      27.8,
+      30.3,
+      80.1,
+      86.0,
+      115.1,
+      117.75,
+      118.8,
+      126.5,
+      144.0,
+      154.4
+    ]
+  },
+  "camera": {
+    "setup": "Multi-setup handheld/gimbal documentary shoot across Pure Muscle + Fitness gym (turf track, weigh-in room, bench press, pull-up rig, strict curl pad) + locked-tripod matte-black studio posing wall (shots 2 & 12).",
+    "punch_in_zooms": 2,
+    "speed_ramps": 4,
+    "slow_motion": false,
+    "freeze_frames": 0,
+    "other": "2 key editorial punch-ins (tight high-angle reaction cut on Jeff in shot 23 at 76.2s; ~1.7x digital crop/punch-in for 1x real-time Instant Replay in shot 37 at 118.2s); 4 fast-forward-to-1x speed ramps across high-rep sets (shots 17, 22, 31, 34-36); 1 in-camera whip pan right (33.2-33.7s) and smooth gimbal pushes (shots 8-9)."
+  },
+  "transitions": [
+    {
+      "type": "hard_cut",
+      "count": 38
+    },
+    {
+      "type": "jump_cut",
+      "count": 12
+    },
+    {
+      "type": "whip_pan",
+      "count": 1
+    }
+  ],
+  "grade": "Clean dark commercial gym grade: neutral-cool deep charcoal shadows and dark negative-fill walls under ~5000K overhead LED strips, rich natural bronzed/fair skin tones, and restrained background saturation so fiery-orange, yellow-lime, crimson, neon-cyan, and Hulk-green VFX pop cleanly.",
+  "voice": {
+    "type": "hybrid_on_set_dialogue_and_voiceover",
+    "notes": "Clip-on wireless lavalier dialogue from both Jeff Nippard and Larry Wheels during banter/lifts woven seamlessly with Jeff Nippard's studio-recorded narration VO over speed-ramped sets and transitions (-21.2 dBFS RMS, 0.0 dBFS peak, active 71.9% of runtime)."
+  },
+  "music": {
+    "present": true,
+    "genre": null,
+    "bpm_est": 140,
+    "beat_synced_cuts": false
+  },
+  "sfx": {
+    "count": 21,
+    "types": [
+      "winning_rep_hulk_stinger_or_ding (79.6s -7.4 dBFS, 117.5s -9.4 dBFS)",
+      "scoreboard_rep_and_badge_dings (0.1s, 51.4s, 68.0s, 69.2s, 100.2-101.6s, 118.5s)",
+      "graphic_whooshes (5.0s, 29.6s, 84.6s, 85.6s)",
+      "counter_pops (41.2s, 95.2s, 147.9s; exact timbres unverified without listening)"
+    ]
+  },
+  "ending": {
+    "loops_to_start": false,
+    "cta": "Explicit 0.70s jump-cut direct-to-camera subscribe CTA (154.0-154.7s): Larry gives double thumbs-up while Jeff points at lens saying 'Make sure you subscribe.'"
+  },
+  "remake_tools": [
+    "rough-cut",
+    "HyperFrames",
+    "scripts/matte.py",
+    "scripts/roto.py",
+    "ACE-Step (scripts/music.py)",
+    "ffmpeg (PLAYBOOK §0 / §4.7)"
+  ],
+  "rea_video_corrections": [
+    "Overturned 10/52 shots from cg_3d to live_action and confirmed 42 unconfirmed shots as 100% live_action with composited VFX/HUD overlays (confidence raised from 0.460 to 0.811).",
+    "Corrected caption styling error: rea-video reported 'black text, white outline' with karaoke keyword color changes; visual inspection proved pure white fill with crisp thin black outer stroke and no karaoke highlighting.",
+    "Reclassified diegetic gym equipment & apparel text ('PUREMUSCLE', 'ATLANTIS', 'SPANATTA', 'THE MECCA', '25', '45', '20.4', '10KG') to scene text across 65 packaging.text items and rejected all 3 false-positive stickers.",
+    "Added 14 missed motion-graphics/VFX overlays to packaging.missed (lower-third badge, 3-box blurred mystery preview, 3D cyan 265lbs hologram, 3 glowing Challenge banners, 3 persistent Scoreboard HUDs with Hulk avatars, 3 rotoscoped Hulk-green subject flashes, red floor spotlight, and 4K Instant Replay viewfinder HUD).",
+    "Corrected misclassified video format from 'handheld product shots' to 'challenge', identified 4 lifting speed ramps (4x-6x down to 1x), and verified the Shot #37 Instant Replay runs at 1x real-time rather than slow motion."
+  ],
+  "confidence": "high",
+  "notes": "Visual analysis completed within the long-Short image budget (15/16 images viewed, all <=1280px wide, zero HTTP 413 issues). All 52 shots, all 3 Hulk-green rotoscope flashes (frame-exact), captions, HUDs, speed ramps, and replay speed were directly verified. Exact music genre/source and SFX timbres remain unverified without audio playback."
+}

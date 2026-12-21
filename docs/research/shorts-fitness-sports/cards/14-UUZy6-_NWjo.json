@@ -1,0 +1,158 @@
+{
+  "id": "UUZy6-_NWjo",
+  "rank": 14,
+  "duration_s": 44.31,
+  "format": "talking-head tips",
+  "shots": 21,
+  "cuts_per_min": 27.1,
+  "avg_shot_s": 2.11,
+  "first_cut_s": 0.63,
+  "first_text_s": 0.0,
+  "hook": {
+    "type": "instant_physique_proof_contrast_cut + visual_meal_preview",
+    "first_frame": "Medium eye-level shot of Jeff Nippard standing behind a round white kitchen table in a fitted purple Under Armour compression long-sleeve shirt with an empty blue bowl and glass in foreground and sentence-case black/white-outline caption 'Full day of eating' already visible at y=1214px.",
+    "technique": "Opens mid-premise at 0.00s, hard-cuts at 0.63s from bright white daytime kitchen to a pitch-black top-lit studio physique check ('on a cut! / 3 meals.') for instant visual credibility, then cuts back at 2.27s as a '2000 CALORIES' pill and 3 circular overhead meal thumbnails pop in above Jeff's head on a -16.5 dBFS pop hit."
+  },
+  "captions": {
+    "present": true,
+    "style": "phrase_by_phrase_single_line (suppressed during the two marble flat-lay ingredient collages at 5.83-8.53s and 22.53-26.53s where ingredient labels replace captions)",
+    "words_per_group": "2-5",
+    "position_y_px": "dynamic per-shot placement into clean negative space: ~1214 (standing intro), ~912 (physique check over briefs), ~1515 (stove), ~765 (seated table above highlighted food), ~952 (overhead breakfast), ~1476 (gym/salad card), ~1552 (Meal 2 table), ~1301 (couch snack), ~1142 (MacroFactor scan), ~1570 (evening dinner), ~1667 (dessert/final macros)",
+    "case": "sentence_case",
+    "font_look": "tall condensed medium-weight grotesque sans-serif (Oswald / DIN Condensed / Trade Gothic Condensed style)",
+    "colors": "black/charcoal fill (#060412-#151415) with crisp bright white outline (#F9F9F9) — inverted relative to standard white-on-black Shorts captions",
+    "highlight": null,
+    "box_or_stroke": "crisp ~3-4px bright white outer stroke; no background box",
+    "animation": "clean hard cut swaps per spoken phrase (no bounce or karaoke highlight)"
+  },
+  "text_overlays_count": 24,
+  "motion_graphics": [
+    {
+      "t": 2.27,
+      "type": "title_pill + circular_meal_previews",
+      "desc": "White rounded '2000 CALORIES' pill header with soft white glow above three circular top-down meal thumbnail cutouts floating in a horizontal row above Jeff's head."
+    },
+    {
+      "t": 3.87,
+      "type": "chronological_schedule_pills",
+      "desc": "Recurring white rounded chapter/timestamp header pills at top center across the video ('MEAL 1 - 10:00am', 'WORKOUT - 12:00pm', 'MEAL 2 - 3:00pm', 'SNACK - 6:00pm', 'MEAL 3 - 8:00pm') with grey titles and bright blue times."
+    },
+    {
+      "t": 5.83,
+      "type": "marble_flatlay_ingredient_collage",
+      "desc": "2D motion-graphics recipe card over static veined white marble: 5 top-down photographic food cutouts slide/pop in sequentially with condensed black labels (Egg whites, Mushrooms, Onions, Spinach, Turkey bacon), replacing bottom captions."
+    },
+    {
+      "t": 11.1,
+      "type": "rotoscoped_object_glow_outlines",
+      "desc": "Six sequential glowing periwinkle-blue contour outlines highlighting real food items across the continuous 4K kitchen-table pan take: oatmeal bowl (11.1-11.8s), Silk almond milk carton (11.8-12.6s), Splenda packets (12.8-13.9s), blueberry bowl (13.9-14.7s), halved kiwi (14.8-15.5s), and motion-tracked OmegaPure fish oil bottle as Jeff lifts and tilts it (15.6-16.8s)."
+    },
+    {
+      "t": 18.2,
+      "type": "stat_callout",
+      "desc": "Two-color condensed text callout '59 GRAMS OF PROTEIN' (blue '59', dark grey text) fading/popping onto the lower-left white tabletop during overhead Meal 1 spread."
+    },
+    {
+      "t": 21.53,
+      "type": "static_cutout_dish_card",
+      "desc": "1.0s static graphic card presenting a clean overhead cutout of the finished chicken salad bowl centered on pure white background under 'MEAL 2 - 3:00pm'."
+    },
+    {
+      "t": 22.53,
+      "type": "marble_flatlay_ingredient_collage",
+      "desc": "Second 2D white-marble recipe collage sliding/popping in 6 top-down photographic ingredient cutouts with condensed black labels (Lettuce, Chicken breast, Mushrooms, Strawberries, Blueberries, Turkey bacon)."
+    },
+    {
+      "t": 26.6,
+      "type": "subject_occluded_product_popup + disclaimer_slide",
+      "desc": "Skinnygirl Honey Dijon salad dressing bottle cutout rises upward from behind Jeff's rotoscoped right shoulder while white condensed '(NOT SPONSORED)' text slides horizontally in from frame left."
+    },
+    {
+      "t": 29.13,
+      "type": "rotoscoped_object_glow_outline",
+      "desc": "Glowing periwinkle-blue contour outline illuminating the banana on the kitchen table as Jeff points to it."
+    },
+    {
+      "t": 32.57,
+      "type": "app_promo_ui_stack",
+      "desc": "Stacked MacroFactor mid-roll promo graphic on middle-left frame: white 'START YOUR FREE TRIAL' pill, white M-logo + 'macrofactor' pill, and black Apple App Store & Google Play badges alongside live barcode scanning."
+    },
+    {
+      "t": 42.75,
+      "type": "stacked_macro_summary_pills",
+      "desc": "Four color-coded white rounded pills with soft glow popping in sequentially top-to-bottom over Jeff's torso in sync with low-end pop hits: Protein 182g (orange, 42.75s), Fats 60g (blue, 43.05s), Carbs 220g (green, 43.40s), and Cals 2009 (purple, 43.75s)."
+    }
+  ],
+  "rotoscoping": {
+    "text_behind_subject": false,
+    "subject_cutout": true,
+    "background_replace": false,
+    "other": "Foreground subject rotoscope matte on Jeff's right arm/shoulder in shot 15 (26.65s) so the Skinnygirl bottle cutout rises from behind him; 7 real tabletop food objects rotoscoped for glowing periwinkle-blue contour outlines (including real-time 2D/rotation tracking on the moving OmegaPure fish oil bottle at 15.6-16.8s); clean photographic food cutouts composited onto 2D white/marble cards.",
+    "evidence_t": [
+      11.5,
+      12.4,
+      13.3,
+      14.3,
+      15.3,
+      16.5,
+      26.65,
+      29.6
+    ]
+  },
+  "camera": {
+    "setup": "7 locked-tripod and overhead tabletop setups across daytime white kitchen, black physique studio, gas range, dark commercial gym (The Muscle Lab), living-room sofa, and warm evening wooden dining room, plus 2D white-marble graphic collage inserts.",
+    "punch_in_zooms": 4,
+    "speed_ramps": 0,
+    "slow_motion": false,
+    "freeze_frames": 3,
+    "other": "Single continuous 4K kitchen-table take (10.43-16.80s, rea shots #8-#10) digitally reframed via +12.9% smooth zoom-in (10.50-12.45s), a rapid 0.23s digital horizontal pan left (+463px, 12.53-12.77s, 94.5% affine inliers), and a second 0.23s digital pan left (+124px, +9.4% zoom, 14.67-14.90s, 91.4% inliers). Plus 1 static bowl cutout hold (21.53-22.53s) and 2 overhead still/freeze-frame Ken Burns push-ins: goat cheese (+4.0%, 27.93-29.13s) and rice cakes/sunflower seeds (+4.7%, 31.43-32.57s, warped MAD 1.16)."
+  },
+  "transitions": [
+    {
+      "type": "hard_cut",
+      "count": 19
+    },
+    {
+      "type": "jump_cut",
+      "count": 1
+    }
+  ],
+  "grade": "Time-of-day natural commercial lifestyle grade: airy neutral-daylight whites in morning/afternoon kitchen (10:00am & 3:00pm), crisp crushed blacks under hard top-down lighting in physique/gym cut-aways (0.63s & 19.63s), transitioning to cozy warm ~3200K tungsten wood tones for 8:00pm dinner and dessert.",
+  "voice": {
+    "type": "human_voiceover",
+    "notes": "Jeff Nippard's own evenly compressed North American male voice (-22.5 dBFS RMS, median F0 128.9 Hz), blending on-camera lip-synced talking-head lines with seamless voiceover across cooking B-roll and marble flat-lay collages; zero dead air."
+  },
+  "music": {
+    "present": true,
+    "genre": null,
+    "bpm_est": null,
+    "beat_synced_cuts": false
+  },
+  "sfx": {
+    "count": 9,
+    "types": [
+      "graphic_pop_or_thump (2.15-2.20s on 2000 CALORIES + meal previews; 5.75s, 6.20s, 6.80s, 7.90s on Meal 1 marble ingredient pop-ins; 42.75s, 43.00s, 43.35s, 43.65s on the 4 closing macro pills; exact timbre unverified without listening)"
+    ]
+  },
+  "ending": {
+    "loops_to_start": false,
+    "cta": "Mid-roll app promo at 32.57-34.00s ('all tracked using MacroFactor' + 'START YOUR FREE TRIAL' / App Store & Google Play UI stack, backed by code JEFF in description); no end-card CTA."
+  },
+  "remake_tools": [
+    "rough-cut",
+    "HyperFrames",
+    "scripts/matte.py",
+    "scripts/roto.py",
+    "ACE-Step (scripts/music.py)",
+    "ffmpeg (PLAYBOOK §0 / §4.7)"
+  ],
+  "rea_video_corrections": [
+    "Overturned 11/23 shots (raising confidence from 0.40 to 0.79): reclassified 9 false cg_3d shots (#2 black studio physique, #8/#10/#11/#15/#17/#20 kitchen, #12 dark gym, #18 dark couch) and 1 false ai_video shot (#22 overhead dinner bowl) to live_action, and #5 marble ingredient collage from cg_3d to code_render.",
+    "Merged false slide-cut splits across rea shots #8->#9->#10 (10.43-16.80s): SIFT affine tracking (94.5% and 91.4% inliers) proved two 0.23s rapid digital horizontal pans (+463px and +124px) inside one continuous 4K kitchen take, correcting true counts to 21 shots / 20 cuts (27.1 cuts/min) instead of 23 shots / 22 cuts (29.8 cuts/min); also removed false jump-cut tag on #19.",
+    "Reclassified diegetic background/prop/clothing OCR false positives ('THE MUSCLE LADDER', 'JEFF NIPPARD', 'The LIGHT at the end of the TUNNEL', 'Silk', 'Splenda', 'OmegaPure', 'Skinnygirl', 'Sriracha', 'Halo Top 140') to scene text and added 12 missed overlay events to packaging.missed.",
+    "Marked sticker_01 (32.7-37.6s) as false positive (is_overlay=false): it clipped the MacroFactor card edge in shot 20 and latched onto Jeff's face in shot 21.",
+    "Corrected Music from False to True via stems/music.wav analysis (-38.8 dBFS steady bed across all nine 5s windows, 79.1% energy below 250 Hz, -0.069 vocal envelope correlation) and identified 9 graphic-synced pop hits (including all 4 closing macro pills and 4 breakfast collage pop-ins) that Demucs routed into music.wav."
+  ],
+  "confidence": "high",
+  "notes": "Visual analysis completed within image budget (11/12 images, all <=1280px longest side and <=224 KB, total 1.63 MB). rea-video segmented 23 shots because of two 0.23s digital pans inside the single continuous 10.43-16.80s kitchen take; true shot/cut counts (21 shots, 20 cuts, 27.1 cuts/min) reflect actual camera/scene cuts. Audio genre, exact BPM, and exact SFX timbres could not be verified by ear without playback; music presence and graphic-synced pop transients were confirmed numerically from stem RMS, FFT bands, and envelope peaks."
+}

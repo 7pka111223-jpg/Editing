@@ -1,0 +1,138 @@
+{
+  "id": "hvCgDYFIRGY",
+  "rank": 10,
+  "duration_s": 55.71,
+  "format": "other",
+  "shots": 36,
+  "cuts_per_min": 37.7,
+  "avg_shot_s": 1.55,
+  "first_cut_s": 1.23,
+  "first_text_s": 0.0,
+  "hook": {
+    "type": "secret_project_reveal + construction_to_payoff_montage",
+    "first_frame": "Medium-full live-action shot of Jeff Nippard walking forward in a dark ribbed-wall gym wearing a fitted pale-mint tank, striped black track pants, glasses, and a clip-on lavalier mic, with sentence-case black-with-white-stroke caption 'For the last two years' already visible at y=1142px.",
+    "technique": "Rapid 6-shot, 5.17s before/after montage (first cut at 1.23s) contrasting a speed-ramped concrete warehouse pullback and plywood blueprint throwback against a smooth gimbal reveal of the gleaming finished Muscle Lab and custom 'MUSCLELAB 45' weight plates before promising 'Let me show you what's inside!'"
+  },
+  "captions": {
+    "present": true,
+    "style": "phrase_by_phrase_single_line",
+    "words_per_group": "1-6",
+    "position_y_px": "1100-1186 (center ~1142 in hook, dark-side intro & lab devices; shifts down to 1423-1511 / center ~1468 in wide lobby & hallway 5.0-14.0s; shifts slightly down to 1155-1237 / center ~1195 in closing & CTA 48.0-55.7s)",
+    "case": "sentence_case",
+    "font_look": "tall condensed grotesque sans-serif (Helvetica Condensed / Oswald / Roboto Condensed Bold style)",
+    "colors": "black/dark-charcoal fill with crisp white outer stroke",
+    "highlight": null,
+    "box_or_stroke": "crisp ~2-3px white outer outline/stroke + subtle dark drop shadow; no background box",
+    "animation": "clean hard-cut swaps synced to spoken phrases; suppressed during silent machine montages (14.0-26.4s and 29.8-42.5s)"
+  },
+  "text_overlays_count": 24,
+  "motion_graphics": [
+    {
+      "t": 8.1,
+      "type": "neon_doorframe_trace + callout_title",
+      "desc": "Glowing mint-green outline traces left lobby doorway perimeter paired with bold stacked glowing green 'DARK SIDE' text (8.10-9.97s)."
+    },
+    {
+      "t": 10.1,
+      "type": "neon_doorframe_trace + callout_title",
+      "desc": "Glowing crisp white outline traces right lobby doorway perimeter paired with bold stacked white 'LIGHT SIDE' text (10.10-11.90s)."
+    },
+    {
+      "t": 13.97,
+      "type": "planar_3d_architectural_callouts",
+      "desc": "9 perspective-mapped Light Side gym machine titles with official brand logos (Atlantis, Prime, Nautilus, Precor USA) locked to soffits, walls, floors, and both perpendicular faces of the deadlift platform (13.97-23.27s)."
+    },
+    {
+      "t": 23.4,
+      "type": "neon_logo_glow_vfx",
+      "desc": "Embossed 'JN MUSCLELAB' lettering on foreground matte-black 45 lb weight plate illuminates bright mint-green (23.4-24.5s), followed after a vertical whip-tilt by cyan-green glowing 'JN' logo on curling dumbbell (25.8-26.37s)."
+    },
+    {
+      "t": 29.8,
+      "type": "planar_3d_architectural_callouts",
+      "desc": "9 perspective-mapped Dark Side bodybuilding machine titles with brand logos (Prime, Atlantis, Hammer Strength, Nautilus) across 29.80-42.00s, including foreground steel-upright occlusion on Hammer Strength Chest Press (35.37-37.03s) and moving whip-pan tracking on Atlantis Seated Cable Row (39.07-40.47s)."
+    },
+    {
+      "t": 44.7,
+      "type": "3d_contour_wireframe_highlights + callout_titles",
+      "desc": "Glowing mint-green 3D edge wireframes hugging 4 real clinical instruments during gimbal push-ins paired with two-line white titles: GE Lunar iDXA DEXA scanner (44.7-45.4s), exam chair + Philips Affiniti 50 ultrasound (45.4-46.17s), InBody 770 BIA (46.17-47.17s), and Delsys Trigno EMG laptop/cradle/base receiver (47.17-47.97s)."
+    }
+  ],
+  "rotoscoping": {
+    "text_behind_subject": false,
+    "subject_cutout": false,
+    "background_replace": false,
+    "other": "Foreground machine-frame masking/occlusion on Hammer Strength Chest Press (35.37-37.03s, where 'HAMMER STRENGTH CHEST PRESS' passes behind black steel machine uprights/crossbar); pillar-masked invisible whip-pan splice behind a vertical black gym column between Lat Pulldown and Seated Cable Row (39.03-39.10s, allowing Jeff to transition instantaneously from standing to seated); planar/3D surface tracking for 24 architectural callouts and contour-tracked neon wireframes on 4 moving gimbal lab shots (44.7-48.0s).",
+    "evidence_t": [
+      8.7,
+      11.5,
+      14.35,
+      15.27,
+      16.27,
+      23.5,
+      36.2,
+      39.03,
+      39.17,
+      45.05,
+      45.78,
+      46.67,
+      47.57
+    ]
+  },
+  "camera": {
+    "setup": "Hybrid motorized gimbal (walk-ins, continuous lobby pan, follow-cam, glides, whip-pans, lab push-ins) and locked tripod (18 rapid equipment showcase setups and seated/table host segments) across 5 spaces in one facility (construction shell, lobby, Light Side, Dark Side, Muscle Lab).",
+    "punch_in_zooms": 0,
+    "speed_ramps": 4,
+    "slow_motion": false,
+    "freeze_frames": 0,
+    "other": "Speed ramps on Shot #2 concrete warehouse pullback (1.27-1.90s, MAD 12.5 -> 0.4), Shot #18->#19 horizontal whip-pan right (22.30-22.83s), Shot #20 vertical whip-tilt up from weight plate to preacher curls (24.53-25.07s), and Shot #29->#30 pillar-masked horizontal whip-pan right (38.90-39.30s). Practical overhead LED light-switch reveal into Dark Side at 29.60s. Smooth +2.4% to +4.6% gimbal push-ins with true 3D parallax on lab devices (44.7-48.0s)."
+  },
+  "transitions": [
+    {
+      "type": "hard_cut",
+      "count": 33
+    },
+    {
+      "type": "whip_pan",
+      "count": 2
+    }
+  ],
+  "grade": "Clean, high-contrast neutral-cool (~5000K) architectural commercial grade contrasting stark high-key white Light Side walls against matte-black Dark Side ribbed negative-fill walls and brushed-metal lab finishes, maximizing pop for white and mint-green tracked VFX.",
+  "voice": {
+    "type": "human_live_and_voiceover",
+    "notes": "Jeff Nippard's natural North American male voice (-20.2 dBFS RMS, median F0 142.3 Hz, 53.8% active speech windows), captured via visible clip-on wireless lavalier mic on camera and matched VO over construction/lab cutaways; silent during Light Side and Dark Side equipment montages (14.0-26.4s, 29.8-42.5s)."
+  },
+  "music": {
+    "present": true,
+    "genre": null,
+    "bpm_est": null,
+    "beat_synced_cuts": false
+  },
+  "sfx": {
+    "count": 2,
+    "types": [
+      "low_end_sub_bass_whip_pan_whoosh (22.21s -21.0 dBFS & 38.81s -8.9 dBFS; 86.6% spectral energy <250 Hz, 0.0% >2 kHz, aligned directly with the two whip-pan transitions; subtle SFX such as a 29.6s light-switch cue may sit inside music.wav without listening)"
+    ]
+  },
+  "ending": {
+    "loops_to_start": false,
+    "cta": "Explicit verbal and physical Shorts-to-long-form CTA ('If you want to see the full muscle lab tour, click the video link down below. I'm so excited!') pointing down to YouTube's related-video link; description also promotes MacroFactor (code JEFF)."
+  },
+  "remake_tools": [
+    "rough-cut",
+    "HyperFrames",
+    "scripts/roto.py",
+    "scripts/matte.py",
+    "ACE-Step (scripts/music.py)",
+    "ffmpeg (PLAYBOOK §0 / §4.7)"
+  ],
+  "rea_video_corrections": [
+    "Overturned 29/39 shots in apply-review (from 45% 3D render, 16% AI video, 7% code render, 4% still motion to 93% live_action, confidence 0.446 -> 0.708); visually confirmed 39/39 (100%) are authentic live-action footage (shots #11 and #21 remained tool-disputed by rea-video's fusion rule despite visual proof).",
+    "Removed 3 false cuts (39 detected -> 36 real shots, 37.7 real cuts/min): merged lobby pan shots #07-#09 (falsely split as 'wipe' at 8.03s and 'slide' at 9.97s) and merged doorway shots #21-#22 (0.20s false split triggered by Dark Side ceiling LEDs switching ON at 29.60s).",
+    "Marked both detected packaging stickers as false positives (sticker_01 = dark hallway wall; sticker_02 = physical Philips ultrasound monitor) and reclassified 12 diegetic wall signs/OCR artifacts ('NIPPARD ELAB', 'THE JEFF', 'MUSCL', physical 'InBody' print, '000') to scene.",
+    "Recovered missed caption 'ultrasound,' (45.5-46.1s), decoded OCR-garbled 'jog s,1a7' (29.4-29.7s) as 'Let's go!', and logged 6 missed VFX groups (2 glowing lobby doors, 18 architectural machine titles, 2 glowing JN logos, 4 mint-green lab wireframes).",
+    "Corrected initial TTS voice misclassification to human recording, overturned Music: False to True via stems/music.wav (-33.4 dBFS continuous bed, 94% <250 Hz, -0.156 negative correlation with vocals proving ducking), and corrected the 2 SFX hits from 'ding' to low-end sub-bass whip-pan whooshes (86.6% <250 Hz, 0.0% >2 kHz) aligned to the 22.43s and 39.07s whip-pans."
+  ],
+  "confidence": "high",
+  "notes": "Visual analysis completed within strict image budget (11/12 images viewed, every image <=1280px on longest side and <=227 KB, 1.65 MB total). Exact music genre/BPM and subtle SFX tucked under speech or inside music.wav (e.g., potential 29.6s light-switch click) could not be verified without listening; music presence, ducking, and sub-bass whip-pan SFX spectrum were confirmed mathematically via stem RMS, FFT band share, and envelope correlation."
+}

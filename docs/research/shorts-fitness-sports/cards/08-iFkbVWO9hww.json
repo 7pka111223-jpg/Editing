@@ -1,0 +1,178 @@
+{
+  "id": "iFkbVWO9hww",
+  "rank": 8,
+  "duration_s": 59.91,
+  "format": "challenge",
+  "shots": 19,
+  "cuts_per_min": 18.0,
+  "avg_shot_s": 3.15,
+  "first_cut_s": 1.1,
+  "first_text_s": 0.0,
+  "hook": {
+    "type": "authority_guest_intro + physical_stakes_quiz_challenge",
+    "first_frame": "Wide locked-tripod dark-gym two-shot against a charcoal corrugated roll-up door: Dr. Mike Israetel standing left, Jeff Nippard pointing at him from right, with white sentence-case caption 'This is the biggest' already visible at y=788px.",
+    "technique": "Pops in a frosted-glass Renaissance Periodization YouTube credential card (PhD Sport Physiology, 3.36M subscribers) at 0.20s with a pop SFX, hard punches in 1.6x onto Mike at 1.10s (scaling the card with him), punches back out at 2.07s, cuts to top-aligned premise captions at 2.87s, and visually demonstrates the physical weight-plate penalty by 4.80-7.23s."
+  },
+  "captions": {
+    "present": true,
+    "style": "phrase_by_phrase_speaker_positioned",
+    "words_per_group": "1-7 (full short questions in 1-2 lines; 1-3 words for answers/reactions)",
+    "position_y_px": "710-814 centered for quiz questions above PiP zone (hook 749-788; shifts up to 238-250 during 2.9-7.2s plate demo; 965 on tight Jeff punch-in at 7.23-7.97s; 646-691 left-aligned x=314-519 for Mike's answers; 635-685 right-aligned x=671-777 for Jeff's reactions; 763-764 centered for ending)",
+    "case": "Sentence_case",
+    "font_look": "tall narrow condensed grotesque sans-serif, regular-medium weight (Barlow Condensed / Oswald / DIN Condensed style)",
+    "colors": "white fill (#FBF9F8) with thin black outline",
+    "highlight": null,
+    "box_or_stroke": "thin dark/black outer stroke (~2-3px) + subtle drop shadow; no background box",
+    "animation": "clean hard-cut swaps per spoken clause/turn (no karaoke highlight or bounce)"
+  },
+  "text_overlays_count": 1,
+  "motion_graphics": [
+    {
+      "t": 0.2,
+      "type": "frosted_glass_credential_card",
+      "desc": "Dark translucent rounded YouTube channel badge (RP logo, Dr Mike Israetel, PhD Sport Physiology, Renaissance Periodization, @RenaissancePeriodization • 3.36M subscribers • 2.9K videos) from 0.20-2.93s; scales proportionally during 1.10-2.07s punch-in and shrinks/fades out at 2.87-2.93s."
+    },
+    {
+      "t": 12.57,
+      "type": "subject_roto_color_flash",
+      "desc": "7-frame (12.57-12.77s) rotoscoped neon-green full-body tint flash on Mike Israetel synced to Q1 correct ding ('A caloric deficit!')."
+    },
+    {
+      "t": 16.6,
+      "type": "subject_roto_color_flash",
+      "desc": "7-frame (16.60-16.80s) rotoscoped neon-green full-body tint flash on Mike Israetel synced to Q2 correct ding ('Yes.')."
+    },
+    {
+      "t": 17.7,
+      "type": "framed_video_pip",
+      "desc": "Thin-bordered rectangular video PiP in lower-middle frame (17.7-21.7s) showing Jeff performing seated cable rows for Q3."
+    },
+    {
+      "t": 21.5,
+      "type": "subject_roto_color_flash",
+      "desc": "6-frame (21.50-21.67s) rotoscoped neon-green full-body tint flash on Mike Israetel synced to Q3 correct ding ('The rhomboids.')."
+    },
+    {
+      "t": 26.03,
+      "type": "subject_roto_color_flash",
+      "desc": "7-frame (26.03-26.23s) rotoscoped neon-green full-body tint flash on Mike Israetel synced to Q4 correct ding ('Concentric.')."
+    },
+    {
+      "t": 26.6,
+      "type": "framed_graphic_pip",
+      "desc": "Lower-middle framed redacted YouTube thumbnail PiP (26.6-29.5s) showing 'GROW YOUR [white redaction box]' with blue arrow pointing to red-highlighted spinal erectors for Q5."
+    },
+    {
+      "t": 29.33,
+      "type": "subject_roto_color_flash",
+      "desc": "7-frame (29.33-29.53s) rotoscoped neon-green full-body tint flash on Mike Israetel synced to Q5 correct ding ('The spinal erectors.')."
+    },
+    {
+      "t": 29.75,
+      "type": "framed_video_pip",
+      "desc": "Lower-middle framed gym video PiP (29.75-33.25s) showing banded reverse Nordic curls for Q6."
+    },
+    {
+      "t": 33.27,
+      "type": "subject_roto_color_flash",
+      "desc": "22-frame (33.27-33.97s, 3x longer than green flashes) rotoscoped crimson-red full-body tint flash on Mike Israetel bridging the 33.43s punch-in cut on his lone miss (Q6), with Jeff's overlapping foreground pointing hand cleanly masked out untinted."
+    },
+    {
+      "t": 41.3,
+      "type": "subject_roto_color_flash",
+      "desc": "7-frame (41.30-41.50s) rotoscoped neon-green full-body tint flash on Mike Israetel (including held black bumper plate) synced to Q7 correct ding ('Fat.')."
+    },
+    {
+      "t": 41.73,
+      "type": "framed_video_pip_with_rom_wedge",
+      "desc": "Lower-middle framed bicep-curl video PiP (41.73-45.9s) overlaid with a translucent neon-green pie-wedge ROM arc highlighting the bottom lengthened half for Q8."
+    },
+    {
+      "t": 45.87,
+      "type": "subject_roto_color_flash",
+      "desc": "7-frame (45.87-46.07s) rotoscoped neon-green full-body tint flash on Mike Israetel (plate included) synced to Q8 correct ding ('Lengthened.')."
+    },
+    {
+      "t": 46.5,
+      "type": "framed_diagram_card",
+      "desc": "White rectangular card scaling in (46.50-46.87s) and out (54.13-54.23s) displaying two 3D rainbow ribbon protein structure renderings of mTOR/p70s6k for Q9."
+    },
+    {
+      "t": 56.43,
+      "type": "subject_roto_color_flash",
+      "desc": "7-frame (56.43-56.63s) rotoscoped neon-green full-body tint flash on Mike Israetel (plate included) synced to Q9 correct ding ('mTOR!')."
+    }
+  ],
+  "rotoscoping": {
+    "text_behind_subject": false,
+    "subject_cutout": true,
+    "background_replace": false,
+    "other": "9 crisp full-body person-roto tint flashes on Dr. Mike Israetel (8 neon-green 6-7 frame pulses + 1 crimson-red 22-frame pulse) with zero background spill onto the dark corrugated door; Jeff's crossing foreground pointing hand at 33.47s is cleanly excluded (untinted), while Mike's held black weight plate is included inside the green mask on Q7-Q9 (41.37s, 45.97s, 56.50s).",
+    "evidence_t": [
+      12.63,
+      16.63,
+      21.57,
+      26.1,
+      29.43,
+      33.47,
+      41.37,
+      45.97,
+      56.5
+    ]
+  },
+  "camera": {
+    "setup": "Single locked-tripod 4K wide two-shot in a dark modern gym against a matte charcoal corrugated roll-up metal door; all medium/tight shots, pans, and climax push-in are zero-parallax digital reframings in post.",
+    "punch_in_zooms": 9,
+    "speed_ramps": 0,
+    "slow_motion": false,
+    "freeze_frames": 0,
+    "other": "8 discrete hard digital punch-ins (1.10s ~1.6x, 2.87s ~1.25x, 7.23s ~1.9x, 12.10s ~1.4x, 12.93s ~1.7x, 22.13s ~1.35x, 33.43s ~1.4x, 35.87s ~1.7x) paired with 8 punch-outs; 2 smooth right-to-left zero-parallax digital pans across the wide plate (12.93-16.77s, 35.87-41.77s); 1 sustained slow digital climax push-in (+1.6-1.8%/s, ~+25% net across 41.77-57.60s, parallax_score=0.0)."
+  },
+  "transitions": [
+    {
+      "type": "hard_cut",
+      "count": 18
+    }
+  ],
+  "grade": "Clean, slightly cool dark-mode commercial gym grade: deep charcoal corrugated negative-fill backdrop and rubber floor under ~5000K overhead LEDs (~1.5-1.9:1 ratio) with natural warm skin tones, engineered to make neon-green/crimson-red roto flashes, white captions, and framed PiPs pop.",
+  "voice": {
+    "type": "human_dialogue",
+    "notes": "On-set two-person human dialogue (Jeff Nippard & Dr. Mike Israetel, male median F0 133.6 Hz, -26.3 dBFS RMS, -3.1 dBFS peak) captured on wireless clip-on lavalier mics visible on both hosts' collars."
+  },
+  "music": {
+    "present": true,
+    "genre": null,
+    "bpm_est": 129.2,
+    "beat_synced_cuts": false
+  },
+  "sfx": {
+    "count": 15,
+    "types": [
+      "correct_answer_quiz_ding (8x at 12.50s, 16.60s, 21.50s, 26.00s, 29.45s, 41.30s, 45.80s, 56.45s; -16.1 to -22.0 dBFS, ~3030-3350 Hz centroid, synced to green flashes)",
+      "wrong_answer_buzzer (1x at 33.4-33.6s; +9 dB spike to -25.2 dBFS routed into music.wav by stem separation, synced to Q6 red flash)",
+      "ui_card_or_pip_pop (5x at 0.25s -11.4 dBFS, 2.95s -19.2 dBFS, 17.40s -16.5 dBFS, 28.95s -13.7 dBFS, 46.75s -10.5 dBFS)",
+      "diegetic_weight_plate_slap (1x at 59.65s, -8.5 dBFS loudest peak in effects.wav as Jeff slaps the plate Mike holds)"
+    ]
+  },
+  "ending": {
+    "loops_to_start": false,
+    "cta": null
+  },
+  "remake_tools": [
+    "rough-cut",
+    "HyperFrames",
+    "scripts/roto.py",
+    "ACE-Step (scripts/music.py)",
+    "ffmpeg (PLAYBOOK §0 / §4.7)"
+  ],
+  "rea_video_corrections": [
+    "Overturned 5/19 shots to 100% live_action: shots 7, 10, 13 from AI-generated video (34-40%) and shots 17, 18 from still_motion (78-83%, fooled by zero-parallax +1.6-1.8%/s slow digital push-in), raising overall confidence from 0.526 to 0.701.",
+    "Corrected shot boundaries: identified missed same-framing dialogue jump cut at 46.50s (MAD_top=11.8) and falsified rea-video's 54.03s 'wipe 0.2s' boundary (actually just the white mTOR protein card scaling out at 54.13-54.23s); true count remains 19 shots / 18 hard cuts.",
+    "Corrected camera setup from 'moving camera 90% / 17 punch-ins' to 1 locked-tripod 4K wide camera with 8 hard digital punch-ins, 2 smooth right-to-left digital pans (shots 9, 16), and 1 slow climax push-in (41.77-57.60s).",
+    "Reclassified 23 packaging text items: moved garbled OCR from Mike's faded tank-top chest print ('...AOtLPhtA', '..AOLLPIA', 'ir'.cs', etc.) from labels/huazi to scene text, and reclassified 'Nice!' to subtitle.",
+    "Added 15 missed visual overlays/VFX to packaging.missed: frosted-glass RP credential card, 5 framed PiP/diagram boxes, and all 9 frame-accurate green/red full-body roto flashes.",
+    "Identified the Q6 wrong-answer buzzer at 33.4-33.6s routed into stems/music.wav (+9 dB spike to -25.2 dBFS), missed by rea-video's effects-stem-only SFX detector, and corrected card-pop/ding SFX attributions."
+  ],
+  "confidence": "high",
+  "notes": "Verified within image budget (11/12 images viewed, all <=1280px longest side and <=192 KB, 1.30 MB total) plus frame-accurate OpenCV RGB flash detection, MAD cut verification, ASS caption bbox readout, and stem/FFT audio analysis. Audio genre, exact music track, and exact buzzer/pop timbres cannot be confirmed without listening."
+}

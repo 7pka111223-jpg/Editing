@@ -1,0 +1,183 @@
+{
+  "id": "i5fCtVrwrYY",
+  "rank": 20,
+  "duration_s": 58.21,
+  "format": "transformation",
+  "shots": 38,
+  "cuts_per_min": 38.1,
+  "avg_shot_s": 1.53,
+  "first_cut_s": 1.8,
+  "first_text_s": 0.0,
+  "hook": {
+    "type": "side_by_side_physique_contrast + family_photo_collage_punchline",
+    "first_frame": "Pitch-black seamless studio frame with untrained brother Brad (left, light grey boxer briefs & white socks) standing shoulder-to-shoulder beside lean muscular Jeff Nippard (right, dark grey boxer briefs & white socks), with sentence-case white caption 'This is my brother, Brad.' already on screen at y=925-990px.",
+    "technique": "Instant visual physique gap on frame 0, glowing yellow ALL-CAPS 'BRAD' + curved white arrow popping in at 1.00s (frame 30), cut at 1.80s to solo close-up of Brad looking up at camera, followed at 2.77-3.33s by a 2x2 white-grid collage popping in 4 real family photos every 5-6 frames to prove Brad is the only non-lifter."
+  },
+  "captions": {
+    "present": true,
+    "style": "phrase_by_phrase_single_line",
+    "words_per_group": "2-7",
+    "position_y_px": "dynamically repositioned per shot: default center ~900-958px (830-996px in shots 1-10, 16-18); shifts up to ~510-756px in shots 11, 15, 21-22 to clear split-screens/faces; shifts down to ~1040-1490px in shots 12-13, 19-20, 23-25, 27, 29-30, 32, 34-35 to clear stat cards and close-ups",
+    "case": "sentence_case",
+    "font_look": "tall condensed medium-bold grotesque sans-serif (Oswald / Roboto Condensed / DIN Condensed style) with standard punctuation",
+    "colors": "white fill with crisp thin black outer stroke",
+    "highlight": null,
+    "box_or_stroke": "thin crisp black outer stroke (~2-3px) + subtle dark drop shadow; no box",
+    "animation": "clean hard cut swaps per spoken phrase (no bounce or karaoke color highlight)"
+  },
+  "text_overlays_count": 14,
+  "motion_graphics": [
+    {
+      "t": 1.0,
+      "type": "callout_label_and_arrow",
+      "desc": "Glowing yellow ALL-CAPS 'BRAD' label and curved white downward arrow hard-popping above Brad's head on frame 30 (1.000s)."
+    },
+    {
+      "t": 2.77,
+      "type": "sequential_photo_grid",
+      "desc": "2x2 black collage with thin white grid lines populating 4 real family photos every 5-6 frames: TL (2.77s), BL (2.97s), BR (3.13s), and TR Brad selfie (3.33s)."
+    },
+    {
+      "t": 5.23,
+      "type": "chapter_stamp",
+      "desc": "White condensed ALL-CAPS 'DAY 1' stamp placed top-left over bench-press footage."
+    },
+    {
+      "t": 7.03,
+      "type": "scrolling_timeline_odometer",
+      "desc": "Persistent horizontal white tick-mark timeline ruler scrolling right-to-left across 4 live-action cuts (7.03-10.50s) with glowing vertical center marker, '2025' label, and glowing yellow day odometer ramping up to '365 DAYS'."
+    },
+    {
+      "t": 10.5,
+      "type": "three_panel_split_screen",
+      "desc": "Three horizontal live-action DEXA-scan video strips stacked vertically (Jeff watching Brad, close-up hands holding printed DEXA report, overhead scan room)."
+    },
+    {
+      "t": 12.83,
+      "type": "stat_card_odometer",
+      "desc": "Glowing yellow 'DAY 1' top-right header + translucent dark white-bordered stat card animating up to Jeff's baseline '165.0 lbs' (white) and '15.8%' body fat (yellow)."
+    },
+    {
+      "t": 16.63,
+      "type": "stat_card_odometer",
+      "desc": "Matching 'DAY 1' header + translucent dark white-bordered stat card animating up to Brad's baseline '164.3 lbs' (white) and '36.2%' body fat (yellow)."
+    },
+    {
+      "t": 29.6,
+      "type": "chapter_stamp",
+      "desc": "Large white condensed ALL-CAPS 'DAY 115' header anchored in the sky across Brad's outdoor selfie vlog jump cut."
+    },
+    {
+      "t": 33.2,
+      "type": "chapter_hud_and_stat_box",
+      "desc": "Persistent glowing yellow 'END OF BULK' top header, white 'DAY 180' mid-left stamp, and white-bordered dark stat box bottom-left ('+ 11 lbs' / 'FAT') held across Jeff's front-to-rear pose jump cut."
+    },
+    {
+      "t": 36.87,
+      "type": "rotoscoped_chapter_stamp",
+      "desc": "Large white condensed 'DAY 275' chapter title composited behind dynamically rotoscoped foreground hand and metal/silicone kitchen tongs cooking asparagus."
+    },
+    {
+      "t": 39.9,
+      "type": "chapter_header",
+      "desc": "Large white condensed ALL-CAPS '1 YEAR LATER' top header over side-by-side most-muscular poses."
+    },
+    {
+      "t": 42.07,
+      "type": "before_after_results_odometer",
+      "desc": "Jeff's black-backdrop Before/After split-screen infographic: yellow 'FINAL RESULTS', white arrow + '1 YEAR', glowing green up-triangle and animated yellow odometer rolling from 0.1 to '▲ 2.7 lbs'."
+    },
+    {
+      "t": 48.4,
+      "type": "before_after_results_odometer",
+      "desc": "Brad's black-backdrop Before/After muscle-gain split-screen infographic: yellow 'FINAL RESULTS', white arrow + '1 YEAR', glowing green up-triangle and animated yellow odometer rolling from 0.5 to '▲ 10.1 lbs'."
+    },
+    {
+      "t": 52.23,
+      "type": "before_after_results_odometer",
+      "desc": "Brad's live-action Before/After body-fat split-screen infographic: yellow 'FINAL RESULTS', white arrow + '1 YEAR', static white '36.2%', glowing green down-triangle, and animated yellow counter landing on '29.8%'."
+    },
+    {
+      "t": 54.47,
+      "type": "blurred_letterbox_framing",
+      "desc": "16:9 horizontal gym bench-press clip centered inside 9:16 vertical frame with Gaussian-blurred top and bottom fills."
+    }
+  ],
+  "rotoscoping": {
+    "text_behind_subject": true,
+    "subject_cutout": false,
+    "background_replace": false,
+    "other": "Dynamic frame-by-frame foreground rotoscoping of hand and metal/silicone kitchen tongs passing cleanly in front of white 'DAY 275' header in shot 25 (36.87-38.13s); black-backdrop side-by-side Before/After split-screen live-action composites in shots 28, 31, and 33 use real pitch-black studio plates rather than rotoscoped cutouts; 'END OF BULK' (33.2-36.9s) sits above Jeff's head without occlusion.",
+    "evidence_t": [
+      36.95,
+      37.15,
+      37.35,
+      37.55,
+      37.75,
+      42.9,
+      49.9,
+      52.35,
+      53.9
+    ]
+  },
+  "camera": {
+    "setup": "5-location documentary/transformation setup: locked-tripod pitch-black seamless physique studio, mixed tripod & handheld/gimbal commercial gym B-roll, clinical DEXA & Biodex lab, handheld smartphone outdoor selfie vlog, and overhead tripod kitchen skillet.",
+    "punch_in_zooms": 0,
+    "speed_ramps": 0,
+    "slow_motion": false,
+    "freeze_frames": 0,
+    "other": "1 smooth +11.0% digital Ken Burns push-in on a real studio still photograph in shot 35 (56.27-58.20s; ORB affine scale=1.1100, rigid_inlier_ratio=1.0, med_err=0.88px, zero internal subject motion)."
+  },
+  "transitions": [
+    {
+      "type": "hard_cut",
+      "count": 30
+    },
+    {
+      "type": "jump_cut",
+      "count": 4
+    },
+    {
+      "type": "collage_quadrant_pop",
+      "count": 3
+    }
+  ],
+  "grade": "Dual aesthetic: high-contrast dark-studio physique grade (crushed pure-black seamless backdrop, overhead ~5000K sculpting light, warm natural skin tones) paired with clean, natural documentary grading across commercial gyms, bright white DEXA clinic, sunny desert canyon, and home kitchen.",
+  "voice": {
+    "type": "human_voiceover_with_on_camera_soundbites",
+    "notes": "Jeff Nippard's studio-recorded North American male voiceover (-23.4 dBFS RMS, median F0 138.7 Hz, 60% active speech) running smoothly across cuts, interleaved with authentic on-camera human dialogue from Brad in shot 15 ('Oh it hurts so much!', 22.1-23.3s) and shots 21-22 (Day 115 outdoor social-anxiety vlog, 29.6-33.2s), plus live gym coaching in shot 6 ('Push it!')."
+  },
+  "music": {
+    "present": true,
+    "genre": null,
+    "bpm_est": 126,
+    "beat_synced_cuts": false
+  },
+  "sfx": {
+    "count": 7,
+    "types": [
+      "cut_impact_or_hit (21.1s, -5.8 dBFS peak on cut into preacher curl grind)",
+      "reveal_and_chapter_accents (5.5s, 29.2s, 33.0s, 40.1s, 42.0s, 47.1s, -13.3 to -29.6 dBFS peaks; exact timbres unverified without listening)"
+    ]
+  },
+  "ending": {
+    "loops_to_start": false,
+    "cta": null
+  },
+  "remake_tools": [
+    "rough-cut",
+    "scripts/roto.py",
+    "HyperFrames",
+    "ACE-Step (scripts/music.py)",
+    "ffmpeg (PLAYBOOK §0 / §4.7)"
+  ],
+  "rea_video_corrections": [
+    "Overturned 15/35 shots from cg_3d (12 shots), code_render (2 shots), and ai_video (1 shot) to live_action (31 shots) and static_hold photo collage (3 shots), confirming shot 35 as still_motion (+11% Ken Burns zoom on still photo) and raising rea-video confidence from 0.492 to 0.722.",
+    "Identified 3 internal cuts/pops missed by rea-video: 3rd family photo pop inside shot 4 at 3.13s (MAD 20.99), Brad's Day 1 pose jump cut inside shot 13 at 18.60s (MAD 14.57), and Jeff's DEXA-room pose jump cut inside shot 29 at 45.90s (MAD 15.34), raising actual visual beats from 35 to 38.",
+    "Corrected caption polarity from 'black text, white outline' with color highlights to sentence-case condensed white text with thin crisp black stroke and no karaoke highlight.",
+    "Reclassified diegetic OCR false positives (gym poster text, printed DEXA sheet fields 'Nippard,Jeff / 06-Oct-1990 / 164.5 cm / Arm Left', and rack/clothing/sock logos 'FOREMAN / RISE / BRISE / GALL') to scene text across 57 packaging text items.",
+    "Rejected 6/7 false-positive sticker detections (gym bars, hair, shirt seam, hands, caption letters 'he lo'), retaining only sticker_05 as the white border of the '+ 11 lbs FAT' stat box, and added 9 missed editorial graphics including dynamic hand+tongs rotoscoping over 'DAY 275'."
+  ],
+  "confidence": "high",
+  "notes": "Visual analysis completed within image budget (12/12 images, all <=1280px longest side and <=217 KB, total 1.69 MB). Audio genre, exact SFX timbres, and whether soft odometer ticks sit under the voiceover could not be verified by ear without playback."
+}

@@ -10,7 +10,8 @@ running a GPU or desktop tool somewhere it cannot run.
 - Pinned versions: [`tools/repos.tsv`](tools/repos.tsv)
 - Full upstream checkouts: `vendor/<name>/` (git-ignored, recreated by `scripts/bootstrap.sh`)
 - Agent skills: `.claude/skills/<name>/` (committed, so they load in every session of this repo)
-- Research notes: [`docs/research/`](docs/research/) (e.g. `rotoscoping-tools.md`, with sources)
+- Research notes: [`docs/research/`](docs/research/) (e.g. `rotoscoping-tools.md`, with sources; and
+  `shorts-fitness-sports/jeff-nippard-editing-report.md`: how 21 top fitness Shorts are edited, reverse-engineered)
 
 ---
 
@@ -492,6 +493,25 @@ Graphics with alpha come from HyperFrames `render --format mov`, pixel-style `--
 Playwright renderer with a transparent page. Inside HyperFrames, put the cutout WebM on the top layer and mark
 the text `data-layout-allow-occlusion` (`hyperframes/references/captions.md`). If the plate is zoomed or
 blurred, apply the same transform to the cutout (Ladies Only copies the plate's scale and filter each frame).
+
+Matte effects seen in top fitness Shorts (verified on the test clip 2026-12-20; `matte.mp4` from `--matte`).
+Where they're used and why: [`docs/research/shorts-fitness-sports/jeff-nippard-editing-report.md`](docs/research/shorts-fitness-sports/jeff-nippard-editing-report.md).
+```bash
+# Full-body tint flash on the matted person, 1.0–1.3 s (luminance kept, so it reads as the person turning colour)
+ffmpeg -i in.mp4 -i matte.mp4 -filter_complex \
+ "[0:v]split[base][t];[t]format=gray,format=gbrp,curves=all='0/0.25 1/1'[g];\
+  color=c=0xE10600:s=1080x1920:r=30,format=gbrp[c];[g][c]blend=all_mode=multiply:shortest=1[tint];\
+  [1:v]format=gray[m];[tint][m]alphamerge[tm];[base][tm]overlay=enable='between(t,1.0,1.3)':format=auto,format=yuv420p[v]" \
+ -map "[v]" -map 0:a? -c:v libx264 -crf 16 -c:a copy -n flash.mp4
+# Glowing outline around the matted person (6× dilation = ring width; gblur = glow)
+ffmpeg -i in.mp4 -i matte.mp4 -filter_complex \
+ "[1:v]format=gray,split[m1][m2];[m1]dilation,dilation,dilation,dilation,dilation,dilation[d];\
+  [d][m2]blend=all_mode=difference,gblur=sigma=3,curves=all='0/0 0.15/1 1/1'[ring];\
+  color=c=0xE10600:s=1080x1920:r=30[c];[c][ring]alphamerge[glow];[0:v][glow]overlay=shortest=1:format=auto,format=yuv420p[v]" \
+ -map "[v]" -map 0:a? -c:v libx264 -crf 16 -c:a copy -n outline.mp4
+```
+To tint only one of several people (a quiz guest, a contestant), matte that person alone with
+`roto.py --point` rather than `matte.py`, which mattes everyone.
 
 ### 4.8 MMAudio — synced sound effects from video (or text)
 - **Repo:** hkchengrex/MMAudio (code MIT; **weights CC-BY-NC 4.0, non-commercial**).

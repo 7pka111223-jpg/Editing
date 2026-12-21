@@ -1,0 +1,171 @@
+{
+  "id": "eLCBC6fjtQU",
+  "rank": 11,
+  "duration_s": 48.49,
+  "format": "tutorial",
+  "shots": 15,
+  "cuts_per_min": 17.3,
+  "avg_shot_s": 3.23,
+  "first_cut_s": 4.1,
+  "first_text_s": 0.0,
+  "hook": {
+    "type": "curiosity_gap + physique_framing + early_anatomical_vfx",
+    "first_frame": "Wide locked-tripod dark-gym shot of shirtless Jeff Nippard leaning back seated sideways on a flat olive-green bench under linear white ceiling LEDs, with white ALL-CAPS caption 'THE MOST' already visible at y=1045-1114px.",
+    "technique": "Smooth cubic S-curve +71.1% digital push-in (0.00-2.10s, locking at 1.711x until 4.10s) combined with a skin-blended striated red-orange anatomical six-pack muscle overlay fading onto Jeff's abs (1.0-3.5s) before cutting to a rotoscoped neon-green 'DRAGON FLAG' reveal at 4.10s."
+  },
+  "captions": {
+    "present": true,
+    "style": "phrase_by_phrase_single_line",
+    "words_per_group": "1-4",
+    "position_y_px": "dynamic across 5 composition-aware bands on 1920px frame: standard lower-center 1035-1175 (shots 1,5,9,15); upper-middle 583-755 above body/PiP/in L2 panel (shots 6,10,11); low below bench 1296-1407 (shots 2,7); very low 1418-1550 below overhead/bench subjects (shots 3,4,8,12,13,14)",
+    "case": "ALL_CAPS",
+    "font_look": "tall condensed bold grotesque sans-serif (Bebas Neue / Anton / Tungsten Bold style)",
+    "colors": "white fill (#FBF9F8) with black outline (#020305)",
+    "highlight": null,
+    "box_or_stroke": "thin crisp black outer stroke (~3-4px) + subtle dark drop shadow; no box",
+    "animation": "clean hard cut swaps per spoken phrase (no bounce or karaoke highlight)"
+  },
+  "text_overlays_count": 9,
+  "motion_graphics": [
+    {
+      "t": 1.0,
+      "type": "anatomical_muscle_overlay",
+      "desc": "Skin-blended striated red-orange rectus abdominis (six-pack) anatomical illustration tracked onto Jeff's shirtless abdomen (1.0-3.5s) during opening push-in."
+    },
+    {
+      "t": 4.4,
+      "type": "rotoscoped_title_text",
+      "desc": "Glowing neon-green stacked 'DRAGON / FLAG' title text (white core, green outer glow) masked behind Jeff's raised legs and shorts (4.4-5.37s)."
+    },
+    {
+      "t": 5.8,
+      "type": "planar_tracked_sign",
+      "desc": "3D perspective-warped yellow-and-black triangular '! WARNING' hazard sign corner-pinned onto the flat bench pad underneath Jeff's lifted hips (5.8-6.4s), synced to 5.89s ding SFX."
+    },
+    {
+      "t": 9.8,
+      "type": "rotoscoped_title_text + tracked_3d_props",
+      "desc": "Giant floor-textured crimson block text 'ELITE' masked behind Jeff's head/arms on the dark rubber floor, paired with a tracked metallic gold jewelled crown on his head and gold medal on a red-white-blue ribbon on his chest (9.8-10.77s)."
+    },
+    {
+      "t": 17.5,
+      "type": "body_and_bench_highlight",
+      "desc": "Masked bright red-orange highlight isolating Jeff's stabilized torso paired with a glowing neon yellow-green highlight along the supporting top bench pad (17.5-18.53s)."
+    },
+    {
+      "t": 18.53,
+      "type": "tracked_alignment_lasers",
+      "desc": "Fixed vertical glowing neon-green plumb reference laser from pull-up bar to floor paired with a moving vertical glowing white displacement line tracking Jeff's torso swinging off-axis (18.53-20.83s)."
+    },
+    {
+      "t": 21.9,
+      "type": "three_tier_split_screen_ui",
+      "desc": "9.43s 3-tier horizontal split-screen stacking three live-action bench clips separated by glowing white bars, with color-coded glowing pill badges + sub-labels (green LEVEL 1 LYING LEG LIFTS, yellow LEVEL 2 BENT-KNEE DRAGON FLAG, orange-red LEVEL 3 DRAGON FLAG) progressively unblurring from Gaussian blur to sharp."
+    },
+    {
+      "t": 31.33,
+      "type": "archival_pip_card",
+      "desc": "Crisp white-bordered 16:9 archival video PiP of Bruce Lee performing dragon flags scaling up at center frame (31.33-33.57s) over a heavily blurred/zoomed version of the 3-tier split-screen background, synced to 31.28s SFX."
+    },
+    {
+      "t": 34.0,
+      "type": "bench_highlight",
+      "desc": "Glowing neon-green highlight along the top bench pad on 'GRAB THE BENCH' (34.0-34.23s)."
+    },
+    {
+      "t": 34.5,
+      "type": "tracked_alignment_laser",
+      "desc": "Glowing neon-green straight alignment line drawn along Jeff's extended knee/thigh/hip during the 2.24s instructional freeze frame (34.5-36.4s)."
+    },
+    {
+      "t": 37.2,
+      "type": "full_body_silhouette_mask + vector_arrow",
+      "desc": "Bright red-orange rotoscoped tint covering Jeff's entire rigid lifted body (shoulders to sneakers, 37.2-40.53s) paired with an animated glowing white double-chevron upward arrow pointing beneath his lifted glutes (38.9-40.53s)."
+    },
+    {
+      "t": 42.5,
+      "type": "multi_color_anatomical_overlay",
+      "desc": "Sequential 3-color skin-blended striated medical anatomy overlay on torso illuminating rectus abdominis (red), external obliques (orange-yellow), and serratus anterior (neon green) across 42.5-46.63s."
+    }
+  ],
+  "rotoscoping": {
+    "text_behind_subject": true,
+    "subject_cutout": true,
+    "background_replace": false,
+    "other": "Foreground subject occlusion over neon-green 'DRAGON / FLAG' text (4.4-5.37s), over floor-textured crimson 'ELITE' text (9.8-10.77s), and over the 3D planar-tracked bench '! WARNING' sign (5.8-6.4s); isolated torso red matte (17.5-18.53s) and full-body red silhouette matte (37.2-40.53s); skin-blended mesh-warped anatomy overlays (1.0-3.5s, 42.5-46.63s) and tracked crown/medal (9.8-10.77s).",
+    "evidence_t": [
+      1.8,
+      4.5,
+      4.9,
+      6.1,
+      10.1,
+      18.0,
+      39.3,
+      45.3
+    ]
+  },
+  "camera": {
+    "setup": "6 locked-tripod setups across 2 bays in one commercial gym (The Muscle Lab): wide front-3/4 bench talking plate (shots 1,15), side-profile dark-gym bench plate (shots 2,7,10,12,13), high-angle overhead torso close-up (shot 3), top-down head-end bench close-up (shots 4,14), elevated front-3/4 bench (shots 6,9), and bright white-walled rig bay pull-up bar side profile (shots 5,8); plus 1 archival PiP clip (shot 11).",
+    "punch_in_zooms": 4,
+    "speed_ramps": 0,
+    "slow_motion": false,
+    "freeze_frames": 2,
+    "other": "4 smooth digital push-ins: shot 1 (+71.1% cubic S-curve, 0.0-2.1s), shot 2 (+21.3%, 4.1-5.37s), shot 5 (+14.4%, 10.77-13.6s), shot 7 (+13.2%, 15.57-18.53s); 1 hard -30% digital jump-out cut on same tripod plate at 34.233s (shots 12->13, 0.701x); digital pan/reframe in shot 3 (6.3-7.1s); subtle ~-19% pull-out/reframe in shot 4; smooth -16.5% digital pull-out in shot 15 (0.835x) restoring exact 1.000x (0.0,0.0) Frame 0 match. 2 freeze frames: 2.24s instructional freeze in shot 13 (34.23-36.47s, MAD 0.02-0.10) and 0.70s punchline hold in shot 4 (10.03-10.73s, MAD 0.02-0.08)."
+  },
+  "transitions": [
+    {
+      "type": "hard_cut",
+      "count": 12
+    },
+    {
+      "type": "blur_bg_pip_scale_in",
+      "count": 1
+    },
+    {
+      "type": "jump_cut_punch_out",
+      "count": 1
+    }
+  ],
+  "grade": "Dark-mode commercial physique grade in 12/15 shots (crushed matte-charcoal gym walls, neutral-cool ~5000K overhead linear LEDs sculpting warm skin tones) contrasted against a bright white-walled bay for the inferior hanging-leg-raise shots (#5, #8), giving neon-green, crimson-red, orange-yellow, and white VFX maximum pop.",
+  "voice": {
+    "type": "human_voiceover",
+    "notes": "Jeff Nippard's studio-recorded North American male voiceover (-18.7 dBFS RMS, 0.0 dBFS peak, median F0 152.1 Hz) running smoothly across cuts with brief on-camera lip-sync in shots 1 and 15; rea-video initially flagged TTS (64%) before visual review."
+  },
+  "music": {
+    "present": true,
+    "genre": null,
+    "bpm_est": null,
+    "beat_synced_cuts": false
+  },
+  "sfx": {
+    "count": 4,
+    "types": [
+      "high_freq_ding (5.89s, -36.4 dBFS on '! WARNING' sign)",
+      "broadband_hit_or_whoosh (31.28s, -29.2 dBFS on Bruce Lee PiP scale-in)",
+      "pop_or_whoosh (34.28s, -32.2 dBFS on -30% jump-out cut + freeze frame)",
+      "subtle_pop (35.93s, -46.8 dBFS during green leg laser; exact timbres unverified without listening)"
+    ]
+  },
+  "ending": {
+    "loops_to_start": true,
+    "cta": "engagement_comment_prompt ('Try them out and let me know if you can do...' looping directly into 'the most underrated ab exercise')"
+  },
+  "remake_tools": [
+    "rough-cut",
+    "scripts/roto.py",
+    "scripts/matte.py",
+    "HyperFrames",
+    "ACE-Step (scripts/music.py)",
+    "ffmpeg (PLAYBOOK §0 / §4.7)"
+  ],
+  "rea_video_corrections": [
+    "Visually corrected 13/15 shots from code_render (5), ai_video (3), and cg_3d (5) to 14 live_action gym plates with composited VFX + 1 archival Bruce Lee film_footage PiP (shot 11); apply-review flipped 11 shots (confidence 0.492->0.725) while fusion kept shots 7 and 13 disputed as code_render despite ORB confirming they share shot 2's locked-tripod live-action setup.",
+    "Rejected all 3 false-positive stickers (sticker_01..03 were background squat-rack upright, grey wall tile seam, and dark floor patch) and added 12 missed VFX overlays to packaging.missed.",
+    "Reclassified 34 dynamically repositioned captions from 'text label' to 'subtitle' (and separated true non-caption titles/badges: DRAGON FLAG, ! WARNING, ELITE, LEVEL 1/2/3 + sub-labels).",
+    "Corrected voice source from initial TTS (64%) to human creator voiceover (auto-resolved after live-action review merged).",
+    "Corrected music presence from False to True via stems/music.wav analysis (-37.1 dBFS continuous RMS across all ten 5s windows, 62.8% energy in 20-80 Hz sub-bass, -0.0392 correlation with vocals).",
+    "Identified 2 freeze frames (2.24s instructional freeze in shot 13 at 34.23-36.47s; 0.70s punchline hold in shot 4 at 10.03-10.73s) and exact digital zoom/loop curves (+71.1% S1 push-in, -30% S12->S13 jump-out, -16.5% S15 pull-out matching Frame 0 at 1.000x / 0.0px shift)."
+  ],
+  "confidence": "high",
+  "notes": "Visual analysis completed strictly within image budget (12/12 images, all <=1280px longest side and <=250KB, total 1.89 MB). Audio genre, BPM, and exact SFX timbres could not be verified by ear; continuous sub-bass music bed was confirmed mathematically via stem RMS, FFT band share, and vocal envelope decorrelation."
+}

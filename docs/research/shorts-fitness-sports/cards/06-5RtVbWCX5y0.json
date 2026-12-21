@@ -1,0 +1,176 @@
+{
+  "id": "5RtVbWCX5y0",
+  "rank": 6,
+  "duration_s": 58.97,
+  "format": "talking-head tips",
+  "shots": 10,
+  "cuts_per_min": 9.2,
+  "avg_shot_s": 5.9,
+  "first_cut_s": 1.2,
+  "first_text_s": 0.0,
+  "hook": {
+    "type": "direct_address_tier_list + mystery_curiosity_graphic",
+    "first_frame": "Tighter 1.58x medium-wide shot of Jeff Nippard seated on an angled gym machine pointing directly at the camera with white sentence-case condensed caption 'Training splits tier list!' already visible at the top (y=157-236px).",
+    "technique": "Pops a blurred S/A/B/C/D mystery tier list graphic with a large orange-white '?' into center foreground at 0.10s (synced with pop SFX), then executes a clean 1.58x->1.00x jump-out cut at 1.20s as the left-column 7-day PUSH PULL LEGS anatomical schedule slides in from frame left."
+  },
+  "captions": {
+    "present": true,
+    "style": "phrase_by_phrase_single_line",
+    "words_per_group": "2-6",
+    "position_y_px": "157-236 (median center ~197; locked in top safe band above head and graphics, stays screen-pinned during 42.8-44.6s punch-in)",
+    "case": "sentence_case",
+    "font_look": "tall condensed bold grotesque sans-serif (Oswald / DIN Condensed / League Gothic Bold style)",
+    "colors": "pure white fill (#FFFFFF) with black outline (#000000)",
+    "highlight": null,
+    "box_or_stroke": "crisp medium-thick black outer stroke (~4-5px); no box",
+    "animation": "clean hard cut swaps per spoken phrase (no bounce or karaoke highlight)"
+  },
+  "text_overlays_count": 0,
+  "motion_graphics": [
+    {
+      "t": 0.1,
+      "type": "mystery_tier_list_card",
+      "desc": "Blurred S/A/B/C/D tier list graphic with large orange-white '?' pops into center foreground during the 0.10-1.17s hook."
+    },
+    {
+      "t": 1.17,
+      "type": "weekly_split_calendar + cell_highlights",
+      "desc": "Left-column 7-day PUSH PULL LEGS schedule grid with color-coded anatomical muscle icons (Push pink, Pull yellow, Legs red, Rest grey); highlights 4 upper-body days olive-yellow (5.0s) and 6 training days blue (7.1s)."
+    },
+    {
+      "t": 9.2,
+      "type": "tier_list_popup",
+      "desc": "S/A/B/C/D tier list pops into lower center and stamps 'PPL' into A tier (9.85s)."
+    },
+    {
+      "t": 10.47,
+      "type": "weekly_split_calendar + cell_highlights",
+      "desc": "Left-column 7-day BRO SPLIT calendar (Chest pink, Back green, Legs blue, Arms yellow, Delts red); highlights SUN REST blue (13.5s) and 4 upper-body days olive-yellow (16.3s)."
+    },
+    {
+      "t": 17.5,
+      "type": "tier_list_popup",
+      "desc": "Tier list pops up preserving A: PPL and stamps 'BRO SPLIT' into C tier (18.5s)."
+    },
+    {
+      "t": 19.7,
+      "type": "weekly_split_calendar_dynamic_upgrade",
+      "desc": "Left-column FULL BODY SPLIT calendar starts with 3 red full-body days (Mon/Wed/Fri) highlighted blue (20.5s), then dynamically upgrades to 5 consecutive days (Mon-Fri, Full Body 1-5) at 24.6s."
+    },
+    {
+      "t": 28.5,
+      "type": "tier_list_popup",
+      "desc": "Tier list pops up and stamps 'FULL BODY' into S tier (29.3s, synced with loud -13.5 dBFS ding)."
+    },
+    {
+      "t": 30.1,
+      "type": "weekly_split_calendar + cell_highlights",
+      "desc": "Left-column 6 DAY UPPER/LOWER calendar alternating red Upper Body and blue Lower Body icons; highlights all 3 Lower Body days (Tue/Thu/Sat) olive-yellow at 34.8s."
+    },
+    {
+      "t": 37.9,
+      "type": "tier_list_popup",
+      "desc": "Tier list pops up and stamps '6 DAY UL' into B tier (38.7s)."
+    },
+    {
+      "t": 39.47,
+      "type": "weekly_split_calendar_live_edit",
+      "desc": "Left-column 4 DAY UPPER/LOWER calendar; during the +51.5% composite punch-in (42.83-43.23s), SAT REST flips into a green highlighted ARMS/DELTS card (43.3s)."
+    },
+    {
+      "t": 44.63,
+      "type": "tier_list_popup",
+      "desc": "Tier list scales up in lower center and adds '4 DAY UL' next to 'FULL BODY' in S tier (45.3s, synced with loud -13.5 dBFS ding)."
+    },
+    {
+      "t": 45.9,
+      "type": "weekly_split_calendar",
+      "desc": "Left-column 7-day UL/PPL calendar displaying Upper (red), Lower (blue), Push (pink), Pull (yellow), and Legs (green)."
+    },
+    {
+      "t": 48.0,
+      "type": "before_after_photo_inset",
+      "desc": "White-bordered dark card pops into lower right showing real 2024 vs 2025 shirtless back physique transformation photos connected by a white right arrow."
+    },
+    {
+      "t": 53.19,
+      "type": "tier_list_s_plus_expansion",
+      "desc": "Tier list pops up and spawns a surprise coral-red 'S+' row above S holding 'UL/PPL', remaining pinned on screen through the 58.93s ending."
+    }
+  ],
+  "rotoscoping": {
+    "text_behind_subject": false,
+    "subject_cutout": false,
+    "background_replace": false,
+    "other": "All UI cards, captions, and photo insets sit cleanly in front of live footage (no cutouts or clones; background 'gym bro' in shot 3 is a separate real person filmed live). Minor compositing layer-order sliver: the right edge of the 2024->2025 photo inset stays slightly visible behind the right edge of the Tier List in shot 10 (53.13-58.93s).",
+    "evidence_t": [
+      0.5,
+      1.3,
+      9.9,
+      18.8,
+      29.6,
+      38.9,
+      43.6,
+      45.2,
+      50.5,
+      54.0
+    ]
+  },
+  "camera": {
+    "setup": "8 locked-tripod eye-level setups across 10 shots in one bright-windowed dark-walled commercial gym ('Iron Shop' signage), with Jeff intentionally composed right-of-center to reserve the left third for the persistent 7-day schedule UI.",
+    "punch_in_zooms": 1,
+    "speed_ramps": 0,
+    "slow_motion": false,
+    "freeze_frames": 0,
+    "other": "Opening hook shot 1 (0.0-1.2s) is digitally cropped ~1.58x closer on setup 1 before jumping out (0.634x affine scale) to 1.00x wide in shot 2; shot 7 executes a smooth 0.40s +51.5% (1.515x) digital punch-in on the combined video+calendar composite (42.83-43.23s) onto the bottom-left SAT cell, followed by a hard 0.658x jump-out back to wide in shot 8 (44.63s)."
+  },
+  "transitions": [
+    {
+      "type": "hard_cut",
+      "count": 7
+    },
+    {
+      "type": "jump_out_cut",
+      "count": 2
+    }
+  ],
+  "grade": "Clean, neutral-cool daylight-plus-LED commercial gym grade: overhead ~5000K linear LED strips plus large exterior daylight windows, deep matte charcoal gym equipment/walls, bright crisp white shirt, natural warm skin tones giving high contrast to color-coded UI icons and pastel-to-coral tier badges.",
+  "voice": {
+    "type": "human_on_camera_lavalier",
+    "notes": "Jeff Nippard speaking directly to camera via a visible black wireless clip-on lavalier transmitter on his shirt collar (-17.7 dBFS RMS, -0.9 dBFS peak, median F0 148.0 Hz, 67.7% active speech); rea-video falsely flagged as TTS (64%) before eye review."
+  },
+  "music": {
+    "present": true,
+    "genre": null,
+    "bpm_est": null,
+    "beat_synced_cuts": false
+  },
+  "sfx": {
+    "count": 20,
+    "types": [
+      "loud_s_tier_ding (29.27s, 45.34s at -13.5 dBFS on S-tier placements)",
+      "calendar_highlight_dings_and_pops (5.00s, 7.06s, 13.53s, 16.28s, 20.52s, 24.59s, 34.83s, 43.29s)",
+      "ui_card_pops_and_whooshes (0.10s, 1.36s, 9.20s, 9.85s, 37.93s, 38.71s, 42.53s, 44.56s, 47.96s, 53.19s; exact timbres unverified without listening)"
+    ]
+  },
+  "ending": {
+    "loops_to_start": false,
+    "cta": null
+  },
+  "remake_tools": [
+    "rough-cut",
+    "HyperFrames",
+    "ACE-Step (scripts/music.py)",
+    "ffmpeg (PLAYBOOK §0)"
+  ],
+  "rea_video_corrections": [
+    "Overturned 10/10 shots from AI-generated video (7 shots), code_render (2 shots), and cg_3d (1 shot) to 100% live_action with composited UI overlays (confidence raised from 0.375 to 0.753).",
+    "Corrected caption styling from 'black text, white outline, keywords change colour' to pure white fill (#FFFFFF) with crisp ~4-5px black outer stroke, sentence case, no karaoke highlight, locked in the top band (y=157-236px).",
+    "Identified the +51.5% (1.515x) composite punch-in zoom in shot 7 (42.83-43.23s) and both exact jump-out cuts (1.20s at 0.634x and 44.63s at 0.658x) missed by rea-video.",
+    "Added 14 missed UI motion-graphics overlays (mystery '?' card, 6 weekly anatomical calendars, 6 tier-list pop-ups incl. S+, and 2024->2025 photo inset) to packaging.missed and re-anchored SFX from subtitles to actual UI events.",
+    "Corrected voice source from TTS (64%) to live human on-camera lavalier speech and format from 'tabletop/object shoot' to talking-head tips.",
+    "Corrected music presence from False to True based on stems/music.wav analysis (-34.8 dBFS steady RMS across all 5s windows, 75% energy <250 Hz, -0.080 negative correlation with vocals proving ducking, +6 dB swell at 50-55s)."
+  ],
+  "confidence": "high",
+  "notes": "Visual analysis completed within image budget (11/12 images, all <=1280px wide). Audio genre, exact BPM, and exact SFX timbres could not be verified by ear; continuous ducked low-end BGM was verified mathematically via stem RMS, 5s windows, FFT band energy, and negative vocal-envelope correlation."
+}

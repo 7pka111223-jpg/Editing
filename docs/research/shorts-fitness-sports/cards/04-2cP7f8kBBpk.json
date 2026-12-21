@@ -1,0 +1,129 @@
+{
+  "id": "2cP7f8kBBpk",
+  "rank": 4,
+  "duration_s": 44.97,
+  "format": "talking-head tips",
+  "shots": 22,
+  "cuts_per_min": 28.0,
+  "avg_shot_s": 2.04,
+  "first_cut_s": 2.67,
+  "first_text_s": 0.0,
+  "hook": {
+    "type": "xray_vfx_reveal + punch_in_zoom + gear_curiosity_premise",
+    "first_frame": "Full-body shot of Jeff Nippard in a bright modern gym holding a black duffel gym bag at his right side, wearing a white compression shirt, grey shorts, and wireless clip-on chest mic, with sentence-case caption \"This is what's in\" already visible at y~1388px.",
+    "technique": "Jeff hoists the black bag to waist height and hits a fast 0.23s +32.4% digital punch-in zoom at 0.87s synced to a -7.4 dBFS whoosh SFX as a glowing cyan-blue X-ray cutaway overlay reveals the silhouettes of the items inside before cutting at 2.67s to Item 1 with the animated IMPORTANCE gauge."
+  },
+  "captions": {
+    "present": true,
+    "style": "phrase_by_phrase_single_line",
+    "words_per_group": "2-5",
+    "position_y_px": "dynamic 3-band placement on 1920px frame: upper ~350-476 (shots 2-4, 9, 14, 16-17, 19), upper-mid ~737-751 (shots 10-11, 18, 20), lower ~1388-1490 (shots 1, 5-8, 12-13, 15, 21-22)",
+    "case": "Sentence_case",
+    "font_look": "regular/medium-weight condensed grotesque sans-serif (Barlow Condensed / DIN Condensed / Roboto Condensed style)",
+    "colors": "white fill (#FFFFFF) with thin black outline",
+    "highlight": null,
+    "box_or_stroke": "thin crisp black outer stroke (~1.5-2px) + subtle dark drop shadow; no background box",
+    "animation": "clean hard cut swaps per spoken phrase (no karaoke highlight or bounce)"
+  },
+  "text_overlays_count": 1,
+  "motion_graphics": [
+    {
+      "t": 0.87,
+      "type": "xray_bag_cutaway",
+      "desc": "Glowing cyan-blue/white X-ray overlay masked and tracked onto the black gym bag showing silhouettes of internal items during the opening +32.4% punch-in (0.87-2.67s)."
+    },
+    {
+      "t": 2.67,
+      "type": "animated_importance_gauge",
+      "desc": "Persistent bottom-left 5-segment semicircular speedometer dial (red LOW -> yellow MEDIUM -> green HIGH) with white IMPORTANCE pill and smoothly rotating needle rating 12 of 13 items across two spans (2.67-21.72s and 25.63-44.94s; intentionally hidden during shots 12-14 for his own Muscle Ladder book plug)."
+    },
+    {
+      "t": 14.03,
+      "type": "masked_object_glow",
+      "desc": "Glowing cyan-blue emissive highlight rotoscoped onto the hanging 45 lb PURE iron plate during weighted pull-ups while preserving the metallic dip chain (14.03-14.81s)."
+    },
+    {
+      "t": 17.15,
+      "type": "energy_aura_and_lightning",
+      "desc": "Glowing crimson-red power aura with branching red lightning veins composited onto Jeff's left SBD knee sleeve during the +31.1% punch-in and 1.17s squat freeze frame (17.15-18.72s)."
+    },
+    {
+      "t": 28.3,
+      "type": "cartoon_liquid_splash",
+      "desc": "2D orange-peach liquid/juice splash graphic with droplets erupting from Jeff's mouth as he bites a Gusher during a slow-motion hold (28.30-29.66s)."
+    },
+    {
+      "t": 35.95,
+      "type": "stepped_weight_stack_highlight",
+      "desc": "Glowing red horizontal highlight stepping downward plate-by-plate across the black cable weight stack at 10 steps/s (18 steps every 3 frames, 35.95-37.74s) preceding stop-motion pop-ons of the silver gym pin (37.84s) and 25 lb PURE plate (38.14s)."
+    }
+  ],
+  "rotoscoping": {
+    "text_behind_subject": false,
+    "subject_cutout": false,
+    "background_replace": false,
+    "other": "Localized object/prop masking and tracking: feathered bag-interior mask for X-ray overlay (0.87-2.67s), circular plate roto preserving foreground steel chain for cyan 45 lb plate glow (14.03-14.81s), and feathered knee-sleeve glow mask during squat freeze frame (17.15-18.72s).",
+    "evidence_t": [
+      1.8,
+      7.14,
+      14.5,
+      18.3,
+      29.4,
+      35.35,
+      43.8
+    ]
+  },
+  "camera": {
+    "setup": "15+ quick setups in one bright modern commercial gym combining locked-tripod full/medium plates (bag intro, seated row, pull-up rig, squat rack, bench, cable weight stack, overhead rubber-floor flat-lay) and tight handheld product inserts (straps, chalk, dumbbell, book).",
+    "punch_in_zooms": 3,
+    "speed_ramps": 3,
+    "slow_motion": true,
+    "freeze_frames": 1,
+    "other": "3 fast ~0.23s eased digital punch-in zooms: Shot 1 (0.87-1.10s, +32.4%), Shot 10 (17.12-17.35s, +31.1%), Shot 13 (22.82-23.06s, +43.7%). 1 true freeze frame in Shot 10 (17.55-18.72s, 1.17s) plus brief 0.43s static hold at end of Shot 21 (38.17-38.60s). 3 speed-ramped/slow-mo shots (Shot 6 dumbbell grab hold, Shot 11 smooth slow-mo water sip, Shot 16 Gusher bite jolt into slow-mo splash). Locked-tripod stop-motion pop-ons in Shot 21 (37.84s, 38.14s) and 3 overhead stop-motion pop-ins in Shot 22 (39.28s, 40.67s, 42.78s) each paired with a ~0.53s post-production damped impact camera shake beneath stationary UI overlays."
+  },
+  "transitions": [
+    {
+      "type": "hard_cut",
+      "count": 21
+    }
+  ],
+  "grade": "Bright, clean, high-key commercial gym grade: crisp neutral-cool ~5000K overhead LED lighting off white walls, natural skin tones, deep matte blacks on bag/plates/rubber floor, maximizing saturation pop for red/orange/yellow props and cyan/red VFX.",
+  "voice": {
+    "type": "human_voiceover",
+    "notes": "Jeff Nippard's continuous North American male narration (-21.9 dBFS RMS, median F0 118.5 Hz, active 69.9% of duration, steady -20.3 to -23.2 dBFS across all 5s windows); black square clip-on wireless mic visible on chest in Shot 1 with voice laid cleanly across all B-roll cuts."
+  },
+  "music": {
+    "present": false,
+    "genre": null,
+    "bpm_est": null,
+    "beat_synced_cuts": false
+  },
+  "sfx": {
+    "count": 11,
+    "types": [
+      "whoosh_vfx_and_transition_cues (0.86s, 2.73s, 14.03s, 17.13s, 36.05s, 40.73s; exact timbres unverified without listening)",
+      "impact_pop_and_slap_hits (10.27s loudest at -3.9 dBFS on dumbbell grab, 28.26s on Gusher splash, 39.27s & 42.80s on flat-lay pop-ins)",
+      "sustained_accent_tone (19.25-21.50s during slow-mo water sip)"
+    ]
+  },
+  "ending": {
+    "loops_to_start": false,
+    "cta": null
+  },
+  "remake_tools": [
+    "rough-cut",
+    "HyperFrames",
+    "scripts/roto.py",
+    "scripts/matte.py",
+    "ffmpeg (PLAYBOOK §0 / §4.7)"
+  ],
+  "rea_video_corrections": [
+    "Overturned 8/22 shots from cg_3d (shots 3, 8, 14, 18), ai_video (shots 10, 11), and code_render (shots 21, 22) to 100% live_action (overall confidence raised from 0.372 to 0.763).",
+    "Overturned 2 false transition detections: shot 17->18 (32.07s, flagged wipe 0.4s) and shot 19->20 (34.73s, flagged jump cut) are both verified standard hard cuts.",
+    "Reclassified 80 OCR text rows: separated real sentence-case captions into subtitle, kept only IMPORTANCE gauge pill as label, and reclassified all diegetic clothing/equipment/book/wall markings ('Vice & Nice', '23 05', 'VERSA GRIPPS PRO', 'ARENA', 'EXIT', 'PURE', 'SBD', 'THE MUSCLE LADDER', 'NOTORIOUS LIFT', 'ANGLES90') to scene.",
+    "Added 7 missed VFX/packaging overlays to packaging.missed (X-ray bag cutaway, 2 spans of animated IMPORTANCE gauge, cyan 45 lb plate glow, crimson knee energy aura, orange Gushers splash, stepped red weight-stack scan).",
+    "Identified 3 fast ~0.23s digital punch-in zooms (+32.4%, +31.1%, +43.7%), 1 true 1.17s freeze frame (shot 10), 3 speed-ramped/slow-mo beats (shots 6, 11, 16), and 3 damped 0.53s impact camera shakes on overhead stop-motion pop-ins (shot 22) missed by rea-video."
+  ],
+  "confidence": "high",
+  "notes": "Visual analysis completed within hard image budget (12/12 images, all <=1280px wide). Absence of background music confirmed via 1-second RMS profiling of stems/music.wav (-60 to -65 dBFS noise floor across 30+ seconds, with brief bumps exclusively on SFX timestamps). Exact SFX timbres could not be verified by ear without playback."
+}

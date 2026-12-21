@@ -1,0 +1,180 @@
+{
+  "id": "4KILcjhKwSU",
+  "rank": 12,
+  "duration_s": 88.21,
+  "format": "challenge",
+  "shots": 25,
+  "cuts_per_min": 16.3,
+  "avg_shot_s": 3.53,
+  "first_cut_s": 5.57,
+  "first_text_s": 0.0,
+  "hook": {
+    "type": "celebrity_collab_social_proof + physical_penalty_quiz",
+    "first_frame": "Locked-tripod wide commercial gym two-shot of Will Tennyson (left, black tank, camo shorts) and Jeff Nippard (right, grey tee, holding phone) with white sentence-case caption 'This is a famous fitness YouTuber.' already visible at y~930px.",
+    "technique": "Fast 4-frame digital zoom-in (1.00x->1.09x across 0.00-0.13s), instant dark-mode YouTube channel banner popping in at 0.10-1.60s ('Will Tennyson · 3.34M subscribers · 502 videos'), and physical weight-plate penalty demo handed to Will from off-screen left at 4.23s before the first cut at 5.57s."
+  },
+  "captions": {
+    "present": true,
+    "style": "phrase_by_phrase_speaker_positioned",
+    "words_per_group": "1-8",
+    "position_y_px": "centered questions 846-917 (center ~882, range 685-942) above lower graphic zone; Will's short answers shift left over his chest at 661-737 (center ~699); Jeff's short replies shift right over his chest at ~660-780",
+    "case": "sentence_case",
+    "font_look": "medium-condensed bold grotesque sans-serif (Helvetica Neue Condensed / Roboto Condensed / SF Pro Condensed style)",
+    "colors": "pure white fill with thin black outer stroke (~2-3px) + soft dark drop shadow (rea-video misread as black text with white outline)",
+    "highlight": null,
+    "box_or_stroke": "thin crisp black outer stroke (~2-3px) + subtle dark drop shadow; no box",
+    "animation": "clean hard cut swaps per spoken clause (no karaoke color sweep)"
+  },
+  "text_overlays_count": 2,
+  "motion_graphics": [
+    {
+      "t": 0.1,
+      "type": "youtube_channel_banner",
+      "desc": "Dark-mode YouTube profile card ('Will Tennyson ✓ · @WillTennyson · 3.34M subscribers · 502 videos' + avatar) pops over Will's chest (0.10-1.60s)."
+    },
+    {
+      "t": 5.57,
+      "type": "exercise_illustration_card",
+      "desc": "White horizontal card illustrating start/bottom deficit push-up positions on weight plates in lower center (5.57-9.00s)."
+    },
+    {
+      "t": 8.8,
+      "type": "rotoscoped_subject_color_flash",
+      "desc": "17 full-body rotoscoped color feedback flashes on Will Tennyson across the quiz: 13 vivid green flashes on correct answers (8.8, 18.8, 28.2, 32.7, 38.8, 43.5, 45.4, 48.6, 54.6, 59.2, 61.4, 81.4, 85.4s) and 4 vivid red flashes on wrong answers (14.6, 23.8, 69.0, 73.7s)."
+    },
+    {
+      "t": 11.4,
+      "type": "cutout_png_sticker",
+      "desc": "White protein powder scoop PNG labeled '40g' overlaid in lower center (11.40-15.00s)."
+    },
+    {
+      "t": 19.6,
+      "type": "anatomy_diagram_card",
+      "desc": "White posterior back anatomy card highlighting the teres major in purple with white double-outlined pointer arrow (19.60-24.93s)."
+    },
+    {
+      "t": 30.8,
+      "type": "cutout_png_stickers",
+      "desc": "Sequential sliced kiwi PNG (30.8s) and sliced orange PNG (31.7s) popping in lower center and persisting across the 32.37s punch-in cut until 33.20s."
+    },
+    {
+      "t": 36.3,
+      "type": "digital_countdown_timer",
+      "desc": "Large bold white tabular countdown timer ticking down rapidly from 14:58 to 14:42 (~6x speed) over 36.30-39.20s."
+    },
+    {
+      "t": 39.2,
+      "type": "exercise_comparison_cards",
+      "desc": "Two stacked white exercise illustration cards labeled 'PULLOVER' (top) and 'ROW' (bottom) (39.20-43.60s)."
+    },
+    {
+      "t": 45.67,
+      "type": "video_pip_clip",
+      "desc": "Bordered picture-in-picture live-action gym clip demonstrating a Banded Reverse Nordic (45.67-48.43s)."
+    },
+    {
+      "t": 49.5,
+      "type": "scientific_paper_and_rom_diagram",
+      "desc": "JSCR study screenshot (Kassiano et al.) with animated yellow highlighter sweeping across the title plus superimposed white calf ROM comparison diagram ('FULL RANGE' vs 'LENGTHENED PARTIALS', -25°/0°/+25°) (49.50-54.17s)."
+    },
+    {
+      "t": 59.4,
+      "type": "video_pip_clip",
+      "desc": "Bordered picture-in-picture live-action gym clip demonstrating a Meadows Row (59.40-61.57s)."
+    },
+    {
+      "t": 64.3,
+      "type": "exercise_comparison_cards",
+      "desc": "Two side-by-side white calf raise anatomy cards appearing sequentially: seated calf raise left (64.5s) and standing calf raise right (65.7s) through 70.50s."
+    },
+    {
+      "t": 71.17,
+      "type": "3d_anatomy_illustration",
+      "desc": "Dark-background 3D skull and neck anatomical illustration highlighting the sternocleidomastoid in yellow-orange, persisting across the 72.87s punch-in and 73.43s punch-out until 75.37s."
+    },
+    {
+      "t": 81.9,
+      "type": "anatomy_diagram_card",
+      "desc": "White anterior quadriceps anatomy card illustrating the four quad heads highlighted in red (81.90-86.20s)."
+    }
+  ],
+  "rotoscoping": {
+    "text_behind_subject": false,
+    "subject_cutout": true,
+    "background_replace": false,
+    "other": "17 full-body subject-rotoscoped color feedback flashes isolating Will Tennyson only (head to sneakers, leaving Jeff Nippard, gym wall, and foreground graphics untouched): 13 bright green flashes on correct answers and 4 bright red flashes on wrong answers, including seamless persistence across the 61.57s cut into solo punch-in shot 14.",
+    "evidence_t": [
+      8.83,
+      14.7,
+      23.83,
+      32.87,
+      43.57,
+      45.5,
+      48.8,
+      59.3,
+      61.53,
+      61.57,
+      69.17,
+      73.83,
+      85.4
+    ]
+  },
+  "camera": {
+    "setup": "Single physically locked-tripod 4K vertical camera on a commercial gym floor (ORB homography confirms scale=1.000x, tx=0, ty=0 across all wide shots) with 8 post-production digital punch-in crops.",
+    "punch_in_zooms": 8,
+    "speed_ramps": 0,
+    "slow_motion": false,
+    "freeze_frames": 0,
+    "other": "Fast 4-frame opening digital zoom-in 1.00x->1.09x (0.00-0.13s, held to 5.57s); 7 mid-video digital punch-in cuts: 1.26x (32.37-33.20s), 1.19x (39.20-43.60s), 1.20x (45.67-48.43s), 1.63x (48.43-49.17s), ~2.1x solo Will (61.57-62.90s), ~3.0x screaming ECU Will (70.50-71.17s), and 1.29x (72.87-73.43s)."
+  },
+  "transitions": [
+    {
+      "type": "hard_cut",
+      "count": 14
+    },
+    {
+      "type": "jump_cut",
+      "count": 10
+    }
+  ],
+  "grade": "Clean, bright commercial daylight-gym grade: neutral-cool overhead LEDs + large left-side daylight windows, true natural skin tones, dark matte charcoal walls ('DREAM MORE BE MORE' mural) giving strong contrast for white captions, white-card diagrams, and bright green/red rotoscope flashes.",
+  "voice": {
+    "type": "human_dialogue",
+    "notes": "On-camera two-person dialogue between Jeff Nippard and Will Tennyson recorded via visible clip-on wireless lavalier mics on both collars (-23.1 dBFS RMS, -5.2 dBFS peak, median F0 172.3 Hz); rea-video initially misclassified as TTS (64%) before eye review."
+  },
+  "music": {
+    "present": true,
+    "genre": null,
+    "bpm_est": 130.8,
+    "beat_synced_cuts": false
+  },
+  "sfx": {
+    "count": 20,
+    "types": [
+      "correct_answer_ding_bell (13x at 8.7, 18.7, 28.2, 32.7, 38.8, 43.5, 45.4, 48.6, 54.7, 59.1, 61.4, 81.4, 85.4s; -8.2 to -10.8 dBFS, spectral centroid 6.6-7.2 kHz)",
+      "wrong_answer_buzzer_or_hit (3 detected in effects.wav at 23.7, 69.1, 73.9s; -8.6 to -19.4 dBFS, centroid 2.7-4.0 kHz; Q2 at 14.6-14.9s not isolated from vocals/music)",
+      "graphic_or_plate_pops (4x at 41.8, 42.6, 49.4, 74.9s; -12.0 to -16.4 dBFS; exact timbres unverified without listening)"
+    ]
+  },
+  "ending": {
+    "loops_to_start": false,
+    "cta": null
+  },
+  "remake_tools": [
+    "rough-cut",
+    "scripts/roto.py",
+    "HyperFrames",
+    "ACE-Step (scripts/music.py)",
+    "ffmpeg (PLAYBOOK §0 / §4.7)"
+  ],
+  "rea_video_corrections": [
+    "Overturned 23/23 shots from AI-generated video (22) and 3D render (Shot #16, 37%) to 100% live_action (confidence raised from 0.379 to 0.799).",
+    "Reclassified diegetic gym wall mural OCR fragments ('JOREBEMORE', 'REAMC', 'REAM', 'FEAMNORE_BEHORE', 'REAMVOF', 'EAM', 'SAM', 'AA', 'MORE', 'JK') from persistent text labels / styled text to scene text.",
+    "Corrected caption styling from 'black text, white outline, karaoke color change' to white sentence-case text with thin black stroke, no karaoke highlight, and dynamic horizontal speaker positioning (centered questions, left over Will, right over Jeff).",
+    "Added 14 missed visual overlay entries to packaging.missed (17 full-body rotoscoped green/red flashes on Will Tennyson + 13 visual aids: YouTube channel banner, diagrams, PNGs, countdown timer, JSCR study + highlighter, and 2 exercise video PiPs).",
+    "Identified 2 confirmed missed intra-shot plate-loading jump cuts at 15.57s (Shot #3) and 24.03s (Shot #4), raising verified shot count from 23 to 25, plus 6 missed digital punch-ins (8 total vs 2 reported) and the 4-frame opening zoom-in (0.00-0.13s).",
+    "Corrected voice source from TTS (64%) to live dual-lavalier human dialogue and format from tabletop/object shoot (89%) + night low-light to bright daylight commercial gym two-person quiz challenge."
+  ],
+  "confidence": "high",
+  "notes": "Visual review completed strictly within the 12-image budget (12/12 images, all <=1280px longest side and <=225KB each, 2.03 MB total). Shot count (25) = 23 rea-video shots + 2 frame-verified intra-shot plate-loading jump cuts at 15.57s and 24.03s (additional minor candidate dialogue-trim jump cuts noted in .md). Music presence and sub-bass profile (93.2% <250Hz, continuous -32.2 dBFS, 0.019 vocal corr) and all 13 correct dings + 3 wrong hits were verified mathematically via stems; exact musical genre, half-time vs 130.8 BPM feel, and exact SFX timbres remain unverified without ear playback."
+}

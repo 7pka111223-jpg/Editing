@@ -1,0 +1,157 @@
+{
+  "id": "3Xiua0NMjSU",
+  "rank": 1,
+  "duration_s": 43.35,
+  "format": "challenge",
+  "shots": 16,
+  "cuts_per_min": 20.8,
+  "avg_shot_s": 2.71,
+  "first_cut_s": 1.43,
+  "first_text_s": 0.0,
+  "hook": {
+    "type": "visual_lineup_game_show + curiosity_challenge",
+    "first_frame": "Wide dark-gym shot of 5 muscular lifters wearing black outfits with giant white printed numbers 1-5 standing in front of a bright white hanging backdrop; Jeff Nippard walks in from frame right pointing at them with white sentence-case caption 'Only one of these people' already visible at y=431px.",
+    "technique": "Instant visual-puzzle tableau on frame 0 followed by a quick 1.43s hard cut into a 3.97s close-up left-to-right camera pan scanning every physique (#1-#5) while Jeff's voiceover sets the stakes ('has never used steroids. Let's see if random people can spot who it is.')."
+  },
+  "captions": {
+    "present": true,
+    "style": "phrase_by_phrase_single_line",
+    "words_per_group": "1-7",
+    "position_y_px": "391-471 (center ~431) in intro 0.0-5.4s; 1200-1283 (center ~1241) in body & finale 5.4-37.07s and 41.0-43.33s; intentionally absent during 37.07-41.0s reveal",
+    "case": "Sentence case",
+    "font_look": "tall condensed regular/medium sans-serif (DIN Condensed / Roboto Condensed / Helvetica Neue Condensed feel)",
+    "colors": "pure white fill with thin dark/black outer outline",
+    "highlight": null,
+    "box_or_stroke": "thin crisp black outer stroke (~2-3px) + subtle dark drop shadow; no background box",
+    "animation": "clean hard cut swaps per spoken phrase (no bounce or karaoke word highlight)"
+  },
+  "text_overlays_count": 1,
+  "motion_graphics": [
+    {
+      "t": 5.4,
+      "type": "persistent_title_banner",
+      "desc": "Heavy condensed ALL-CAPS white title 'WHO IS THE NATURAL?' locked in top safe band (y=162-249px) continuously from 5.40-34.60s across Shots #3-#11, dropping off right before the reveal cue."
+    },
+    {
+      "t": 6.83,
+      "type": "circular_pip_reaction_bubble",
+      "desc": "Soft-shadowed circular Picture-in-Picture cutout (~390px diameter, bottom-right corner) displaying live guesser/host commentary across Shots #4, #6, #8, #10, and #11, including 6 internal PiP-only reaction cuts."
+    },
+    {
+      "t": 7.5,
+      "type": "rotoscoped_behind_subject_red_x",
+      "desc": "Large painted brushstroke red 'X' stamped cleanly behind Contestant #1's cap, head, and shoulders (7.5-8.5s) on 'You're definitely ... not.'"
+    },
+    {
+      "t": 9.3,
+      "type": "rotoscoped_behind_subject_red_x",
+      "desc": "Large painted brushstroke red 'X' stamped cleanly behind Contestant #3's head and shoulders (9.3-10.43s) on 'I think number 3 is out as well.'"
+    },
+    {
+      "t": 13.1,
+      "type": "rotoscoped_body_outlines + question_marks + red_x",
+      "desc": "Glowing red full-body contour outlines wrap around moving silhouettes of Contestants #4 and #5 with glowing red '?' above them and a red 'X' behind #2 during the digital push-in (13.1-13.63s)."
+    },
+    {
+      "t": 15.33,
+      "type": "rotoscoped_behind_subject_red_x_and_q",
+      "desc": "Three painted red 'X's behind #1-#3 paired with two glowing red '?' marks above #4-#5 (15.33-17.1s) on 'It's either 4 or 5.'"
+    },
+    {
+      "t": 19.0,
+      "type": "rotoscoped_behind_subject_red_x",
+      "desc": "Brief triple red 'X' stamp behind #1-#3 (19.0-19.5s) on 'screaming natural to me.'"
+    },
+    {
+      "t": 20.62,
+      "type": "rotoscoped_behind_subject_span_arrow + red_x",
+      "desc": "Horizontal cyan-blue double-headed arrow (<--->) passes cleanly behind #1-#3 across the left side of the lineup (20.62-22.9s), joined by three red 'X's behind #1-#3 on 'too big.' (22.0-22.9s)."
+    },
+    {
+      "t": 28.4,
+      "type": "pointing_arrow",
+      "desc": "Solid bold red downward arrow positioned above Contestant #4's head (28.4-31.0s) during slow push-in on 'He is the smallest on paper so it can't be him.'"
+    },
+    {
+      "t": 32.1,
+      "type": "rotoscoped_green_body_tint_cutout + question_mark",
+      "desc": "Three rapid final-pick lock-ins synced to loud -12.6 to -14.1 dBFS ding SFX: full-body rotoscoped bright lime-green cutout tint + glowing red '?' on #5 (32.1-32.8s), #4 (33.1-33.6s), and #5 (34.04-34.6s)."
+    }
+  ],
+  "rotoscoping": {
+    "text_behind_subject": false,
+    "subject_cutout": true,
+    "background_replace": false,
+    "other": "Extensive subject rotoscoping enabled by black-clad contestants against a bright white seamless backdrop: (1) painted red 'X's and horizontal cyan-blue double-arrow cleanly occluded BEHIND contestants #1-#3 (7.5-22.9s), (2) glowing red full-body silhouette outlines around #4 and #5 (13.1-13.63s), (3) full-body luminance-preserving lime-green cutout tints on #5/#4/#5 (32.1-34.6s), and (4) circular soft-shadowed PiP mask for bottom-right guesser reaction bubble (6.83-34.6s).",
+    "evidence_t": [
+      7.6,
+      9.9,
+      13.45,
+      15.44,
+      19.14,
+      22.2,
+      32.15,
+      33.25,
+      34.5
+    ]
+  },
+  "camera": {
+    "setup": "3 camera setups in 1 dark commercial gym (The Muscle Lab): (1) locked-off wide 4K lineup plate facing 5 contestants on white backdrop (digitally zoomed/panned in post), (2) closer physical left-to-right tracking pan across #1-#5 (Shot #2), and (3) locked-off full-body two-shot on Jeff + each guesser (also cropped into the circular PiP bubble).",
+    "punch_in_zooms": 5,
+    "speed_ramps": 0,
+    "slow_motion": false,
+    "freeze_frames": 0,
+    "other": "5 digital punch-ins/pushes + 1 digital reframe on locked 4K plates (all zero parallax): Shot #4 pan right (8.8-9.3s), Shot #6 +18.7% push-in onto #4/#5 (12.83-13.37s), Shot #8 punch-ins at 14.93-15.1s and 20.6-21.4s, Shot #10 +6.3% creep onto #4 (27.87-31.43s), crisp 0.3s ~+45% punch-in onto Jeff in Shot #12 (35.20-35.47s), and smooth +25-30% zoom+pan right onto #5 stepping forward (39.40-39.90s)."
+  },
+  "transitions": [
+    {
+      "type": "hard_cut",
+      "count": 15
+    },
+    {
+      "type": "pip_internal_cut",
+      "count": 6
+    }
+  ],
+  "grade": "Clean, high-contrast studio-in-a-gym neutral grade: matte charcoal/black gym negative fill surrounding a bright clean white hanging backdrop, natural-cool ~5000K overhead physique lighting with true-to-life skin tones so crimson red, cyan blue, and lime green game-show overlays pop cleanly.",
+  "voice": {
+    "type": "human_dialogue_and_host_vo",
+    "notes": "Live on-set wireless clip-on lavalier dialogue between Jeff Nippard and 4 real gym-goers (lav mics visibly clipped to every speaker's collar), plus Jeff's spoken hook intro continuing as voiceover over Shot #2 (-17.4 dBFS RMS, 0.0 dBFS peak, median F0 149.0 Hz). rea-video initially misclassified as TTS (64%)."
+  },
+  "music": {
+    "present": true,
+    "genre": null,
+    "bpm_est": 110,
+    "beat_synced_cuts": false
+  },
+  "sfx": {
+    "count": 8,
+    "types": [
+      "loud_game_show_lock_in_dings (32.10s -12.8 dBFS, 33.10s -14.1 dBFS, 34.04s -12.6 dBFS synced to green body cutouts)",
+      "graphic_clicks_and_whoosh (7.82s, 9.21s click on red X, 23.13s click, 37.30s click, 37.88s whoosh; exact lighter SFX timbres unverified without listening; plus -0.3 dBFS reveal bass drop at 39.4s blended into music stem)"
+    ]
+  },
+  "ending": {
+    "loops_to_start": false,
+    "cta": null
+  },
+  "remake_tools": [
+    "rough-cut",
+    "scripts/roto.py",
+    "scripts/matte.py",
+    "HyperFrames",
+    "ACE-Step (scripts/music.py)",
+    "ffmpeg (PLAYBOOK §0 / §4.7)"
+  ],
+  "rea_video_corrections": [
+    "Overturned all 17/17 segments from AI-generated video (6) and 3D render (11) to 100% live_action footage (confidence raised from 0.346 to 0.767).",
+    "Merged false cut at 39.67s (Shots #13+#14, mislabeled 'transition slide 0.8s') into one continuous 37.07-41.20s reveal shot with a smooth digital zoom/pan onto #5 stepping forward (true main-frame shots: 16).",
+    "Identified 6 internal circular-PiP hard cuts missed by rea-video inside Shot #8 (15.33s, 16.60s, 18.00s, 19.80s) and Shot #11 (32.80s, 33.60s).",
+    "Reclassified 50 diegetic clothing prints (contestant chest numbers 1-5 and Guesser #4's 'INTOR.' shirt logo) from overlay counters/labels to scene; reclassified 'Can you pick who it is?' and 'too big.' from scene/huazi to regular subtitles.",
+    "Corrected inverted caption polarity from 'black text, white outline' to white fill with thin black outer stroke, and documented 3 missed captions ('Hmmmmmmmmm...', 'to throw me off', '4.').",
+    "Added 9 missed VFX/compositing layers to packaging.missed (circular PiP bubble, behind-subject red X's, cyan double-arrow, glowing red body outlines, red '?' marks, red downward arrow, and 3 green full-body cutout tints).",
+    "Corrected initial TTS (64%) voice classification to real wireless-lavalier human dialogue, restored 3 loud lock-in ding SFX (32.10s, 33.10s, 34.04s) hidden as in_scene=True, and identified the missed 0.3s digital punch-in on Jeff in Shot #12 (35.20-35.47s)."
+  ],
+  "confidence": "high",
+  "notes": "Visual analysis completed within image budget (11/12 images, all <=1280px wide). Exact music genre/instrumentation and lighter SFX timbres could not be verified by ear; music ducking (-0.182 vocal correlation), 38.2-39.4s reveal riser/drop (-0.3 dBFS), and 3 ding SFX levels were confirmed mathematically from stems."
+}

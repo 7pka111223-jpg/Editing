@@ -1,0 +1,149 @@
+{
+  "id": "ShLYJkzxP3A",
+  "rank": 13,
+  "duration_s": 52.61,
+  "format": "tutorial",
+  "shots": 12,
+  "cuts_per_min": 12.5,
+  "avg_shot_s": 4.38,
+  "first_cut_s": 5.43,
+  "first_text_s": 0.0,
+  "hook": {
+    "type": "contrarian_myth_claim + shirtless_cutout_anatomy_interrupt",
+    "first_frame": "Left 3/4 medium shot of Jeff Nippard mid-rep on a black plate-loaded seated shoulder press machine in The Muscle Lab with white sentence-case outlined caption 'Most people think' already visible at y=347-417px.",
+    "technique": "Holds unbroken for 5.43s while sliding a rotoscoped shirtless back-double-bicep cutout of Jeff up from bottom frame at 1.80s, adding dual animated white downward triple-chevron arrows (2.20-4.30s) and feathered orange/red glows on his side delts (4.00-4.60s) and rear delts (4.80-5.43s) before cut #1."
+  },
+  "captions": {
+    "present": true,
+    "style": "phrase_by_phrase_single_line",
+    "words_per_group": "2-5",
+    "position_y_px": "dynamic layout-aware across 5 bands: 339-425 (shots 1,2,4,5), 303-374 (shot 6 above yellow chart), 813-923 / ~960-1030 (shots 3,10,12 along horizontal split-screen seam), 996-1075 (shots 7,8+9), 478-610 (shots 11,13 between top cutout and EMG chart)",
+    "case": "sentence_case",
+    "font_look": "clean normal-width medium-bold geometric/neo-grotesque sans-serif (Helvetica Neue / Inter / Montserrat Medium-SemiBold look)",
+    "colors": "white fill (#F6F7F9) with black outline (#020608)",
+    "highlight": null,
+    "box_or_stroke": "crisp medium-thin black outer stroke (~4-5px) + subtle dark drop shadow; no box",
+    "animation": "clean hard cut swaps per spoken phrase (no bounce or karaoke highlight)"
+  },
+  "text_overlays_count": 4,
+  "motion_graphics": [
+    {
+      "t": 1.8,
+      "type": "rotoscoped_cutout + chevron_arrows + muscle_glow",
+      "desc": "Rotoscoped shirtless back-double-bicep cutout of Jeff slides up from bottom center (1.80-2.20s), paired with dual animated white downward triple-chevron arrows (2.20-4.30s) and feathered orange/red muscle highlights on side delts (4.00-4.60s) and rear delts (4.80-5.43s)."
+    },
+    {
+      "t": 9.0,
+      "type": "tracked_electrode_glow",
+      "desc": "Glowing cyan/blue pulsing highlights illuminate all three wireless black EMG electrodes simultaneously across both top (Jeff) and bottom (Will) split-screen panels (9.00-10.13s)."
+    },
+    {
+      "t": 14.03,
+      "type": "animated_emg_bar_chart",
+      "desc": "Dark translucent rounded-rectangle yellow-bordered EMG hypothesis chart ('EMG Activation (%MVC, RMS)', FRONT/SIDE/REAR anatomical shoulder icons) slides up (14.03-14.50s, SFX pop 14.09s) and sequentially animates tall FRONT, short SIDE, and tiny REAR yellow bars."
+    },
+    {
+      "t": 23.7,
+      "type": "vertical_force_lines",
+      "desc": "Two glowing vertical orange resistance/force lines rise straight upward from the top contour of Jeff's anterior deltoids to the upper frame edge (23.70-26.87s, synced to SFX ding 23.75s)."
+    },
+    {
+      "t": 25.1,
+      "type": "rotoscoped_cutout + muscle_glow",
+      "desc": "Static rotoscoped shirtless front-facing cutout of Jeff slides up at bottom center (25.10-25.60s) with feathered orange muscle highlights on side and rear delts."
+    },
+    {
+      "t": 28.37,
+      "type": "sliding_journal_paper + highlighter_sweep",
+      "desc": "Peer-reviewed scientific journal excerpt (Vigotsky et al.) slides up over the bottom half of continuous Shot #8+#9 (28.37-28.70s) and sweeps an animated yellow highlighter across \"'Hypertrophic Potential' Cannot Be Inferred\" (29.00-29.50s)."
+    },
+    {
+      "t": 33.1,
+      "type": "glowing_cutout + animated_emg_bar_chart + peak_reference_line",
+      "desc": "12.93s electric-blue data reveal over darkened Gaussian-blurred live gym video: static blue-glowing cutout of Will pressing sits above a blue-bordered EMG bar chart (0-150 %MVC, FRONT/REAR/SIDE icons) sequentially raising FRONT (~100%), REAR (~10%), and SIDE (~110%) with a white dashed horizontal peak-comparison line drawing across at 44.10-45.10s (synced to SFX 43.45s/43.90s)."
+    },
+    {
+      "t": 49.7,
+      "type": "sliding_emg_bar_chart + glowing_cutout",
+      "desc": "Crimson-red-bordered EMG bar chart (0-100 %MVC, red FRONT/REAR/SIDE anatomical icons) slides down from top (49.70-50.35s, SFX pop 49.72s) while live pressing video blurs/darkens behind a static crimson-glowing cutout of Jeff + press arms and red FRONT (~85%) and SIDE (~95%) bars shoot up rapidly (50.60-52.57s)."
+    }
+  ],
+  "rotoscoping": {
+    "text_behind_subject": false,
+    "subject_cutout": true,
+    "background_replace": false,
+    "other": "4 rotoscoped subject cutouts: shirtless back-double-bicep cutout (1.80-5.43s), static shirtless front cutout (25.10-26.87s), static electric-blue glowing Will pressing cutout over blurred moving gym plate (33.10-46.03s), and static crimson-red glowing Jeff pressing cutout over blurred gym plate (50.00-52.60s); plus 4 horizontal 2-panel split-screens (shots 3, 6, 10, 12) and shoulder-contour-occluded vertical orange force lines (23.70-26.87s).",
+    "evidence_t": [
+      0.8,
+      2.6,
+      4.6,
+      9.4,
+      16.5,
+      24.1,
+      26.2,
+      29.3,
+      44.5,
+      50.15,
+      51.8
+    ]
+  },
+  "camera": {
+    "setup": "Multi-angle single-location shoot in one dark commercial gym (The Muscle Lab): left 3/4 wide/medium & close-up on seated shoulder press machine, front medium on Will, symmetrical wide front on Jeff, electrode-prep medium close-ups, and gym/RGB-laptop desk angles combined into 4 horizontal 2-panel split-screens.",
+    "punch_in_zooms": 0,
+    "speed_ramps": 0,
+    "slow_motion": false,
+    "freeze_frames": 2,
+    "other": "Gentle handheld/gimbal drift and subtle push-ins on live gym shots (parallax_score 0.86-1.0); 2 static freeze-frame cutout plates (Will pressing at 33.10-46.03s, cutout MAD 0.75-3.47; Jeff pressing at 50.00-52.60s, cutout MAD 0.86-1.25) composited over darkened Gaussian-blurred live gym plates rather than full-frame freeze pauses."
+  },
+  "transitions": [
+    {
+      "type": "hard_cut",
+      "count": 11
+    },
+    {
+      "type": "graphic_slide_overlay_transition",
+      "count": 1
+    }
+  ],
+  "grade": "Clean, crisp modern commercial gym grade: matte charcoal/black ribbed negative-fill walls and neutral-cool (~5000K) overhead linear LED lighting paired with natural warm skin tones, maximizing separation for colour-coded amber/gold, cyan/electric-blue, and crimson-red VFX overlays.",
+  "voice": {
+    "type": "human_voiceover",
+    "notes": "Jeff Nippard's own studio-recorded North American male voiceover (-20.3 dBFS RMS, 0.0 dBFS peak, median F0 142.3 Hz, active 78.8% of duration) running continuously across cuts (6.2 dB cut delta vs 6.4 dB within-shot delta); rea-video falsely flagged as TTS (64%)."
+  },
+  "music": {
+    "present": true,
+    "genre": null,
+    "bpm_est": 137.8,
+    "beat_synced_cuts": false
+  },
+  "sfx": {
+    "count": 5,
+    "types": [
+      "graphic_card_slide_pops (14.09s yellow chart slide-up; 49.72s red chart slide-down)",
+      "data_highlight_dings_and_pops (23.75s vertical orange resistance lines; 43.45s & 43.90-44.80s Will side-delt bar peak overshoot + dashed comparison line; exact timbres unverified without listening)"
+    ]
+  },
+  "ending": {
+    "loops_to_start": false,
+    "cta": null
+  },
+  "remake_tools": [
+    "rough-cut",
+    "HyperFrames",
+    "scripts/matte.py",
+    "scripts/roto.py",
+    "ACE-Step (scripts/music.py)",
+    "ffmpeg (PLAYBOOK §0 / §4.7)"
+  ],
+  "rea_video_corrections": [
+    "Overturned 13/13 shots from AI-generated video (11 shots) and 3D render (2 shots) to 100% live-action gym footage with composited 2D motion graphics and rotoscoped cutouts (fusion resolved 12/13 to live_action raising confidence from 0.387 to 0.698; Shot #6 stayed tool-disputed solely from static-chart dup_ratio=0.1519).",
+    "Identified false wipe-up cut at 28.40s: rea-video's Shots #8 and #9 are one continuous 4.10s live-action shot of Will Tennyson (26.87-30.97s) overlaid by an upward-sliding scientific journal paper; true count is 12 shots (11 hard cuts, 12.5 cuts/min).",
+    "Reclassified 0.0-19.5s & 46.0-48.2s spoken captions from text labels to subtitle, diegetic '24 SOAR' shirt lettering ('24','h2','hZ') and laptop glyph ('1-') to scene, and chart headers/axes to title/label.",
+    "Added 10 missed VFX/compositing overlays to packaging.missed (4 rotoscoped subject cutouts, 3 animated EMG bar charts, cyan electrode glows, vertical orange resistance lines, sliding highlighted Vigotsky et al. paper).",
+    "Corrected voice source from TTS (64%) to human creator studio voiceover (Jeff Nippard).",
+    "Corrected music duration: stems/music.wav 2s-window RMS confirms the bass bed runs continuously through 52.6s (swelling to -24.8 dBFS at 48-52.6s) rather than ending at 44.43s.",
+    "Aligned sfx_02 (23.75s) with the vertical orange resistance lines and sfx_05 (49.72s) with the descending red EMG chart card (both missed as 'On screen: —' by rea-video)."
+  ],
+  "confidence": "high",
+  "notes": "Visual analysis completed strictly within image budget (12/12 images, all <=1280px longest side and <=245 KB, grand total 1.69 MB). Audio genre/instrumentation and exact SFX timbres could not be verified by ear without playback; continuous bass-heavy music presence (93.3% energy <250 Hz, -0.043 vocal correlation) and static-cutout vs. moving-blurred-background separation were verified numerically."
+}

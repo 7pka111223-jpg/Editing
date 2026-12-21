@@ -1,0 +1,142 @@
+{
+  "id": "W9-m9PH6NTE",
+  "rank": 18,
+  "duration_s": 57.97,
+  "format": "talking-head tips",
+  "shots": 10,
+  "cuts_per_min": 9.3,
+  "avg_shot_s": 5.8,
+  "first_cut_s": 2.97,
+  "first_text_s": 0.0,
+  "hook": {
+    "type": "physical_pattern_interrupt + tier_list_curiosity_gap",
+    "first_frame": "High-angle locked-tripod shot of shirtless Jeff Nippard sitting in a white freestanding ice-water bathtub gripping the rim, speaking to camera with sentence-case white caption 'Recovery' visible at y=1391px and a neon-bordered S-F tier list partially visible behind his rotoscoped head.",
+    "technique": "Fast -27.8% digital pull-out (0.00-0.50s) reveals the full blurred S-F tier list behind Jeff's head while flashing S-tier red (1.2-1.8s) and F-tier green (2.2-2.6s) to open a curiosity gap ('two are an S-tier, one is an F-tier') that pays off on the final second."
+  },
+  "captions": {
+    "present": true,
+    "style": "phrase_by_phrase_single_line",
+    "words_per_group": "2-4",
+    "position_y_px": "Dynamic per card-bank height: 1353-1435 (center ~1391) at 0.0-5.1s with no bank; 1114-1255 (center ~1152-1212) at 5.1-18.0s & 24.0-31.5s above 2-row bank; 978-1055 (center ~1022) at 18.0-24.0s on IV recliner; 1267-1387 (center ~1305-1344) at 31.5-58.0s above 1-row bank",
+    "case": "sentence_case (with 8 ALL_CAPS recovery-method item titles)",
+    "font_look": "clean regular/medium geometric neo-grotesque sans-serif (Inter / SF Pro / Helvetica Neue style)",
+    "colors": "white fill (#FFFFFF) with black outline (#000000)",
+    "highlight": null,
+    "box_or_stroke": "crisp thin black outer stroke (~3-4px) + subtle dark drop shadow; no box",
+    "animation": "clean hard cut swaps per spoken phrase (no bounce or karaoke highlight)"
+  },
+  "text_overlays_count": 8,
+  "motion_graphics": [
+    {
+      "t": 0.0,
+      "type": "tier_list_board_blurred",
+      "desc": "Floating S-F tier-list board with neon red-to-green glowing outer border and blurred thumbnails behind Jeff's rotoscoped head; S-row flashes crimson (~1.2-1.8s) and F-row flashes green (~2.2-2.6s)."
+    },
+    {
+      "t": 5.11,
+      "type": "tier_list_board_live + shrinking_card_bank",
+      "desc": "Persistent live-updating S-F tier list behind Jeff across all 8 methods (3D perspective-angled in Sauna 10.98-17.99s) paired with a foreground bottom 2x4 -> 1x4 -> 1x1 bank of 8 unranked photo cards that transfer one-by-one into tiers with matching row colour flashes (10.28s D, 17.10s C, 23.6s F, 31.20s B, 38.8s C, 45.35s A, 50.95s S, 57.60s S)."
+    },
+    {
+      "t": 5.2,
+      "type": "pubmed_study_card + animated_bar_chart",
+      "desc": "Roberts et al. (2015 J Physiol, PMID 26174323) pops up behind Jeff's head with animated yellow title highlight and animated Muscle Mass Gain bar chart comparing Active Recovery (tall green bar, walking icon) vs Cold Water Immersion (short blue bar, ice-cube icon) until 7.80s."
+    },
+    {
+      "t": 7.9,
+      "type": "pubmed_study_card + animated_line_chart",
+      "desc": "2024 Med Sci Sports Exerc. (PMID 38967392, Hot vs Cold Water Immersion) swaps in behind Jeff's head with yellow title highlight and Figure 2 Rate of Force Development line graph featuring orange flame vs blue ice-cube icons until 9.74s."
+    },
+    {
+      "t": 12.85,
+      "type": "pubmed_study_card_3d_perspective",
+      "desc": "Sports Med Open (2025) heat-exposure systematic review angled in 3D perspective matching the cedar sauna wall behind Jeff's bare right shoulder with animated yellow highlight sweep until 16.85s."
+    },
+    {
+      "t": 25.05,
+      "type": "pubmed_study_card",
+      "desc": "Hendricks et al. foam rolling systematic review scales up behind Jeff's head with yellow title highlight and dissolves out at 28.70-28.86s."
+    },
+    {
+      "t": 33.25,
+      "type": "pubmed_study_card + forest_plot",
+      "desc": "Afonso et al. (PMID 34025459) stretching meta-analysis scales up behind Jeff's full rotoscoped standing body with yellow title highlight and enlarged Hedges' g 95% CI forest plot (35.6-37.6s), dissolving out at 37.50-37.87s."
+    }
+  ],
+  "rotoscoping": {
+    "text_behind_subject": true,
+    "subject_cutout": true,
+    "background_replace": false,
+    "other": "Foreground subject rotoscoping across nearly every scene places Jeff Nippard (head/hair in ice bath, kitchen, foam rolling, bedroom; bare right shoulder/arm in 3D-angled Sauna; head + leather clinic chair headrest in IV Drips; full standing torso, sleeve, and outstretched right hand in Stretching) cleanly IN FRONT of both the neon-bordered S-F tier-list board and all 5 white PubMed study/chart cards. Spoken captions and the bottom unranked card bank always stay on the topmost foreground layer in front of Jeff.",
+    "evidence_t": [
+      0.15,
+      6.8,
+      8.3,
+      10.28,
+      12.85,
+      14.5,
+      19.5,
+      26.5,
+      33.4,
+      36.5,
+      41.0,
+      56.5
+    ]
+  },
+  "camera": {
+    "setup": "10 locked-tripod live-action camera setups across 7 real locations (bathroom ice-water tub x3 setups, red-lit cedar sauna, Nippard Lab IV clinic recliner, white gym studio x3 angles for foam rolling/stretching/leg extension, home kitchen table, bedroom); native 4K vertical (2160x3840) scaled to 1080x1920 at 29.97 fps.",
+    "punch_in_zooms": 0,
+    "speed_ramps": 0,
+    "slow_motion": false,
+    "freeze_frames": 0,
+    "other": "1 smooth opening -27.8% digital pull-out (0.00-0.50s, scale=0.722x via affine tracking, continuing -3% drift 0.50-2.90s) on the locked bathroom wide plate; all other 9 shots measure scale=1.000, tx=0.0, ty=0.0."
+  },
+  "transitions": [
+    {
+      "type": "hard_cut",
+      "count": 9
+    }
+  ],
+  "grade": "Clean, bright neutral-cool (~5000-5500K) commercial YouTube grade across bathroom, gym, IV clinic, and kitchen plates with natural skin tones for strong graphic contrast; contrasted by saturated warm-red ambient infrared lighting in Sauna (10.98-17.99s) and cozy warm tungsten (~3000K) bedroom lighting in Sleep (51.25-57.96s).",
+  "voice": {
+    "type": "human_on_camera_and_vo",
+    "notes": "Jeff Nippard's own human presenter speech (-20.5 dBFS RMS, median F0 156.4 Hz) delivered live on camera across all 7 locations with a visible beige wireless clip-on lapel mic on his chest in Shot #6 (19.50s), bridged briefly by voiceover during tub entry (2.97-5.11s) and initial leg extension (45.65-47.0s); rea-video falsely flagged as TTS (64%)."
+  },
+  "music": {
+    "present": true,
+    "genre": null,
+    "bpm_est": null,
+    "beat_synced_cuts": false
+  },
+  "sfx": {
+    "count": 10,
+    "types": [
+      "graphic_pop (5.23s, 5.67s, 10.18s, 12.85s, 25.05s, 33.24s aligned with PubMed study pop-ins and Cold Plunge tier drop)",
+      "chart_whoosh (6.21s on Muscle Mass Gain bar chart reveal)",
+      "tier_drop_ding (16.86s Sauna -> C-tier, 23.56s IV Drips -> F-tier; softer dings on later placements may sit below stem threshold without listening)"
+    ]
+  },
+  "ending": {
+    "loops_to_start": false,
+    "cta": null
+  },
+  "remake_tools": [
+    "rough-cut",
+    "scripts/matte.py",
+    "scripts/roto.py",
+    "HyperFrames",
+    "ACE-Step (scripts/music.py)",
+    "ffmpeg (PLAYBOOK §0 / §4.7)"
+  ],
+  "rea_video_corrections": [
+    "Overturned 14/14 shots from AI-generated video (12 shots), screen recording (Shot #12 kitchen), and 3D render (Shot #1 hook) to 100% live_action with composited motion graphics (confidence raised from 0.324 to 0.755).",
+    "Corrected shot count from 14 to 10 true live-action shots (9 hard cuts, 9.3 cuts/min): rea-video falsely split 4 continuous locked-tripod shots (9.743s, 25.125s, 28.762s, 37.838s) and mislabeled 3 as wipe/dissolve transitions when giant white PubMed paper overlays scaled up or vanished behind Jeff.",
+    "Reclassified packaging/sticker_01.jpg (45.7-57.9s) from generic animated sticker to the final remaining unranked 'SLEEP' card in the bottom thumbnail bank persisting across the Shot #13->#14 cut.",
+    "Reclassified 80 OCR text entries (separating actual spoken captions from PubMed paper text and tier-list letters) and logged all 8 missed overlay systems (floating tier list, 8-card bank, 5 PubMed study/chart cards) in packaging.missed.",
+    "Corrected voice source from TTS (64%) to human on-camera wireless-mic delivery (lapel transmitter visible at 19.50s).",
+    "Corrected music presence from False (6.9%) to True based on stems/music.wav analysis (-38.1 dBFS steady across all twelve 5s windows, 0.012 vocal envelope correlation, identical -39.6 dB level in quietest vs loudest 20% vocal windows).",
+    "Measured opening -27.8% digital pull-out (0.00-0.50s) missed by rea-video and corrected false moving-camera flags on locked-tripod Shots #6 and #11."
+  ],
+  "confidence": "high",
+  "notes": "Visual analysis completed within image budget (11/12 images, all <=1280px longest side and <=250KB, total 1.84 MB). Audio genre, BPM, exact SFX timbres, and whether softer card-drop dings sit under speech after 31s could not be verified by ear; continuous music-bed presence was proven mathematically from stems/music.wav."
+}

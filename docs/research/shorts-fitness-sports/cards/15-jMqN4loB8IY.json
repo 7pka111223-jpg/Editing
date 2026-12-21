@@ -1,0 +1,149 @@
+{
+  "id": "jMqN4loB8IY",
+  "rank": 15,
+  "duration_s": 57.95,
+  "format": "talking-head tips",
+  "shots": 16,
+  "cuts_per_min": 15.5,
+  "avg_shot_s": 3.62,
+  "first_cut_s": 2.7,
+  "first_text_s": 0.0,
+  "hook": {
+    "type": "contrarian_question + rule_of_three_rotoscoped_montage",
+    "first_frame": "Medium-wide dark-gym shot of Jeff Nippard standing before a dumbbell rack starting a heavy single-arm bicep curl with sentence-case white caption 'Can you build muscle' already on screen at y=1213px.",
+    "technique": "Smooth +14.4% digital push-in during the 0.0-2.7s opening question ('Can you build muscle doing one rep per set?'), then a fast cut at 2.70s into a 3-lift montage (bicep curl, lateral raise, pulldown) where huge dual-layer rotoscoped '1 REP MAX' typography slams behind Jeff's body (with hollow white outlines in front) on ding/pop SFX."
+  },
+  "captions": {
+    "present": true,
+    "style": "phrase_by_phrase_single_line",
+    "words_per_group": "1-6 (typically 3-4)",
+    "position_y_px": "shot-aware 3-band placement: upper band 265-438 (shots 3, 4, 7, 10, 12, 14, 16), mid-lower band 1052-1300 (shots 1, 2, 8, 9, 11, 13, 15), lower band 1448-1455 (shots 5, 6 below FAILURE bar)",
+    "case": "sentence_case",
+    "font_look": "tall narrow condensed light-to-regular grotesque sans-serif (DIN Condensed / Barlow Condensed style)",
+    "colors": "pure white fill (#F5F7FA) with thin dark outline and soft dark drop shadow",
+    "highlight": null,
+    "box_or_stroke": "thin dark outer stroke (~2px) + soft dark drop shadow; no box",
+    "animation": "clean hard-cut phrase swaps (no bounce or karaoke color highlight)"
+  },
+  "text_overlays_count": 8,
+  "motion_graphics": [
+    {
+      "t": 3.82,
+      "type": "dual_layer_rotoscoped_typography",
+      "desc": "Giant bold condensed white '1 REP MAX' hard-pops in on ding SFX (3.82s) in shot 2 (bicep curl), with solid white fill masked behind Jeff's torso/curling arm and a crisp hollow white outline crossing in front."
+    },
+    {
+      "t": 5.69,
+      "type": "dual_layer_rotoscoped_typography",
+      "desc": "Giant bold condensed white '1 REP MAX' hard-pops in on pop SFX (5.69s) in shot 3 (seated lateral raise), with solid white fill behind Jeff's torso and raising arms and hollow white outline in front."
+    },
+    {
+      "t": 7.36,
+      "type": "dual_layer_rotoscoped_typography",
+      "desc": "Giant bold condensed white '1 REP MAX' hard-pops in on pop SFX (7.36s) in shot 4 (plate-loaded pulldown), masked behind both Jeff and the black steel foreground machine upright with hollow white outline in front."
+    },
+    {
+      "t": 10.03,
+      "type": "progress_bar + muscle_glow",
+      "desc": "Horizontal green-to-yellow-to-red gradient 'FAILURE' meter animates across lower-middle frame (10.03-14.77s) paired with a skin-blended red-orange glowing bicep highlight (12.00-14.77s); both scale up during the 13.4-13.8s digital punch-in."
+    },
+    {
+      "t": 18.6,
+      "type": "muscle_glow",
+      "desc": "Feathered red-orange bicep glow illuminates Jeff's curling left arm during the fast 18.7-19.2s digital push-in in shot 8."
+    },
+    {
+      "t": 28.27,
+      "type": "split_screen_comparison_cards",
+      "desc": "Full-screen dark animated plexus/constellation canvas displaying two thin white-bordered live-action curl cards ('2-4 REPS / LOW REPS (heavy weight)' vs '8-12 REPS / HIGH REPS (light weight)') that dynamically scale forward and swap z-order at 29.1s and 33.7-34.5s."
+    },
+    {
+      "t": 38.6,
+      "type": "muscle_glow + circular_timer",
+      "desc": "Tracked red-orange left bicep glow (38.6-43.07s) paired with a dark translucent circular stopwatch ring with cyan-to-magenta progress arc counting 0:08 -> 0:09 -> 0:10 (40.9-43.07s) beside Jeff's chest."
+    },
+    {
+      "t": 45.0,
+      "type": "animated_clock_dial",
+      "desc": "Minimalist thin white circular clock face labeled 'TENSION EXPOSURE' with sweeping clock hands fades onto Jeff's black sleeveless chest on 45.05s whoosh SFX (45.0-48.30s)."
+    },
+    {
+      "t": 48.8,
+      "type": "rotoscoped_video_wall",
+      "desc": "2x5 grid of 10 sequentially popping numbered miniature vertical video loops (cards 1-5 top row, 6-10 bottom row, synced with ding/pop SFX at 49.60-51.50s) composited behind Jeff's rotoscoped silhouette."
+    }
+  ],
+  "rotoscoping": {
+    "text_behind_subject": true,
+    "subject_cutout": true,
+    "background_replace": false,
+    "other": "Dual-layer depth typography in shots 2, 3, and 4 (solid white '1 REP MAX' masked behind Jeff and behind the steel pulldown upright in shot 4, paired with an aligned hollow white outline stroke on top); clean foreground subject rotoscope in shot 15 (48.8-54.4s) placing Jeff in front of a 2x5 wall of 10 miniature workout video cards; skin-blended bicep glow tracking in shots 6, 8, and 13.",
+    "evidence_t": [
+      4.1,
+      6.3,
+      7.7,
+      13.9,
+      19.1,
+      42.2,
+      49.7,
+      51.3,
+      52.5
+    ]
+  },
+  "camera": {
+    "setup": "Single dark/backlit commercial gym across ~10 locked-tripod setups (dark-wall workout angles and window-backlit bench/curl angles) + 1 handheld close-up (shot 14) + 1 full-screen split-screen motion-graphics canvas (shot 12).",
+    "punch_in_zooms": 2,
+    "speed_ramps": 0,
+    "slow_motion": false,
+    "freeze_frames": 0,
+    "other": "3 optical-flow-verified post-production digital zooms: gentle +14.4% slow push-in in shot 1 (0.0-2.7s), +48.7% total zoom in shot 6 culminating in a fast ~0.4s eased punch-in at 13.4-13.8s (+14.6%/0.1s peak, synced with pop SFX), and +41.9% total zoom in shot 8 culminating in a fast ~0.5s eased punch-in at 18.7-19.2s (+11.3%/0.1s peak, synced with whoosh SFX)."
+  },
+  "transitions": [
+    {
+      "type": "hard_cut",
+      "count": 15
+    }
+  ],
+  "grade": "Cool dark-mode commercial gym grade: deep charcoal/steel-blue shadows and matte black equipment contrasted with natural-warm skin tones, split between sculpted overhead-LED dark-wall angles and high-contrast sunlit-window rim-lit angles (shots 5-7, 10-11).",
+  "voice": {
+    "type": "human_voiceover",
+    "notes": "Jeff Nippard's own studio-quality North American male narration (-20.6 dBFS RMS, median pitch ~148 Hz) running smoothly across cuts with brief on-camera lip-sync in shots 1, 5, 7, and 10; pre-review rea-video falsely flagged as TTS (64%)."
+  },
+  "music": {
+    "present": true,
+    "genre": null,
+    "bpm_est": null,
+    "beat_synced_cuts": false
+  },
+  "sfx": {
+    "count": 10,
+    "types": [
+      "montage_title_ding_and_pops (3.82s ding, 5.69s pop, 7.36s pop on 1 REP MAX slams)",
+      "zoom_punch_in_hits (13.57s pop on shot 6 punch-in, 18.90s whoosh on shot 8 punch-in)",
+      "clock_reveal_whoosh (45.05s -16.9 dBFS on TENSION EXPOSURE dial)",
+      "video_wall_tile_pops_and_ding (49.60s ding, 50.67s pop, 51.11s pop, 51.50s pop as cards 5-10 appear; exact timbres unverified without listening)"
+    ]
+  },
+  "ending": {
+    "loops_to_start": false,
+    "cta": null
+  },
+  "remake_tools": [
+    "rough-cut",
+    "HyperFrames",
+    "scripts/matte.py",
+    "scripts/roto.py",
+    "ACE-Step (scripts/music.py)",
+    "ffmpeg (PLAYBOOK §0 / §4.7)"
+  ],
+  "rea_video_corrections": [
+    "Overturned 9/16 shots from cg_3d to live_action (shots 1-4, 8-9, 13, 15-16), confirming 84% live_action (15 shots) + 16% code_render (shot 12 embedding two live-action clips); raised confidence from 0.502 to 0.754.",
+    "Corrected caption styling from 'black text, white outline' with spoken color highlights to white fill with thin dark outline/shadow, sentence case, and zero karaoke highlights.",
+    "Reclassified 4 mislabeled caption lines back to subtitle ('A single max effort rep-', 'will also activate those fibers.', 'And that's the key.', 'Like, 10 or more'), reclassified 'LifeFitness' as diegetic scene text, and rejected sticker_01 (24.3-28.2s) as a false positive (gym floor/incline bench frame).",
+    "Logged 10 missed VFX/rotoscoping overlays in packaging.missed (3x dual-layer rotoscoped 1 REP MAX titles, FAILURE bar, 3x bicep glows, 0:08-0:10 ring timer, TENSION EXPOSURE clock, and 10-card rotoscoped video wall).",
+    "Measured 3 post-production digital zooms via optical flow (shot 1 +14.4%, shot 6 +48.7% with fast 13.4-13.8s punch-in, shot 8 +41.9% with fast 18.7-19.2s punch-in) missed by rea-video (reported 0 punch-ins).",
+    "Corrected voice source from pre-review TTS (64%) to human creator narration, and corrected music presence from False to True via stems/music.wav analysis (-31.2 to -32.5 dBFS in 0-15s, -36.4 to -44.0 dBFS in 15-58s, -0.132 correlation with vocals)."
+  ],
+  "confidence": "high",
+  "notes": "Visual analysis completed within image budget (12/12 images, ~1.50 MB total, every image <=1280px and <=230 KB). Audio genre, exact BPM, and exact SFX timbres could not be verified by ear; continuous quiet music bed was confirmed via stems/music.wav RMS across all 5s windows and negative vocal-envelope correlation (-0.132)."
+}

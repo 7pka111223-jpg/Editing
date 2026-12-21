@@ -1,0 +1,180 @@
+{
+  "id": "dKuEOFTEvd8",
+  "rank": 17,
+  "duration_s": 143.79,
+  "format": "other",
+  "shots": 14,
+  "cuts_per_min": 5.4,
+  "avg_shot_s": 10.27,
+  "first_cut_s": 1.93,
+  "first_text_s": 0.0,
+  "hook": {
+    "type": "debate_question + visual_roadmap_grid + rotoscoped_presenter_pip",
+    "first_frame": "Large centered rotoscoped head-and-shoulders cutout of Jeff Nippard at bottom of a dark #141414 square-grid canvas, sentence-case white caption 'Who had the best physique' at y=882-947px, and top row of blurred decade thumbnails (1900s-1930s) already on screen.",
+    "technique": "Populates a 13-decade thumbnail grid (1900s-2020s) row-by-row behind Jeff's cutout (with 2020s occluded behind his head), then smoothly shrinks Jeff into a bottom-left PiP cutout at 1.93s as the grid pans off left and the continuous horizontal timeline rail slides in from the right into 1900s."
+  },
+  "captions": {
+    "present": true,
+    "style": "phrase_by_phrase_single_line",
+    "words_per_group": "2-5",
+    "position_y_px": "1018-1091 (center ~1055 for 1950s-2020s; starts higher at 882-954 / center ~915 in hook & 1900s; drops to 1266-1394 / center ~1310-1355 in 1920s-1940s to clear comparison cards & glute highlights)",
+    "case": "sentence_case",
+    "font_look": "clean geometric/humanist medium-regular sans-serif (Helvetica Neue / Inter / SF Pro style)",
+    "colors": "white fill (#FFFFFF) with black outline (#000000)",
+    "highlight": null,
+    "box_or_stroke": "crisp black outer stroke (~3-4px) + subtle dark drop shadow; no background box",
+    "animation": "clean hard cut swaps per spoken phrase (no bounce or karaoke highlight)"
+  },
+  "text_overlays_count": 43,
+  "motion_graphics": [
+    {
+      "t": 0.0,
+      "type": "thumbnail_roadmap_grid",
+      "desc": "13-card blurred archival preview grid (1900s-2020s) with light-grey decade strips populating row-by-row (0.00s, 0.20s, 0.40s, 0.80s) behind Jeff's centered cutout before panning off left at 1.93s."
+    },
+    {
+      "t": 1.93,
+      "type": "horizontal_scrolling_timeline_rail",
+      "desc": "Continuous #141414 subtle graph-paper canvas with a thin white horizontal top rail (y~151px) and 13 shadowed light-grey decade boxes (1900s-2020s, y~109-194px) gliding right-to-left between eras."
+    },
+    {
+      "t": 2.7,
+      "type": "stat_callout_badges",
+      "desc": "14 standardized mustard-yellow rectangular name pills (#E6B422) with bold black athlete names and white height/weight readouts underneath (13 decade winners + Steve Reeves runner-up)."
+    },
+    {
+      "t": 4.2,
+      "type": "anatomical_muscle_highlight",
+      "desc": "Feathered crimson-red translucent overlays painted onto George Hackenschmidt's archival B&W photo highlighting quads (4.2-5.2s) and shoulders (5.2-5.7s)."
+    },
+    {
+      "t": 6.2,
+      "type": "2d_cutout_limb_animation",
+      "desc": "Cutout B&W photo of George Hackenschmidt with a crisp black outline rises from bottom-right behind Jeff; static torso with articulated right arm pressing a globe barbell overhead (6.2-11.1s), labeled '(RECREATION)'."
+    },
+    {
+      "t": 24.3,
+      "type": "anatomical_muscle_highlight",
+      "desc": "Feathered crimson-red highlight painted onto Alan Phillips Mead's archival back pose illuminating his striated glutes (24.3-25.8s)."
+    },
+    {
+      "t": 26.4,
+      "type": "side_by_side_comparison_card",
+      "desc": "Matched waist-up comparison of 1923 Alan Phillips Mead (B&W) beside 2024 natural pro Eric Helms (color) with white '1923' and '2024' labels over a Gaussian-blurred full-body backdrop (26.4-32.2s)."
+    },
+    {
+      "t": 39.0,
+      "type": "blurred_suspense_reveals",
+      "desc": "4 heavy Gaussian-blurred portrait teasers that snap sharply into focus on the athlete reveal: 1940s (39.0-41.3s), 1950s (47.9-51.5s), 2000s (108.4-109.5s), and 2010s (123.0-123.8s)."
+    },
+    {
+      "t": 73.1,
+      "type": "anatomical_muscle_highlight",
+      "desc": "Feathered crimson-red translucent overlays on Arnold Schwarzenegger's B&W front double-bicep photo sequentially illuminating scalloped pectorals and peaked biceps (73.1-75.5s)."
+    },
+    {
+      "t": 75.5,
+      "type": "multi_panel_video_stacks",
+      "desc": "6 vertical split-screen stacks of archival training video clips sliding/swapping in behind Jeff's cutout: 3-panel Arnold (75.5-80.8s), 2-panel Lee Haney (87.8-92.2s), 3-panel B&W Dorian Yates (101.2-107.7s), 2-panel Ronnie Coleman 800 lb squat/deadlift (118.1-122.4s), 2-panel Phil Heath machines (128.6-133.1s), and 2-panel Chris Bumstead cable lateral raises (138.0-143.79s)."
+    },
+    {
+      "t": 114.7,
+      "type": "anatomical_muscle_highlight",
+      "desc": "Feathered crimson-red highlight painted onto Ronnie Coleman's high-contrast B&W rear double-bicep photo illuminating his striated glutes (114.7-117.5s)."
+    }
+  ],
+  "rotoscoping": {
+    "text_behind_subject": false,
+    "subject_cutout": true,
+    "background_replace": true,
+    "other": "Jeff Nippard is cleanly rotoscoped/keyed out of his studio backdrop for all 143.79s (100% of video), starting large-centered (0.0-1.93s) and shrinking to a pinned bottom-left PiP cutout (1.93-143.79s). All graphics—2020s hook thumbnail (0.8-1.93s), archival portrait cards, 2D Hackenschmidt cutout recreation (6.2-11.1s), and 6 split-screen video stacks—pass cleanly BEHIND Jeff, while spoken captions sit ON TOP of Jeff's forehead/hair (e.g. 24.8s, 28.5s).",
+    "evidence_t": [
+      0.5,
+      1.0,
+      1.93,
+      4.9,
+      8.5,
+      24.8,
+      28.5,
+      74.8,
+      88.2,
+      115.5,
+      143.0
+    ]
+  },
+  "camera": {
+    "setup": "1 locked-tripod eye-level medium close-up studio setup for Jeff Nippard (green screen or clean studio backdrop removed in post), composited over a 2D virtual camera panning right-to-left across a horizontal timeline canvas.",
+    "punch_in_zooms": 0,
+    "speed_ramps": 0,
+    "slow_motion": false,
+    "freeze_frames": 0,
+    "other": "Smooth 2D digital shrink/reposition of Jeff's cutout from centered hook to bottom-left PiP at 1.93-2.30s; 13 eased right-to-left horizontal canvas pan transitions (0.63-1.07s each); ~8 center-out archival photo scale-ups; 30 tight jump cuts inside Jeff's bottom-left cutout."
+  },
+  "transitions": [
+    {
+      "type": "horizontal_timeline_slide_left",
+      "count": 13
+    },
+    {
+      "type": "center_scale_in_card",
+      "count": 8
+    },
+    {
+      "type": "horizontal_slide_over_video_stack",
+      "count": 4
+    },
+    {
+      "type": "blur_to_sharp_reveal",
+      "count": 4
+    },
+    {
+      "type": "pip_presenter_jump_cut",
+      "count": 30
+    },
+    {
+      "type": "hard_cut_card_swap",
+      "count": 20
+    }
+  ],
+  "grade": "Clean dark-mode editorial UI aesthetic: neutral-warm, evenly lit studio skin tones on Jeff's cutout over a #141414 charcoal graph-paper canvas with light-grey rail pills and #E6B422 mustard-yellow name accents; archival media retains authentic era color progression from sepia/B&W (1900s-1960s) to vintage and modern color (1970s-2020s).",
+  "voice": {
+    "type": "human_voiceover",
+    "notes": "Jeff Nippard's own close-mic studio on-camera speech (-22.4 dBFS RMS, -3.3 dBFS peak, median F0 142.3 Hz), tightly jump-cut inside his bottom-left PiP cutout (~30 cuts) to eliminate dead air across all 143.79s."
+  },
+  "music": {
+    "present": true,
+    "genre": null,
+    "bpm_est": null,
+    "beat_synced_cuts": false
+  },
+  "sfx": {
+    "count": 37,
+    "types": [
+      "timeline_slide_whooshes (aligned to horizontal decade pans e.g. 1.82s, 11.32s, 20.60s, 60.74s, 70.16s, 80.99s, 107.76s)",
+      "ui_card_pops_and_clicks (aligned to photo scale-ups, reveals, and stat badges; exact timbres unverified without listening)",
+      "accent_chimes_or_dings (1.82s, 75.51s, 87.84s, 118.10s, 128.64s; heuristic rea-video labels, unverified by ear)"
+    ]
+  },
+  "ending": {
+    "loops_to_start": false,
+    "cta": "Comment-debate question spoken and captioned at 142.5-143.79s: 'Which era do you think was the best?'"
+  },
+  "remake_tools": [
+    "rough-cut",
+    "scripts/matte.py",
+    "scripts/roto.py",
+    "HyperFrames",
+    "ACE-Step (scripts/music.py)",
+    "ffmpeg (PLAYBOOK §0 / §4.7)"
+  ],
+  "rea_video_corrections": [
+    "Recovered all 13 horizontal decade slide transitions (14 macro timeline chapters) plus 38 sharp visual card states and 30 jump cuts inside Jeff's bottom-left PiP cutout; rea-video undercounted 9 shots and reported 0 jump cuts because the dark grid and Jeff cutout persist across slides.",
+    "Confirmed all 9 rea-video shots as genuine live-action presenter footage with full keyed/rotoscoped background replacement (bg_replace) over a 2D motion-graphics timeline containing real archival photos and 1970s-2020s archival training video clips (no AI video; Hackenschmidt '(RECREATION)' is 2D cutout limb animation). Raised confidence from 0.372 to 0.688 via apply-review.",
+    "Corrected caption styling from rea-video's inverted 'black text, white outline' with keyword highlights to pure white fill (#FFFFFF) with crisp black outer stroke (~3-4px), sentence case, and no karaoke highlight.",
+    "Reclassified OCR false positives ('OU' misread as styled text x2 from Lee Haney's archival video, plus 'SRIA', 'KC', 'Dn', 'UO', 'Muscleoloust', 'S0661', 'FION)') to scene text, and separated yellow athlete stat badges/decade rails from spoken subtitles.",
+    "Added 11 missed motion-graphics/overlay groups to packaging.missed (thumbnail roadmap grid, horizontal timeline rail, 14 yellow stat badges, 4 red muscle highlights, 2D Hackenschmidt cutout recreation, 1923 vs 2024 comparison card, 4 blurred suspense reveals, and 6 multi-panel training video stacks).",
+    "Corrected music presence from False to True based on stems/music.wav analysis (-41.6 dBFS continuous RMS across 71/71 non-silent 2s windows, -0.020 correlation with vocals, median spectral flatness 0.0260 confirming a very quiet tonal underscore ~19 dB below voice)."
+  ],
+  "confidence": "high",
+  "notes": "Visual analysis completed within the 16-image / 2.5 MB long-Short budget (15/16 images viewed, every image <=1280px longest side and <=163 KB, total 1.46 MB). Top-level shots=14 / cuts_per_min=5.4 / avg_shot_s=10.27 reflect the 14 macro timeline chapters (1 hook + 13 decades separated by 13 horizontal timeline slides); internally the Short also runs ~38 sharp photo/video card states (~15.4 visual changes/min) and 30 tight jump cuts inside Jeff's bottom-left rotoscoped PiP cutout (12.5/min). Exact music genre, BPM, and SFX timbres could not be verified by ear without audio playback."
+}

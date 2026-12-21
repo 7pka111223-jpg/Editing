@@ -1,0 +1,183 @@
+{
+  "id": "qOe5uDVSqnE",
+  "rank": 9,
+  "duration_s": 80.77,
+  "format": "exercise demo",
+  "shots": 30,
+  "cuts_per_min": 21.5,
+  "avg_shot_s": 2.69,
+  "first_cut_s": 3.6,
+  "first_text_s": 0.0,
+  "hook": {
+    "type": "spatial_tier_list_curiosity_gap",
+    "first_frame": "Bright minimalist white-and-black gym medium-full shot with Jeff Nippard standing right-of-center, gesturing directly in front of a glowing color-coded S/A/B/C/D tier-list board rotoscoped behind his right arm and torso, with white ALL-CAPS caption 'FOREARMS EXERCISE TIER LIST!' already visible at y=1003px.",
+    "technique": "Immediate visual depth via rotoscoped tier-list hub behind the host + explicit curiosity promise ('THREE MAKE IT INTO S-TIER!') held cleanly for 3.60s before hard-cutting into Exercise #1, while subtly teasing the fully populated board from the seamless infinite loop."
+  },
+  "captions": {
+    "present": true,
+    "style": "phrase_by_phrase_single_line",
+    "words_per_group": "2-4",
+    "position_y_px": "3 graphic-aware vertical lanes: upper y~237-398 (median 298, 53 cues), mid y~961-1095 (median 1054, 21 cues, incl. hook & loop at 1003), lower y~1431-1553 (median 1470, 12 cues)",
+    "case": "ALL_CAPS",
+    "font_look": "tall condensed bold grotesque sans-serif (Bebas Neue / Anton / Tungsten Bold style)",
+    "colors": "white fill with crisp thin black outline",
+    "highlight": null,
+    "box_or_stroke": "thin crisp black outer stroke (~3-4px) + subtle dark drop shadow; no background box",
+    "animation": "clean hard cut swaps per spoken phrase (no karaoke highlight or bounce)"
+  },
+  "text_overlays_count": 20,
+  "motion_graphics": [
+    {
+      "t": 0.0,
+      "type": "rotoscoped_tier_list_hub + animated_card_drops",
+      "desc": "Glowing S/A/B/C/D color-coded tier-list board rotoscoped behind Jeff's torso/arm across 10 hub shots (#1, #5, #8, #12, #16, #19, #22, #25, #27, #30), with white-bordered square exercise preview thumbnails flying up from bottom-left to dock into their tier row."
+    },
+    {
+      "t": 8.4,
+      "type": "anatomical_muscle_overlay",
+      "desc": "Detailed skin-blended striated full-back muscle illustration (traps, rhomboids, lats, rear delts) tracked onto Jeff's shirtless back during Barbell Isometric Holds (Shot #4)."
+    },
+    {
+      "t": 17.0,
+      "type": "rotoscoped_title + distressed_stamp",
+      "desc": "Stacked white 'PLATE PINCHES' drops behind Jeff as he stands upright, followed at 18.0s by a giant distressed red 'UNDERRATED' rubber-stamp graphic behind his head (Shot #6)."
+    },
+    {
+      "t": 20.6,
+      "type": "anatomical_muscle_overlay + rotoscoped_stopwatch",
+      "desc": "Skin-blended forearm muscle + blue vein/tendon anatomy tracked onto Jeff's right forearm paired with a glowing translucent circular stopwatch counting 20->25 rotoscoped behind his arm (Shot #7)."
+    },
+    {
+      "t": 25.3,
+      "type": "planar_tracked_floor_graphic",
+      "desc": "Perspective red-to-grey glowing runway carpet strip rolls out along the gym floor behind/under Jeff's walking feet during Farmer's Carries (Shot #9)."
+    },
+    {
+      "t": 34.9,
+      "type": "rotoscoped_title",
+      "desc": "Bold white 'REVERSE GRIP CURLS' header placed at upper frame behind Jeff's head (Shot #13)."
+    },
+    {
+      "t": 39.5,
+      "type": "anatomical_muscle_overlay + dual_highlight",
+      "desc": "Skin-blended forearm anatomical muscle overlay paired with glowing amber/orange highlights on Jeff's biceps and brachialis (Shot #15)."
+    },
+    {
+      "t": 43.53,
+      "type": "anatomical_muscle_overlay",
+      "desc": "Skin-blended striated forearm flexor anatomy tracked onto Jeff's right forearm while squeezing a metal hand gripper at his desk (Shot #17)."
+    },
+    {
+      "t": 53.6,
+      "type": "rotoscoped_title",
+      "desc": "Large white 'DUMBBELL WRIST CURLS' mid-frame header rotoscoped behind Jeff's head and upper back (Shot #20)."
+    },
+    {
+      "t": 56.4,
+      "type": "anatomical_muscle_overlay",
+      "desc": "Striated anterior forearm flexor anatomy skin-blended onto Jeff's curling right forearm on the flat bench (Shot #21)."
+    },
+    {
+      "t": 60.0,
+      "type": "rotoscoped_title",
+      "desc": "Large white 'DUMBBELL WRIST EXTENSION' mid-upper header rotoscoped behind Jeff's head and shoulders (Shot #23)."
+    },
+    {
+      "t": 64.5,
+      "type": "muscle_glow",
+      "desc": "Soft feathered crimson highlight tracked onto Jeff's contracting posterior forearm extensors (Shot #24)."
+    },
+    {
+      "t": 67.3,
+      "type": "rotoscoped_title",
+      "desc": "Stacked white 'HAMMER CURLS' title rotoscoped behind Jeff's head, dumbbell, and right forearm (Shot #26)."
+    },
+    {
+      "t": 73.5,
+      "type": "prop_glow + scaling_title + muscle_glow",
+      "desc": "Preacher bench pad glows warm golden-yellow on 'YOU INCREASE STABILITY', 'PREACHER HAMMER CURLS' lower title scales up with the fast 0.65s digital punch-in, and a red glow ignites on Jeff's brachioradialis (Shot #28)."
+    },
+    {
+      "t": 76.0,
+      "type": "muscle_glow",
+      "desc": "Feathered glowing red highlight tracked directly onto Jeff's contracting brachioradialis during close-up preacher hammer curl (Shot #29)."
+    }
+  ],
+  "rotoscoping": {
+    "text_behind_subject": true,
+    "subject_cutout": true,
+    "background_replace": false,
+    "other": "Extensive subject masking across 17+ shots: Jeff rotoscoped in front of floating S-D tier-list chart across 10 hub shots (#1, #5, #8, #12, #16, #19, #22, #25, #27, #30); text-behind-subject titles & red 'UNDERRATED' stamp in 5 demo shots (#6, #13, #20, #23, #26); circular stopwatch behind right forearm (#7); red floor runway behind walking legs (#9); skin-blended anatomical muscle overlays tracked onto moving back and forearms (#4, #7, #15, #17, #21, #24, #28, #29).",
+    "evidence_t": [
+      0.2,
+      10.5,
+      17.3,
+      18.8,
+      21.6,
+      25.8,
+      35.8,
+      40.4,
+      54.8,
+      57.8,
+      61.5,
+      67.8,
+      74.2,
+      76.5,
+      80.73
+    ]
+  },
+  "camera": {
+    "setup": "2 locations (~14 setups): locked-tripod presenter hub repeated 10x in bright white minimalist wing of The Muscle Lab, multi-angle locked gym exercise demos (wide, 3/4, rear, overhead close-up), gimbal/dolly backward tracking shots for Farmer's Carries (#9-#11), and 2 locked desk/office setups (#17-#18).",
+    "punch_in_zooms": 1,
+    "speed_ramps": 0,
+    "slow_motion": false,
+    "freeze_frames": 0,
+    "other": "1 fast eased ~0.65s digital punch-in zoom in Shot #28 (73.53-74.20s, ~1.35-1.4x, MAD peak 31.2 at 73.77s) scaling both live plate and 'PREACHER HAMMER CURLS' title; smooth upward reframe as Jeff rises in Shot #6 (16.73-17.50s); genuine camera dolly/gimbal tracking with parallax in Farmer's Carry Shots #9-#11 (23.43-31.07s)."
+  },
+  "transitions": [
+    {
+      "type": "hard_cut",
+      "count": 29
+    }
+  ],
+  "grade": "High-key, crisp, neutral-cool (~5200K) commercial fitness grade in a bright white-walled architectural gym with matte black accents and natural warm skin tones, creating strong foreground/background contrast for rotoscoping and vibrant VFX overlays; darker, monitor-lit desk palette in Shots #17-#18 for visual contrast.",
+  "voice": {
+    "type": "human_voiceover",
+    "notes": "Jeff Nippard's own clear North American male voice (-26.3 dBFS RMS, median F0 137.8 Hz, even -25.4 to -27.3 dBFS across all 5s windows); on-camera lip-synced delivery in the 10 hub shots flows seamlessly into B-roll narration. Initially misclassified as TTS (64%) by rea-video before eye review."
+  },
+  "music": {
+    "present": true,
+    "genre": null,
+    "bpm_est": null,
+    "beat_synced_cuts": false
+  },
+  "sfx": {
+    "count": 10,
+    "types": [
+      "graphic_reveal_dings_and_pops (2.29s, 8.42s, 8.89s back anatomy, 25.34s floor runway, 59.19s/65.77s/79.31s S-tier drops, 74.05s preacher punch-in, 76.26s brachioradialis glow; exact timbres unverified without listening)",
+      "whoosh_and_timer_ticks (21.06-22.10s stopwatch 20->25 peak -15.8 dBFS in Shot #7)"
+    ]
+  },
+  "ending": {
+    "loops_to_start": true,
+    "cta": null
+  },
+  "remake_tools": [
+    "rough-cut",
+    "scripts/matte.py",
+    "scripts/roto.py",
+    "HyperFrames",
+    "ACE-Step (scripts/music.py)",
+    "ffmpeg (PLAYBOOK §0 / §4.7)"
+  ],
+  "rea_video_corrections": [
+    "Overturned all 30/30 shots from AI-generated video (23 shots), 3D render (6 shots), and code/template render (1 shot) to 100% live_action with rotoscoped graphics and VFX overlays (confidence raised from 0.359 to 0.795).",
+    "Reclassified 80 packaging text items: separated diegetic shorts branding ('GALLERY DEPT.'), MacroFactor monitor UI ('SMART', 'FOODLOGGING', 'ENHANCEYOUR', 'NUTRITON', 'SCAN'), and 'Gymleco' equipment logo as scene text; fixed misclassified subtitles, exercise titles, red 'UNDERRATED' stamp (huazi), and stopwatch numbers (counter).",
+    "Rejected 2 false-positive stickers (sticker_01 gym rack crop, sticker_04 desk wall outlet), confirmed 2 anatomy overlays (sticker_02, sticker_03), and added 15 missed motion-graphics/rotoscoping layers to packaging.missed.",
+    "Corrected voice source from TTS (64%) to human creator voiceover.",
+    "Corrected music coverage from 28% to continuous 100% across all 80.77s via stems/music.wav analysis (-34.3 to -39.9 dBFS across all 5s windows, 85.8% energy <250 Hz, -0.080 correlation with vocals); noted rea-video's 137.8 BPM estimate had beat_strength=0.0 so bpm_est kept null.",
+    "Identified fast ~0.65s eased digital punch-in zoom inside Shot #28 (73.53-74.20s, MAD peak 31.2) missed by rea-video (reported 0 punch-ins and static camera)."
+  ],
+  "confidence": "high",
+  "notes": "Visual analysis completed within updated image budget (11/12 images, every image <=1260px longest side and <=199 KB, 1.76 MB total). Audio genre, true BPM (rea-video 137.8 BPM had beat_strength=0.0), and exact SFX timbres could not be verified by ear; continuous low-end music presence was confirmed mathematically via stems/music.wav RMS, FFT bands, and vocal envelope decorrelation."
+}

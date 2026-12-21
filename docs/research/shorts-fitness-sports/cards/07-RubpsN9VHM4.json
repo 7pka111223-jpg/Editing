@@ -1,0 +1,182 @@
+{
+  "id": "RubpsN9VHM4",
+  "rank": 7,
+  "duration_s": 56.77,
+  "format": "tutorial",
+  "shots": 35,
+  "cuts_per_min": 35.9,
+  "avg_shot_s": 1.62,
+  "first_cut_s": 0.47,
+  "first_text_s": 0.0,
+  "hook": {
+    "type": "rapid_cut_contrast_montage + budget_myth_bust",
+    "first_frame": "Bright modern kitchen medium close-up of Jeff Nippard plating cooked chicken onto a wooden plate on a speckled granite counter with centered white sentence-case caption 'People think' already visible at y=936-1011px.",
+    "technique": "Four-shot rapid-fire montage across 4 distinct locations in 4.10s (0.47s kitchen plating -> 1.33s dark gym deadlift -> 1.03s meal-prep container lid close-up -> 1.27s apartment hallway holding fanned cash bills with whoosh SFX at 2.88s) contrasting 'building muscle is expensive' against 'for $8 a day'."
+  },
+  "captions": {
+    "present": true,
+    "style": "phrase_by_phrase_single_line",
+    "words_per_group": "2-6",
+    "position_y_px": "dynamic composition-aware placement across 5 bands: default mid-frame 932-1011 (center ~975), lower-mid 1115-1247, lower 1246-1430 (beneath 16:9 letterboxes), low 1390-1548 (shots 9-10, 17-18), and vaulted upper band 521-595 (shot 11 above countertop ingredients)",
+    "case": "sentence_case",
+    "font_look": "narrow condensed clean regular-to-medium grotesque sans-serif (Barlow Condensed / DIN Condensed / Roboto Condensed style) with standard punctuation",
+    "colors": "pure white fill (#FFFFFF) with thin black outer stroke (#000000)",
+    "highlight": null,
+    "box_or_stroke": "crisp thin black outer stroke (~2-3px) + subtle drop shadow; no box (captions only; section banners use solid white boxes)",
+    "animation": "clean hard cut swaps per spoken phrase (no bounce or karaoke highlight)"
+  },
+  "text_overlays_count": 34,
+  "motion_graphics": [
+    {
+      "t": 4.1,
+      "type": "section_banner",
+      "desc": "Solid white rectangular top banner at y=160-320px with bold condensed black ALL-CAPS title 'BREAKFAST' (repeated at 16.47s SUPPLEMENTS, 21.00s LUNCH, 30.37s PRE-WORKOUT, 34.87s WORKOUT, 40.40s POST-WORKOUT, 49.20s BEFORE BED)."
+    },
+    {
+      "t": 8.27,
+      "type": "rotoscoped_3d_price_badge",
+      "desc": "3D-extruded translucent frosted-glass rounded badge '$1.50' sitting behind Jeff's foreground left arm/sleeve next to the Ninja blender (synced with ding SFX at 8.57s)."
+    },
+    {
+      "t": 10.23,
+      "type": "ui_comparison_cards",
+      "desc": "16:9 letterboxed dark charcoal square-grid canvas (blurred vertical fill) sliding horizontally between two rounded dark cards: 'Skim Milk $0.81 per 40g of protein' (milk glass icon) -> 'Whey Protein $1.52 per 40g of protein' (protein scoop icon)."
+    },
+    {
+      "t": 12.83,
+      "type": "world_tracked_ingredient_tags",
+      "desc": "5 floating frosted-glass price pills ($0.24, $0.14, $0.86, $0.17, $0.09) and bold italic white weight labels (1.5 cups, 2 tbsp, 36g, 1, 27g) planar-tracked to breakfast ingredients during a 3.63s lateral granite countertop slider pan."
+    },
+    {
+      "t": 18.37,
+      "type": "3d_rotating_price_badge",
+      "desc": "3D-extruded thick white frosted '$0.15' card rotating on Y-axis from edge-on into front-facing view over the glass of creatine water (synced with ding SFX at 18.85s)."
+    },
+    {
+      "t": 20.33,
+      "type": "animated_price_counter",
+      "desc": "Frosted-glass rounded badge smoothly counting upward from '$0.01' to '$0.05' above fingers holding an orange multivitamin pill."
+    },
+    {
+      "t": 22.9,
+      "type": "world_tracked_ingredient_tags",
+      "desc": "7 floating frosted-glass price pills ($0.67, $0.08, $0.28, $0.32, $0.19, $0.13, $0.33) and italic white weight labels (4oz, 42g, 1 cup, 28g, 2 tbsp, 2 tbsp) tracked across the lunch wrap slider pan (shot 17) and held across the 16:9 wide overview (shot 18)."
+    },
+    {
+      "t": 27.67,
+      "type": "rotoscoped_animated_price_counter",
+      "desc": "3D frosted-glass price counter ticking from '$0.4x' through '$1.35/$1.87' to '$2.01' while emerging from behind Jeff's black T-shirt shoulder above the chicken wrap."
+    },
+    {
+      "t": 31.13,
+      "type": "rotoscoped_animated_price_counter",
+      "desc": "Translucent frosted-glass price counter ticking from '$0.19' to '$0.25' cleanly masked behind the curved top rim of the teal coffee mug and Jeff's gripping thumb."
+    },
+    {
+      "t": 32.87,
+      "type": "animated_price_counter",
+      "desc": "Frosted-glass price counter ticking from '$0.03' to '$0.05' above fingers holding a pink caffeine pill (synced with click SFX at 33.94s)."
+    },
+    {
+      "t": 36.13,
+      "type": "3d_map_infographic",
+      "desc": "16:9 letterboxed dark-grid 2.5D/3D North America relief map (Canada, USA) pitching into isometric perspective under US $10 bill, coin stack, and '$10/month = $0.33/day' equation as 4 budget gym logos (Fit 4 Less, 24 Hour Fitness, Planet Fitness, Crunch Fitness) pop up on blue pins with clouds."
+    },
+    {
+      "t": 42.5,
+      "type": "frosted_macro_card",
+      "desc": "Translucent frosted-glass horizontal card tracked above the plated turkey stir-fry inside a 16:9 letterboxed pan: 'Stir Fry | $2.83' with color-coded '663 kcal' (blue), '46 protein' (red), '19 fat' (olive), and '79 carbs'."
+    },
+    {
+      "t": 48.23,
+      "type": "3d_floating_logo",
+      "desc": "Rounded frosted-glass square bearing the bold black MacroFactor 'M' logo rotating/fading in 3D perspective into the open cabinet space to the left of Jeff."
+    },
+    {
+      "t": 53.07,
+      "type": "world_tracked_ingredient_tags",
+      "desc": "5 frosted price pills ($0.79, $0.07, $0.15, $0.49, $0.17) and italic white weights (170g, 2 tbsp, 1 tbsp, 185g, 1/4 cup) over the 16:9 wide before-bed ingredient spread, with the final tag appearing as Jeff sets down sunflower seeds."
+    },
+    {
+      "t": 55.27,
+      "type": "summary_cost_grid",
+      "desc": "16:9 dark 4x2 rounded-card grid summarizing all 8 daily items ($1.50, $0.20, $2.01, $0.25, $0.33, $0.20, $2.83, $1.60) with a sequential golden border highlight sweeping across cards, then popping up a white rounded pill '$8.92 / Total Daily Cost'."
+    }
+  ],
+  "rotoscoping": {
+    "text_behind_subject": true,
+    "subject_cutout": true,
+    "background_replace": false,
+    "other": "Foreground arm/sleeve (shot 8, 8.27-8.50s), black T-shirt shoulder/chest (shot 19, 27.67-28.10s), and teal coffee mug rim + thumb (shot 21, 31.13-32.87s) are cleanly rotoscoped in front of 3D frosted-glass price counters; 6 wide 16:9 shots (#10, #18, #24, #27, #34, #35) use Gaussian-blurred vertical fill letterboxing; planar tracking locks countertop ingredient tags across slider pans (#11, #17).",
+    "evidence_t": [
+      8.27,
+      8.45,
+      14.1,
+      18.55,
+      27.7,
+      28.3,
+      31.5,
+      48.85
+    ]
+  },
+  "camera": {
+    "setup": "Multi-location 16:9-reframed live-action production across 5 locations (modern kitchen 26 shots, gym 3 shots, apartment hallway 1 shot, grocery store dairy aisle 1 shot, bedroom 1 shot) mixing smooth lateral countertop slider pans, shallow-DOF handheld/gimbal B-roll, and locked tripod counter plates.",
+    "punch_in_zooms": 0,
+    "speed_ramps": 0,
+    "slow_motion": false,
+    "freeze_frames": 0,
+    "other": "4 smooth lateral countertop slider pans (shots #11, #17, #27, #33); 6 wide horizontal 16:9 inserts letterboxed with blurred vertical fill (#10, #18, #24, #27, #34, #35); 1 locked-frame jump cut at 5.43s (#5->#6); consistent real-time 30fps throughout (high dup_ratio in #18/#34 is static tripod footage, not freeze frames)."
+  },
+  "transitions": [
+    {
+      "type": "hard_cut",
+      "count": 33
+    },
+    {
+      "type": "jump_cut",
+      "count": 1
+    }
+  ],
+  "grade": "Clean, bright natural-warm YouTube lifestyle grade in kitchen scenes (~3500-4500K soft frontal/overhead fill, low 1.3:1 lighting ratio, neutral grey granite/cabinets, naturally vivid food colors), contrasted against a moody dark high-contrast gym deadlift hook (shot #2) and deep charcoal (#121212) dark-mode UI infographic cards.",
+  "voice": {
+    "type": "human_voiceover",
+    "notes": "Jeff Nippard's continuous post-recorded studio male voiceover (-18.2 dBFS RMS, 0.0 dBFS peak, median F0 118.9 Hz, uniform -16.9 to -19.0 dBFS across all 5s windows) laid over B-roll with no on-camera lip-sync; rea-video left source unconfirmed (43% TTS / 43% human)."
+  },
+  "music": {
+    "present": true,
+    "genre": null,
+    "bpm_est": null,
+    "beat_synced_cuts": false
+  },
+  "sfx": {
+    "count": 7,
+    "types": [
+      "whoosh (2.88s -24.1 dBFS on '$8 a day' cash reveal; 33.08s -28.3 dBFS on caffeine pill)",
+      "ding (8.57s -27.7 dBFS on $1.50 badge; 18.85s -30.6 dBFS on $0.15 creatine badge)",
+      "pop (10.24s -23.0 dBFS on Skim Milk card cut; 36.13s -23.5 dBFS on 3D map cut)",
+      "click (33.94s -27.0 dBFS on $0.05 caffeine pill counter; 8th detected event at 26.55s was a -83.5 dBFS noise-floor artifact)"
+    ]
+  },
+  "ending": {
+    "loops_to_start": false,
+    "cta": "No closing CTA; integrated mid-roll native mention of Jeff Nippard's own diet app MacroFactor ($0.20/day yearly membership) at 44.73-49.20s."
+  },
+  "remake_tools": [
+    "rough-cut",
+    "HyperFrames",
+    "scripts/matte.py",
+    "scripts/roto.py",
+    "ACE-Step (scripts/music.py)",
+    "ffmpeg (PLAYBOOK §0 / §4.7)"
+  ],
+  "rea_video_corrections": [
+    "Overturned 17/35 shots and verified all 35 shots (from 57% 3D render / 41% unconfirmed live-or-AI / 2% code render on shot #18 to 32 live_action shots [85.3%], 2 code_render shots [#10, #35, 7.2%], and 1 2.5D/3D map motion-graphic shot [#24, 7.5%]; confidence raised from 0.407 to 0.766).",
+    "Disproved false-positive 0.67s whip pan at 46.90s (shots #28->#29): 10fps inspection proved it is a crisp hard cut after Jeff turns right in the kitchen.",
+    "Marked all 3 detected stickers as false positives (dark cabinet edge and granite countertop patches) and added 20 real missed motion-graphics/banner/badge overlays to packaging.missed.",
+    "Corrected caption color palette from OCR-inverted 'black text, white outline' to white fill with thin black outer stroke, and reclassified 75 OCR items (moving diegetic gym/clothing/packaging/iPhone MacroFactor UI text to scene).",
+    "Corrected music presence from False to True via stems/music.wav analysis (-40.2 dBFS steady RMS across all twelve 5s windows, 73.5% energy <250 Hz, -0.041 correlation with vocals).",
+    "Confirmed human studio voiceover (Jeff Nippard) and flagged sfx_04.wav (26.55s, -83.5 dBFS RMS) as a non-audible noise-floor artifact (7 genuine SFX hits)."
+  ],
+  "confidence": "high",
+  "notes": "Visual analysis completed within exact image budget (12/12 images, all <=1280px wide). Exact music genre/BPM and subtle SFX timbres under the -18.2 dBFS voiceover could not be verified by ear; music bed presence and low-end spectral dominance were confirmed mathematically via stem RMS, FFT bands, and negative envelope correlation with vocals."
+}

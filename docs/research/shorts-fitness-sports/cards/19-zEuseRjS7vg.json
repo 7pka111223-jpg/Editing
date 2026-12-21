@@ -1,0 +1,188 @@
+{
+  "id": "zEuseRjS7vg",
+  "rank": 19,
+  "duration_s": 55.15,
+  "format": "exercise demo",
+  "shots": 24,
+  "cuts_per_min": 25.0,
+  "avg_shot_s": 2.3,
+  "first_cut_s": 2.73,
+  "first_text_s": 0.0,
+  "hook": {
+    "type": "rotoscoped_tier_list_reveal + blurred_payoff_open_loop",
+    "first_frame": "Full-body locked shot of Jeff Nippard standing on black gym turf in a navy 'PHOEBUS 15 ATHLETICS' tank top with white black-stroked caption 'Rear delts tier list!' at y=889px as a glowing neon-bordered S/A/B/C/D tier list board begins sliding out leftward from behind his rotoscoped body.",
+    "technique": "Slides a pre-populated tier list with blurred final thumbnails out from behind rotoscoped Jeff (0.00-0.40s), flashes the top S-tier row dark red with a subtle red left rear-delt glow on 'I'm going to save the best for last!', and hard-cuts at 2.73s straight into Exercise #1."
+  },
+  "captions": {
+    "present": true,
+    "style": "phrase_by_phrase_single_line",
+    "words_per_group": "2-6",
+    "position_y_px": "dynamic framing-aware bands: y~889 in hook (#1); y~170-524 (center ~215-385) above head in most demos & host verdicts (#2-#19, #22-#24); drops to y~1003 in #20 and y~1325 in #21 to clear machine frame",
+    "case": "sentence_case",
+    "font_look": "tall narrow/condensed bold grotesque sans-serif",
+    "colors": "pure white fill (#FFFFFF) with thick black outline (#000000)",
+    "highlight": null,
+    "box_or_stroke": "thick crisp black outer stroke (~5-6px); no background box",
+    "animation": "clean hard cut phrase swaps (no word-by-word karaoke highlight)"
+  },
+  "text_overlays_count": 14,
+  "motion_graphics": [
+    {
+      "t": 0.0,
+      "type": "rotoscoped_tier_list_hud + muscle_glow",
+      "desc": "Glowing neon-bordered 5-row S/A/B/C/D tier list board with blurred final thumbnails slides out leftward from behind rotoscoped Jeff (0.00-0.40s); S-tier row flashes dark red on 'save the best for last!' with subtle red left rear-delt glow."
+    },
+    {
+      "t": 5.07,
+      "type": "muscle_glow_color_switch",
+      "desc": "Dual feathered red rear-delt glows (5.1-5.9s) transition to an orange upper/mid-traps glow (6.0-7.0s) on shirtless rope face pulls."
+    },
+    {
+      "t": 7.1,
+      "type": "vector_rom_arrow + muscle_glow",
+      "desc": "Glowing red double-headed linear ROM arrow above arms (7.1-8.9s) followed by red right rear-delt glow during +46% digital push-in (9.0-9.77s)."
+    },
+    {
+      "t": 9.77,
+      "type": "tier_pip_drop",
+      "desc": "Live square PIP thumbnail of Rope Face Pulls scales down and flies into the A-tier row on the rotoscoped tier board (10.80s) with row highlight."
+    },
+    {
+      "t": 12.6,
+      "type": "tension_gradient_arc",
+      "desc": "Large U-shaped red-yellow-green gradient arc beneath dumbbell reverse fly sweep path (green=zero tension at bottom, red=high tension at top)."
+    },
+    {
+      "t": 14.13,
+      "type": "muscle_glow",
+      "desc": "Tracked red left rear-delt glow during +32% digital push-in on standing dumbbell reverse fly."
+    },
+    {
+      "t": 15.97,
+      "type": "tier_pip_drop",
+      "desc": "Live Dumbbell Reverse Fly PIP thumbnail flies into the C-tier row (16.34s)."
+    },
+    {
+      "t": 17.9,
+      "type": "tension_gradient_arc + muscle_glow",
+      "desc": "Curved red-yellow-green gradient tension arc across shots #10-#11 (17.9-22.0s) showing red=high tension at the stretched bottom of lying dumbbell reverse fly, paired with bright red left rear-delt glow."
+    },
+    {
+      "t": 22.0,
+      "type": "tier_pip_drop",
+      "desc": "Live Lying Dumbbell Reverse Fly PIP thumbnail flies into High A tier beside Rope Face Pulls (24.07s)."
+    },
+    {
+      "t": 26.2,
+      "type": "muscle_glow_color_switch",
+      "desc": "Dual red rear-delt glows (26.2-27.9s) dissolve into an orange mid-traps glow (28.0-30.1s) during +38%-53% digital push-in on shirtless wide-grip rows."
+    },
+    {
+      "t": 30.1,
+      "type": "tier_pip_drop",
+      "desc": "Live Wide-Grip Rows PIP thumbnail flies into Low B tier (31.35s)."
+    },
+    {
+      "t": 35.63,
+      "type": "muscle_glow + dashed_stretch_arrows",
+      "desc": "Dual red rear-delt glows + two curved white dashed stretch arrows wrapping behind shirtless shoulders during +42% digital push-in on reverse cable crossover."
+    },
+    {
+      "t": 37.57,
+      "type": "tier_pip_drop",
+      "desc": "Live Reverse Cable Crossover PIP thumbnail flies into High A tier (3rd A-tier entry, 37.87s)."
+    },
+    {
+      "t": 42.13,
+      "type": "muscle_glow + dashed_stretch_arrow",
+      "desc": "Red right rear-delt glow + curved white dashed arrow wrapping around shoulder during +31% digital push-in on standard reverse pec deck."
+    },
+    {
+      "t": 46.37,
+      "type": "tier_pip_drop",
+      "desc": "Live Reverse Pec Deck PIP thumbnail flies into Low B tier beside Wide-Grip Rows (47.29s)."
+    },
+    {
+      "t": 47.87,
+      "type": "circular_rom_sweep_arc + muscle_glow",
+      "desc": "Red right rear-delt glow + large glowing white ~270-degree circular sweep arc wrapping around Jeff's torso and arm on sideways 1-arm reverse pec deck."
+    },
+    {
+      "t": 53.17,
+      "type": "tier_pip_drop",
+      "desc": "Live Side Reverse Pec Deck PIP thumbnail (with glowing white sweep arc) flies into the top S-tier row (~54.4s) to complete the scorecard."
+    }
+  ],
+  "rotoscoping": {
+    "text_behind_subject": true,
+    "subject_cutout": true,
+    "background_replace": false,
+    "other": "Jeff is rotoscoped cleanly in front of the glowing S/A/B/C/D tier-list board across all 8 host shots (#1, #5, #8, #12, #15, #19, #22, #24) with the board sliding out from behind him at 0.00-0.40s; 2-line exercise title 'LYING DUMBBELL / REVERSE FLY' passes behind Jeff's head/temple in shot #9 (verified at 1:1 native pixels at 17.20s); curved white dashed/circular ROM arcs wrap behind Jeff's shoulders/back in shots #18, #21, and #23.",
+    "evidence_t": [
+      0.2,
+      0.8,
+      10.5,
+      17.2,
+      24.0,
+      36.8,
+      38.0,
+      44.5,
+      50.5,
+      54.4
+    ]
+  },
+  "camera": {
+    "setup": "Locked-tripod multi-angle shoot in one bright commercial gym (FS Strength Training Gym): 1 consistent wide host setup on black turf (8 tier-list shots) + 1-3 locked demo angles per exercise (front, side profile, overhead/elevated, and shirtless rear close-ups).",
+    "punch_in_zooms": 6,
+    "speed_ramps": 0,
+    "slow_motion": false,
+    "freeze_frames": 0,
+    "other": "6 locked-tripod shots use post-production digital zooms measured via ORB affine scale: #4 two-step push-in (1.00x->1.19x->1.46x), #6 pull-out then push-in (1.00x->0.83x->0.94x), #7 push-in (1.00x->1.32x), #14 push-in (1.00x->1.53x->1.32x), #18 fast eased push-in (1.00x->1.42x), #21 push-in (1.00x->1.31x). Shot #11 (20.63-21.97s) holds a real-time isometric stretch pause (body MAD 2.06 over 1.16s), not a hard freeze frame."
+  },
+  "transitions": [
+    {
+      "type": "hard_cut",
+      "count": 23
+    }
+  ],
+  "grade": "Bright, clean daytime commercial gym look (white industrial ceilings, daylight windows, ~5200-5600K overhead LEDs, high-contrast matte black turf and Atlantis/Rogue steel) with natural warm skin tones and vivid red/orange/green/white VFX contrast.",
+  "voice": {
+    "type": "human_voiceover",
+    "notes": "Jeff Nippard's own North American male delivery (-19.5 dBFS RMS, peak -0.0 dBFS, median F0 165.8 Hz) alternating seamless on-camera host verdicts with studio-matched VO over demo B-roll; rea-video initially flagged as TTS (64%) before eye review."
+  },
+  "music": {
+    "present": true,
+    "genre": null,
+    "bpm_est": null,
+    "beat_synced_cuts": false
+  },
+  "sfx": {
+    "count": 13,
+    "types": [
+      "tier_drop_pops_and_dings (10.74s -16.1 dBFS, 16.34s -18.4 dBFS, 24.07s -12.9 dBFS, 31.35s -8.0 dBFS, 37.87s -19.9 dBFS, 47.29s -5.4 dBFS)",
+      "graphic_reveal_whooshes_pops_dings (1.75s, 12.69s, 14.80s, 19.35s, 35.90s, 44.11s, 48.09s; exact timbres unverified without listening)"
+    ]
+  },
+  "ending": {
+    "loops_to_start": false,
+    "cta": null
+  },
+  "remake_tools": [
+    "rough-cut",
+    "scripts/matte.py",
+    "scripts/roto.py",
+    "HyperFrames",
+    "ACE-Step (scripts/music.py)",
+    "ffmpeg (PLAYBOOK §0 / §4.7)"
+  ],
+  "rea_video_corrections": [
+    "Overturned all 24/24 shots from AI-generated video (16 shots, 64%) and 3D render (8 shots, 36%) to 100% live_action gym footage with composited 2D overlays (confidence raised from 0.404 to 0.798).",
+    "Corrected inverted caption colors from 'black text, white outline' with keyword highlights to pure white fill (#FFFFFF) with thick ~5-6px black outer stroke (#000000) and no keyword highlights (verified at 1:1 native pixels in roto_verify.jpg).",
+    "Reclassified 48/52 diegetic clothing/equipment/window OCR reads ('PHOEBUS', '15', 'ATHLETICS', 'ATLANTIS', 'ROGUG', 'FS', 'GYM', 'SI', 'OILGTHA', etc.) from styled text/labels to scene text; counted 14 true non-caption overlays (7 glowing exercise titles + 7 PIP labels).",
+    "Added 17 missed overlays/motion graphics (rotoscoped S-D tier list HUD, 7 live PIP rank drops, color-coded red/orange muscle glows, 2 red-yellow-green gradient tension arcs, linear ROM arrow, 2 dashed stretch arrows, 270-degree white sweep arc) to packaging.missed.",
+    "Corrected voice source from initial TTS (64%) to human creator voiceover/delivery, and corrected music presence from False to True via stems/music.wav analysis (-35.5 dBFS steady RMS across all 11 five-second windows, +3.6 dB swell to -32.3 dBFS in final 5s, 86.1% energy in 20-250 Hz, -0.097 correlation with vocals).",
+    "Identified 6 post-production digital push-ins/pull-outs (1.31x-1.53x) missed by rea-video (reported 0 punch-ins and misattributed zoom motion to gimbal/handheld camera movement)."
+  ],
+  "confidence": "high",
+  "notes": "Visual analysis completed strictly within image budget (12/12 images, each <=1280px longest side and <=146 KB, total 1.33 MB). Audio genre, exact BPM, and exact SFX timbres could not be verified by ear; music presence and spectral/envelope independence were confirmed quantitatively on stems/music.wav."
+}

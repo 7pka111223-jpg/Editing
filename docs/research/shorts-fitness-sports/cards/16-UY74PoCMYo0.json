@@ -1,0 +1,161 @@
+{
+  "id": "UY74PoCMYo0",
+  "rank": 16,
+  "duration_s": 58.29,
+  "format": "talking-head tips",
+  "shots": 14,
+  "cuts_per_min": 13.4,
+  "avg_shot_s": 4.16,
+  "first_cut_s": 4.43,
+  "first_text_s": 0.0,
+  "hook": {
+    "type": "visual_prop_assembly + escalating_number_question",
+    "first_frame": "Wide locked-tripod dark-grey gym shot of Jeff Nippard standing full-body on frame right beside a 100-can Diet Coke pyramid mid-assembly (4 rows tall at 0.00s, snapping up row-by-row to full height by 0.50s) with sentence-case white/black-outlined caption 'How many cans' already visible at y=1005px.",
+    "technique": "Instant frame-0 kinetic prop assembly (0.0-0.5s) validated by physical touch (0.67-2.4s), followed by three fast eased digital zoom/pan moves paired with golden-yellow can highlight VFX escalating 'One?' (2.6s, 1 handheld can), 'Ten?' (3.5s, top 10 cans), and 'A hundred?' (4.0-4.43s, all 100 cans) before the first hard cut at 4.43s."
+  },
+  "captions": {
+    "present": true,
+    "style": "phrase_by_phrase_single_line",
+    "words_per_group": "2-5",
+    "position_y_px": "dynamic 4-zone graphic-aware placement (all x~540): center-middle ~998-1013 (0.0-6.9s), lower-middle ~1117-1161 (6.9-16.9s & 54.2-58.3s), top safe band ~200-280 (16.9-22.3s & 37.1-52.3s), lower band ~1376-1563 (22.3-37.1s & 52.3-54.2s)",
+    "case": "sentence_case",
+    "font_look": "rounded neo-grotesque medium-bold sans-serif (Helvetica Neue / SF Pro Rounded / Arial Rounded Bold style)",
+    "colors": "pure white fill (#FFFFFF) with solid black outline (#000000)",
+    "highlight": null,
+    "box_or_stroke": "crisp thick black outer stroke (~5-6px) + subtle dark drop shadow; no box",
+    "animation": "clean hard cut swaps per spoken phrase (no bounce or karaoke color highlight)"
+  },
+  "text_overlays_count": 9,
+  "motion_graphics": [
+    {
+      "t": 0.0,
+      "type": "stop_motion_prop_assembly",
+      "desc": "100-can Diet Coke pyramid rapidly builds row-by-row from 4 rows to full height (0.00-0.50s), including an apex can dropping in from mid-air at 0.37s."
+    },
+    {
+      "t": 2.5,
+      "type": "tracked_object_glow_sequence",
+      "desc": "Golden-yellow highlight glow illuminates 1 handheld Diet Coke can (2.5-3.1s, 'One?'), then top 10 pyramid cans (3.4-3.8s, 'Ten?'), then the entire 100-can pyramid (3.97-4.43s, 'A hundred?')."
+    },
+    {
+      "t": 4.5,
+      "type": "wall_symbol + sparkling_prop_glow",
+      "desc": "Giant golden-orange '?' pops onto the dark grey wall behind/beside Jeff while random individual cans across the 100-can pyramid twinkle gold (4.5-6.93s)."
+    },
+    {
+      "t": 7.0,
+      "type": "frosted_glass_ui_card",
+      "desc": "Dark frosted-glass rounded card pops into upper-left wall space (7.04s click SFX) displaying the blue FDA logo, orange 'ACCEPTABLE DAILY ALLOWANCE' pill, and progressive white text lines ('50 mg OF ASPARTAME / PER KILOGRAM OF BODYWEIGHT / PER DAY / EVERYDAY / FOR THE REST OF YOUR LIFE')."
+    },
+    {
+      "t": 16.9,
+      "type": "3d_mannequin + frosted_pill_badge",
+      "desc": "Translucent 3D silver muscular anatomical male figure paired with a frosted pill badge reading '80kg/175lbs' on upper left."
+    },
+    {
+      "t": 18.0,
+      "type": "macro_callout_label",
+      "desc": "Clean bold white '4,000 mg' label positioned directly under the macro gold spoon heaped with white aspartame powder."
+    },
+    {
+      "t": 22.3,
+      "type": "perspective_tracked_research_wall",
+      "desc": "Giant white vertical PubMed study board corner-pinned in 3D perspective onto the angled lab wall behind Jeff with animated yellow highlighter bars wiping left-to-right across real study titles (22.3-29.87s)."
+    },
+    {
+      "t": 29.9,
+      "type": "frosted_glass_bar_chart",
+      "desc": "Frosted-glass rounded UI card pops above Jeff's head (29.84s pop SFX) animating a 100x comparison bar chart: tall blue 'Lowest Harmful Dose 5000' vs. tiny orange 'Acceptable Daily Intake 50' with a white downward arrow."
+    },
+    {
+      "t": 38.2,
+      "type": "tracked_object_glow + circular_badge",
+      "desc": "Handheld Diet Coke can lights up golden-yellow in Jeff's hand while a dark frosted circular badge pops in on the left (38.64s pop SFX) reading '200 mg ASPARTAME'."
+    },
+    {
+      "t": 41.3,
+      "type": "macro_callout_label + vector_arrow",
+      "desc": "Clean white '200 mg' text paired with an animated white double-line vector arrow pointing straight up to the tiny powder speck on the gold spoon."
+    },
+    {
+      "t": 52.53,
+      "type": "prop_multiplication + behind_rim_text + color_flash",
+      "desc": "One real freestanding white bathtub filled with Diet Coke cans multiplies into 3 stacked/clustered bathtubs behind rotoscoped foreground Jeff (52.53-52.97s), bold white '2,000 cans every day!' rises from behind the top tub rim (52.73s), and all cans flash bright pink-red (53.93-54.23s)."
+    }
+  ],
+  "rotoscoping": {
+    "text_behind_subject": true,
+    "subject_cutout": true,
+    "background_replace": false,
+    "other": "Seated Jeff is cleanly rotoscoped into the foreground in shot 13 (52.27-54.23s) so VFX-duplicated 2nd and 3rd can-filled bathtubs stack behind his head/torso, and '2,000 cans every day!' rises from behind the upper bathtub rim (52.73s); selective object glow masks isolate handheld and pyramid Diet Coke cans (2.5-6.9s, 38.2-41.2s, 53.9-54.2s); 3D corner-pinned PubMed wall sits behind foreground Jeff (22.3-29.87s).",
+    "evidence_t": [
+      0.37,
+      2.6,
+      6.0,
+      14.5,
+      25.5,
+      39.8,
+      52.53,
+      52.73,
+      53.8,
+      53.93
+    ]
+  },
+  "camera": {
+    "setup": "9 locked-tripod setups across 2 real locations: 8 setups inside The Jeff Nippard Muscle Lab (grey-wall pyramid wide, angled 3/4 pyramid, office desk stool, Muscle Lab chair, macro spoon ECU, DEXA lab wide, grey-wall JN MCU, black slatted-wall swivel stool) + 1 high-angle white-tiled bathroom setup.",
+    "punch_in_zooms": 5,
+    "speed_ramps": 0,
+    "slow_motion": false,
+    "freeze_frames": 0,
+    "other": "5 fast/sustained post-production digital zoom/pan moves on locked 4K plates: shot 1 punch-in on 'One?' (2.33-2.63s), pan-left on 'Ten?' (3.17-3.43s), zoom-out on 'A hundred?' (3.83-4.17s); shot 7 sustained +47.2% zoom-in (22.3-27.8s) + 0.60s pan-right reframe (28.0-28.6s); shot 11 fast 0.65s punch-in (44.43-45.07s) + 0.40s zoom-out (47.63-48.00s) on the 20-can pyramid. Plus smooth push-ins in shot 2 (+12.8%), shot 9 (+22.1%), and shot 14 (+1.5% creep)."
+  },
+  "transitions": [
+    {
+      "type": "hard_cut",
+      "count": 13
+    }
+  ],
+  "grade": "Clean, neutral-cool modern science-lab grade (~4500-5000K overhead LEDs, matte charcoal/grey/black architectural backgrounds with natural skin tones) engineered so golden-yellow, FDA/chart blue-orange, frosted glass, and hot pink-red VFX accents pop; switches abruptly to a bright high-key white-tiled bathroom for the 3-bathtub climax (52.27-54.23s).",
+  "voice": {
+    "type": "human_talking_head_and_voiceover",
+    "notes": "Jeff Nippard's own clean, evenly leveled North American male creator voice (-23.7 dBFS RMS, median F0 135.3 Hz, 70.2% active speech) delivered mostly on-camera across setups with seamless leveling across cuts (6.6 dB cut delta vs. 6.2 dB within-shot delta); rea-video initially misclassified as TTS (64%) before eye review."
+  },
+  "music": {
+    "present": true,
+    "genre": null,
+    "bpm_est": null,
+    "beat_synced_cuts": false
+  },
+  "sfx": {
+    "count": 7,
+    "types": [
+      "pyramid_assembly_sfx (0.10s, -27.4 dBFS)",
+      "ui_card_click_and_pops (7.04s FDA card -40.4 dBFS; 29.84s 100x bar chart -13.6 dBFS; 38.64s 200mg badge -28.3 dBFS)",
+      "paired_zoom_whoosh_pops (44.43s punch-in -19.5 dBFS; 47.63s zoom-out -22.9 dBFS, identical F4 signature)",
+      "prop_multiplication_pop (52.40-52.90s 3-bathtub reveal -22.7 dBFS; exact timbres unverified without listening)"
+    ]
+  },
+  "ending": {
+    "loops_to_start": false,
+    "cta": null
+  },
+  "remake_tools": [
+    "rough-cut",
+    "HyperFrames",
+    "scripts/roto.py",
+    "scripts/matte.py",
+    "ACE-Step (scripts/music.py)",
+    "ffmpeg (PLAYBOOK §0 / §4.7)"
+  ],
+  "rea_video_corrections": [
+    "Verified 100% (16/16 segments) are authentic live-action plates of Jeff Nippard with composited VFX rather than rea-video's pre-review 89% AI-generated + 7% still_motion guess (apply-review overturned 12/16 shots to live_action raising confidence from 0.547 to 0.709; mathematically proved shot_016 is live action via warped face_MAD=28.5 vs bg_MAD=1.5, and visually confirmed the 3 eval-disputed shots #6, #7, #15 are also live action).",
+    "Removed 2 false cuts via frame-by-frame MAD profiling (16 -> 14 true shots, 13 hard cuts = 13.4 cuts/min): 4.000s is mid-way through a smooth digital zoom-out (3.83-4.17s) and 28.300s ('slide 0.9s') is a smooth digital pan-right reframe (28.0-28.6s).",
+    "Corrected inverted caption colors from 'black text, white outline' to pure white fill (#FFFFFF) with thick ~5-6px black outer stroke (#000000) via 1:1 pixel crop inspection.",
+    "Rejected both detected static stickers as false positives (sticker_01 = Jeff's hand on sweatpants; sticker_02 = Jeff's sweatpants cuff and sneaker) and logged 11 missed VFX/motion-graphics overlays.",
+    "Reclassified 80 OCR text tracks separating diegetic Diet Coke can text ('okeokeCoke', 'Diete'), T-shirt print ('utofmy', 'Face'), and Muscle Lab wall sign from true subtitles and 9 graphic text overlays (including fixing giant '?' misread as '2').",
+    "Corrected voice source from TTS (64%) to human creator speech and corrected music presence from False to True via stems/music.wav analysis (-35.1 dBFS steady RMS across all 5s windows, 75.6% energy in 20-250 Hz, 0.075 vocal envelope correlation, swelling to -32.1 dBFS at 40-55s).",
+    "Identified 5 post-production digital punch-in/zoom/pan moves (2.33s, 3.17s, 3.83s, 22.3-28.6s, 44.43-48.00s) missed by rea-video (reported 0 punch-ins)."
+  ],
+  "confidence": "high",
+  "notes": "Visual analysis completed within strict image budget (12/12 images, all <=1280px longest side and <=210 KB, 1.84 MB total). Exact musical genre/BPM and SFX timbres could not be verified without listening; continuous music bed presence and bass-dominant profile were confirmed mathematically via stem RMS, FFT bands, and vocal envelope decorrelation."
+}

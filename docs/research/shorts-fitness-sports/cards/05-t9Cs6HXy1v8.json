@@ -1,0 +1,169 @@
+{
+  "id": "t9Cs6HXy1v8",
+  "rank": 5,
+  "duration_s": 59.61,
+  "format": "other",
+  "shots": 24,
+  "cuts_per_min": 23.2,
+  "avg_shot_s": 2.48,
+  "first_cut_s": 5.23,
+  "first_text_s": 0.0,
+  "hook": {
+    "type": "rotoscoped_host_controversy_reveal",
+    "first_frame": "Tight talking-head close-up of Jeff Nippard in a black Willy Chavarria sweatshirt, cleanly rotoscoped onto a dark smoky replaced backdrop with the white condensed sentence-case caption 'Ok, the internet thinks' already visible at y=1523px.",
+    "technique": "Subject-cutout rotoscoping places Jeff in front of a dark smoky backdrop while Hussein Farhat and Julian Fitzgerald's Instagram profile + shirtless physique photo cards pop up directly behind his head (0.4-1.5s, occluded by his hair/forehead) before cutting at 5.23s to a real grey studio wall with a glowing 3D lightbulb rising from behind his head into a white flash transition."
+  },
+  "captions": {
+    "present": true,
+    "style": "phrase_by_phrase_single_line",
+    "words_per_group": "2-7",
+    "position_y_px": "dynamic across 9 scene-aware vertical bands (135px top over T-chart in shot 18; 212-292px top finale shots 22-24; 443px above T-chart in shot 13; 533-566px upper map/studio wide shots 3 & 5; 893px center split seam shot 4; 1120-1239px lower-mid shots 6-9, 19-21; 1303-1370px shots 10-12, 14-17; 1523px hook shots 1-2)",
+    "case": "sentence_case",
+    "font_look": "tall ultra-condensed regular/medium grotesque sans-serif (Barlow Condensed / DIN Condensed / Roboto Condensed style)",
+    "colors": "white fill (#FFFFFF) with thin black outline",
+    "highlight": null,
+    "box_or_stroke": "thin crisp black outer stroke (~2-3px) + subtle dark drop shadow; no box",
+    "animation": "clean hard cut swaps per spoken phrase (no bounce or karaoke highlight)"
+  },
+  "text_overlays_count": 9,
+  "motion_graphics": [
+    {
+      "t": 0.4,
+      "type": "social_profile_photo_cards",
+      "desc": "Two white-bordered Instagram profile header + shirtless physique photo cards (Hussein Farhat left, Julian Fitzgerald right) pop in behind rotoscoped Jeff Nippard over a dark smoky backdrop (0.4-5.23s)."
+    },
+    {
+      "t": 5.4,
+      "type": "3d_icon_reveal_to_flash",
+      "desc": "Glowing 3D yellow lightbulb icon rises vertically from behind rotoscoped Jeff Nippard's hairline (5.4-6.1s) and blooms into a full-frame white flash transition (6.17-6.43s)."
+    },
+    {
+      "t": 6.4,
+      "type": "animated_flight_map",
+      "desc": "2.5D stylized North America map (dark polygonal landmasses + textured cobalt-blue relief ocean) zooms +19.9% into Ontario while circular cutout head avatars of Julian and Hussein with glowing yellow halos fly in to meet."
+    },
+    {
+      "t": 7.53,
+      "type": "split_screen_layout",
+      "desc": "Stacked 2-up horizontal split screen pairing two live-action gym workout angles with the caption placed directly on the center seam (7.53-8.67s)."
+    },
+    {
+      "t": 12.9,
+      "type": "subject_title_label",
+      "desc": "Crisp white condensed ALL-CAPS title 'DR. CHRIS SULOWSKI' positioned above the physician as he walks onto the seamless grey studio cyclorama (12.9-15.33s)."
+    },
+    {
+      "t": 13.9,
+      "type": "glassmorphic_gauge_cut_bridge",
+      "desc": "Frosted-glass 'Testosterone Levels' card (chemical skeletal formula + green-yellow-red spectrum bar + animated white triangle needle) persists seamlessly across the 15.33s hard cut from Dr. Sulowski (shot 8) to the three-man flexing studio shot (shot 9, until 18.70s)."
+    },
+    {
+      "t": 18.75,
+      "type": "social_profile_header_card",
+      "desc": "White rounded Instagram profile header card for Hussein Farhat (792 posts, 2.7M followers, 406 following) fades in above him on the dark-grey studio cyclorama (18.75-19.77s)."
+    },
+    {
+      "t": 19.77,
+      "type": "before_after_transformation_card",
+      "desc": "Dark smoky 2D comparison card displays Hussein's skinny before photo (left), pops in his muscular studio after photo (right) with a glowing green right arrow and '3 YEARS' label (23.4-25.03s)."
+    },
+    {
+      "t": 27.03,
+      "type": "animated_dynamic_scale_bar_chart",
+      "desc": "11.9-second continuous vertical sage-green 'TESTOSTERONE (ng/dL)' range bar ('MOST NATURAL LIFTERS', 200-850) plots Jeff's cutout torso at 470 (32.4s), dynamically zooms Y-axis out to 5,000 in red (33.8-36.6s), then zooms back in to plot Hussein's cutout torso at 689 (36.8-38.93s)."
+    },
+    {
+      "t": 39.0,
+      "type": "social_profile_header_card",
+      "desc": "White rounded Instagram profile header card for Julian Fitzgerald (27 posts, 187K followers, 194 following) fades in above him on the grey studio cyclorama (39.0-42.10s)."
+    },
+    {
+      "t": 46.63,
+      "type": "animated_bar_chart_reprise",
+      "desc": "Reprises the dark smoky vertical Testosterone scale (with red 5,000 badge at top, Jeff 470, Hussein 689) and drops Julian Fitzgerald's cutout torso onto 672 ng/dL (46.63-49.07s)."
+    },
+    {
+      "t": 49.07,
+      "type": "data_comparison_table",
+      "desc": "Dark smoky two-row hormone panel table comparing JULIAN (671.5 | 4.4 | 4.6) and HUSSEIN (688.8 | 3.1 | 3.1) with flexing cutout portraits and an editor typo repeating 'LH (IU/L)' in the 4th column header (49.07-50.77s)."
+    }
+  ],
+  "rotoscoping": {
+    "text_behind_subject": false,
+    "subject_cutout": true,
+    "background_replace": true,
+    "other": "Jeff Nippard is rotoscoped off his studio wall onto a dark smoky replaced backdrop in shot 1 (0.0-5.23s) so two Instagram profile + photo cards sit behind his head/hairline; Jeff's head is again masked in shot 2 (5.4-6.2s) so a glowing 3D lightbulb rises from behind his buzzcut; cutout torso/head portraits of Jeff, Hussein, and Julian are composited onto the map pins, vertical Testosterone chart (overlapping chart text), and hormone table.",
+    "evidence_t": [
+      0.8,
+      2.5,
+      5.5,
+      5.77,
+      6.9,
+      37.8,
+      47.9,
+      50.2
+    ]
+  },
+  "camera": {
+    "setup": "4 environments: fixed talking-head studio wall (shots 1-2), locked/tripod & backstage gimbal seamless grey studio cyclorama (shots 5, 8-10, 14, 16-17, 22-24), handheld/gimbal commercial gym B-roll (shots 4, 12, 15, 20, plus 24p B-roll clip in shot 21), and handheld LifeLabs medical clinic documentary shots (shots 6-7).",
+    "punch_in_zooms": 0,
+    "speed_ramps": 0,
+    "slow_motion": false,
+    "freeze_frames": 0,
+    "other": "Only digital push-in is on the 2.5D animated flight map in shot 3 (+19.9%, parallax_score=0.0). Real camera push-in occurs in gym shot 15 (+18.2%, parallax_score=1.0). Shot 21 (52.90-54.73s) has dup_ratio=0.20 (period 5) from a 24p source clip inserted into a 30fps timeline rather than slow motion or freeze frames."
+  },
+  "transitions": [
+    {
+      "type": "hard_cut",
+      "count": 21
+    },
+    {
+      "type": "overlay_bridged_hard_cut",
+      "count": 1
+    },
+    {
+      "type": "white_flash",
+      "count": 1
+    }
+  ],
+  "grade": "Three-palette documentary/studio contrast: neutral-cool ~5000K clean grey studio cyclorama shifting to dramatic top-down high-contrast physique lighting in the finale (shots 22-24), unstyled natural fluorescent/gym documentary B-roll (clinic & workouts) for authenticity, and a cohesive matte dark-smoky charcoal data-graphics canvas accented with muted sage green, crisp white, and crimson red.",
+  "voice": {
+    "type": "human_voiceover",
+    "notes": "Jeff Nippard's continuous human male narration (-20.0 dBFS RMS, median F0 143.2 Hz, active speech 60.3%), lip-synced on camera in shots 1-2 (0.0-6.2s) and laid smoothly as studio VO across all subsequent documentary, studio, and chart shots."
+  },
+  "music": {
+    "present": true,
+    "genre": null,
+    "bpm_est": null,
+    "beat_synced_cuts": false
+  },
+  "sfx": {
+    "count": 4,
+    "types": [
+      "pop_or_ding_reveal_cues (0.73s -18.9 dBFS on hook IG cards, 5.18s -25.0 dBFS on shot 1->2 cut/lightbulb setup, 27.16s -19.8 dBFS on Testosterone chart open)",
+      "subtle_click (38.90s -42.7 dBFS on Julian IG header reveal; exact timbres and quieter whooshes unverified without listening)"
+    ]
+  },
+  "ending": {
+    "loops_to_start": false,
+    "cta": null
+  },
+  "remake_tools": [
+    "rough-cut",
+    "scripts/matte.py",
+    "scripts/roto.py",
+    "HyperFrames",
+    "ACE-Step (scripts/music.py)",
+    "ffmpeg (PLAYBOOK §0 / §4.7)"
+  ],
+  "rea_video_corrections": [
+    "Overturned 7 studio cyclorama live-action shots (#8, #10, #14, #22, #23, #24 from cg_3d 51-62% and #9 from ai_video 40%) to live_action via apply-review (overall confidence raised from 0.573 to 0.825).",
+    "Disputed shot #21 (52.90-54.73s): rea-video kept ai_video (0.70) due to 24->30 pulldown (dup_ratio=0.20, period 5), but frame inspection proves it is authentic 24p live-action gym footage of Julian Fitzgerald (in an EVOGEN tank) with Olympia coach Hany Rambod.",
+    "Rejected all 4 detected stickers as false positives (sticker_01 is an embedded real 'after' photo inside shot #11's graphic; sticker_02-04 are arm/shorts crops in live footage) and logged 11 missed motion-graphics/roto overlays in packaging.missed.",
+    "Overturned 3 false transition detections (18.70s dissolve, 27.03s blur, 38.93s dissolve): frame strips prove all 3 are clean hard cuts (the 'dissolves' were white Instagram header cards fading in after the cut; the 'blur' was shot #13's smoky dark canvas).",
+    "Reclassified diegetic clothing/clinic/icon OCR noise ('Ghauar', lightbulb 'Y', LifeLabs wall signs, 'HARD ROCK ORLANDO') to scene and fixed 'to film a workout together' from label to subtitle.",
+    "Corrected music presence from False (ratio 0.159) to True based on stems/music.wav analysis (-32.1 dBFS RMS, 77.7% energy in 20-80 Hz sub-bass, -0.018 vocal envelope correlation, dynamic -48 to -24 dBFS story swells)."
+  ],
+  "confidence": "high",
+  "notes": "Visual analysis completed strictly within image budget (12/12 images, all <=1280px wide). Notable visual catch: shot #19 hormone table contains an editor typo repeating 'LH (IU/L)' for both the 3rd and 4th columns (4th column almost certainly intended as FSH). Audio genre, exact BPM, and exact SFX timbres could not be verified by ear; music presence and dynamic mix contour were confirmed mathematically from stems/music.wav."
+}

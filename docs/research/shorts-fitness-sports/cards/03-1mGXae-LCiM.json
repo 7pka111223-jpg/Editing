@@ -1,0 +1,177 @@
+{
+  "id": "1mGXae-LCiM",
+  "rank": 3,
+  "duration_s": 53.57,
+  "format": "tutorial",
+  "shots": 14,
+  "cuts_per_min": 14.6,
+  "avg_shot_s": 3.83,
+  "first_cut_s": 6.27,
+  "first_text_s": 0.0,
+  "hook": {
+    "type": "visual_clone_pattern_interrupt + contrarian_form_claim",
+    "first_frame": "Wide locked-off dark-gym shot with two cloned Jeff Nippards: left clone rowing on chest-supported T-bar row machine, right clone standing and pointing to camera with white ALL-CAPS caption 'MOST PEOPLE' already visible at y=1138px.",
+    "technique": "Split-screen clone on a locked 4K wide plate combined with a smooth +54% digital push-in (0.0-4.4s) that pushes the standing clone off frame right and launches directly into a tracked neon-green ROM laser, white elbow rings, and red bicep glow before the first cut at 6.27s."
+  },
+  "captions": {
+    "present": true,
+    "style": "phrase_by_phrase_single_line",
+    "words_per_group": "2-4",
+    "position_y_px": "1106-1171 (center ~1138; shifts up to 836-906 / center ~873 in shot 13 at 46.7-49.1s to clear green ROM graphic)",
+    "case": "ALL_CAPS",
+    "font_look": "tall condensed bold grotesque sans-serif (Bebas Neue / Anton / Tungsten Bold style)",
+    "colors": "white fill (#FBF9F8) with black outline (#020305)",
+    "highlight": null,
+    "box_or_stroke": "thin crisp black outer stroke (~3-4px) + subtle dark drop shadow; no box",
+    "animation": "clean hard cut swaps per spoken phrase (no bounce or karaoke highlight)"
+  },
+  "text_overlays_count": 0,
+  "motion_graphics": [
+    {
+      "t": 3.6,
+      "type": "tracked_rom_laser + joint_rings + muscle_glow",
+      "desc": "Glowing neon-green vertical range-of-motion line with tracking dot on weight plate post, white circular elbow rings (4.2-5.1s), and dual red bicep glows (5.1-6.27s)."
+    },
+    {
+      "t": 6.27,
+      "type": "muscle_glow + vector_arrow",
+      "desc": "Feathered red rear-deltoid highlight tracked onto shirtless left shoulder with animated white double-chevron horizontal arrow pointing left."
+    },
+    {
+      "t": 8.7,
+      "type": "muscle_glow_sequence",
+      "desc": "Side-profile red muscle highlight illuminates bicep (~8.7-9.5s) then shifts to rear deltoid (~9.6-10.9s)."
+    },
+    {
+      "t": 12.0,
+      "type": "anatomical_muscle_overlay",
+      "desc": "High-detail striated anatomical full-back muscle illustration (traps, rhomboids, rear delts, lats, fascia) skin-blended onto shirtless back."
+    },
+    {
+      "t": 14.5,
+      "type": "brushstroke_symbol",
+      "desc": "Large textured red painted 'X' stamped and blended across shirtless back contours in sync with loud -5.7 dBFS SFX hit."
+    },
+    {
+      "t": 20.2,
+      "type": "particle_cut_bridge",
+      "desc": "Animated flying US dollar bills erupt across bottom foreground on 'ANY MONEY' and flow continuously across the 20.70s cut into shot 6 until 21.2s."
+    },
+    {
+      "t": 24.5,
+      "type": "xray_skeleton_overlay",
+      "desc": "Translucent glowing cyan-blue arm bone X-ray (humerus, radius, ulna, hands) with glowing pink elbow-joint circles composited over both straight arms on 'WITH LOCKED ARMS.'"
+    },
+    {
+      "t": 26.7,
+      "type": "muscle_glow",
+      "desc": "Tracked red glow on right bicep on 'BICEPS HIT FAILURE.'"
+    },
+    {
+      "t": 28.0,
+      "type": "muscle_glow + vector_arrow",
+      "desc": "Red rear-delt glow (28.0-28.8s) followed by white double-line arrow pointing down-right at red-highlighted mid-back during 29.0-29.5s digital push-in."
+    },
+    {
+      "t": 31.4,
+      "type": "anatomical_muscle_overlay",
+      "desc": "Skin-blended red striated mid-back (traps/rhomboids) anatomical overlay fades in and out over contracting shirtless back on 'KELSO SHRUGS.'"
+    },
+    {
+      "t": 33.5,
+      "type": "tracked_rom_laser",
+      "desc": "Glowing neon-green vertical line + bright tracking node anchored to plate hub demonstrating the short ~3-4 inch Kelso shrug travel."
+    },
+    {
+      "t": 41.3,
+      "type": "tracked_rom_arrow + muscle_glow",
+      "desc": "Tall glowing neon-green upward arrow showing full T-bar row range of motion paired with dual red bicep highlights (42.4-43.1s)."
+    },
+    {
+      "t": 43.9,
+      "type": "anatomical_muscle_overlay_switch",
+      "desc": "Striated red anatomical overlay illuminates lats (43.9-45.0s), then cleanly switches to isolated central mid-traps and rhomboids (45.5-46.7s)."
+    },
+    {
+      "t": 46.7,
+      "type": "tracked_rom_arc",
+      "desc": "Curved glowing neon-green arc + tracking dot tracing the short lever-arm travel path of a side-profile Kelso shrug."
+    }
+  ],
+  "rotoscoping": {
+    "text_behind_subject": false,
+    "subject_cutout": true,
+    "background_replace": false,
+    "other": "Locked-tripod vertical split-screen clone composite of two Jeff Nippards in shots 1 (0.0-4.4s) and 14 (51.2-53.57s); skin-blended/warped anatomical muscle & X-ray arm overlays tracked to moving torso/arms; foreground weight-plate edge occlusion on cash burst (20.2-20.6s).",
+    "evidence_t": [
+      0.0,
+      1.2,
+      3.6,
+      12.6,
+      14.8,
+      20.65,
+      25.05,
+      45.9,
+      52.8,
+      53.53
+    ]
+  },
+  "camera": {
+    "setup": "5 locked-tripod setups in one dark commercial gym (The Muscle Lab): wide high-angle front clone plate, elevated front close-up on T-bar machine, eye-level side profile, front-right 3/4, and shirtless eye-level rear/rear-3/4 close-up.",
+    "punch_in_zooms": 2,
+    "speed_ramps": 0,
+    "slow_motion": false,
+    "freeze_frames": 0,
+    "other": "1 sustained +54% digital push-in on locked 4K clone plate (0.0-4.4s, parallax_score=0.0), 1 fast 0.5s eased digital punch-in onto upper back in shot 8 (29.0-29.5s), subtle +9% creep in shot 3 (8.1-10.9s), and symmetric -44% digital pull-out in shot 14 (49.1-53.57s) for loop match."
+  },
+  "transitions": [
+    {
+      "type": "hard_cut",
+      "count": 12
+    },
+    {
+      "type": "particle_bridge_cut",
+      "count": 1
+    }
+  ],
+  "grade": "Dark, moody, high-contrast commercial physique grade: crushed neutral-cool gym blacks and dark ribbed negative-fill walls under overhead ~5000K LEDs, natural-warm sculpted skin tones, maximizing pop for red/green/cyan VFX overlays.",
+  "voice": {
+    "type": "human_voiceover",
+    "notes": "Jeff Nippard's own studio-recorded North American male voiceover (-24.0 dBFS RMS, median F0 133.6 Hz) running smoothly across cuts with brief on-camera lip-sync by standing clone in shots 1 and 14; rea-video falsely flagged as TTS (64%)."
+  },
+  "music": {
+    "present": true,
+    "genre": null,
+    "bpm_est": null,
+    "beat_synced_cuts": false
+  },
+  "sfx": {
+    "count": 8,
+    "types": [
+      "heavy_stamp_or_buzzer_impact (14.49s, -5.7 dBFS on red X)",
+      "graphic_reveal_chimes_or_pops (6.21s, 8.04s, 8.74s, 10.90s, 42.07s, 43.24s, 45.23s; exact timbre unverified without listening)"
+    ]
+  },
+  "ending": {
+    "loops_to_start": true,
+    "cta": null
+  },
+  "remake_tools": [
+    "rough-cut",
+    "HyperFrames",
+    "scripts/matte.py",
+    "scripts/roto.py",
+    "ACE-Step (scripts/music.py)",
+    "ffmpeg (PLAYBOOK §0 / §4.7)"
+  ],
+  "rea_video_corrections": [
+    "Overturned 13/14 shots from AI-generated video (7 shots) and 3D render (6 shots) to 100% live_action with composited VFX overlays (confidence raised from 0.408 to 0.779).",
+    "Reclassified diegetic weight-plate markings ('MUSCLELAB', '45', '43', 'SCLELAB', 'JIMUS', etc.) from styled text/counters/labels to scene text; 0 non-caption text overlays exist.",
+    "Added 14 missed motion-graphics/VFX overlays (neon-green ROM lasers/arcs, anatomical muscle fiber overlays, red X, X-ray arm skeleton, white arrows, flying cash bridge) to packaging.missed.",
+    "Corrected voice source from TTS (64%) to human creator voiceover.",
+    "Corrected music presence from False to True based on stems/music.wav analysis (-37.0 dBFS steady RMS across all 5s windows, 63.5% energy in 20-80 Hz sub-bass, 0.041 correlation with vocals).",
+    "Identified fast 0.5s eased digital punch-in zoom inside shot 8 (29.0-29.5s) missed by rea-video (reported 0 punch-ins)."
+  ],
+  "confidence": "high",
+  "notes": "Visual analysis completed within image budget (11/12 images, all <=1280px wide). Audio genre, exact BPM, and exact SFX timbres could not be verified by ear; music presence and sub-bass profile were confirmed mathematically via stem RMS, FFT band share, and vocal envelope decorrelation."
+}

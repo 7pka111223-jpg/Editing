@@ -1,0 +1,162 @@
+{
+  "id": "A9OxBT-6Mw0",
+  "rank": 21,
+  "duration_s": 53.29,
+  "format": "exercise demo",
+  "shots": 17,
+  "cuts_per_min": 18.0,
+  "avg_shot_s": 3.13,
+  "first_cut_s": 2.93,
+  "first_text_s": 0.0,
+  "hook": {
+    "type": "direct_to_camera_ranking_promise + fast_digital_punch_in + gesture_triggered_vfx",
+    "first_frame": "Jeff Nippard seated facing camera on a commercial gym bench in Alphaland wearing a clip-on black lavalier mic, off-white distressed Willy Chavarria t-shirt, and black shorts, with sentence-case white/black-stroked caption 'Here are my top 3 quad exercises' already on screen at top (y=230px).",
+    "technique": "Opens with a fast 6-frame (0.00-0.20s) +22.9% zero-parallax digital punch-in zoom, then at 1.13s Jeff lowers both palms over his thighs to trigger feathered bright red-orange glows across both quads before the first cut at 2.93s."
+  },
+  "captions": {
+    "present": true,
+    "style": "phrase_by_phrase_single_line",
+    "words_per_group": "2-7",
+    "position_y_px": "dynamic 6-band placement per shot: ~229 (S01-07), ~625 (S08), ~1255 (S09-10), ~948 (S11), ~1117 (S12), ~608 (S13), ~1326 (S14), ~1064 (S15-17)",
+    "case": "sentence_case",
+    "font_look": "slim condensed medium-bold grotesque sans-serif (Helvetica Neue Condensed / DIN Condensed / Roboto Condensed style)",
+    "colors": "white fill (#FFFFFF) with thin black outer stroke (#000000)",
+    "highlight": null,
+    "box_or_stroke": "thin crisp black outer stroke (~2-3px); no box",
+    "animation": "clean hard cut swaps per spoken phrase (no bounce or karaoke highlight)"
+  },
+  "text_overlays_count": 4,
+  "motion_graphics": [
+    {
+      "t": 1.13,
+      "type": "muscle_glow",
+      "desc": "Feathered bright red-orange quad highlights tracked across both thighs on Jeff's downward hand gesture (1.13-2.93s)."
+    },
+    {
+      "t": 4.0,
+      "type": "rank_medal_badge",
+      "desc": "Glossy 3D bronze #3 medal with laurel wreath and red ribbon tails popped in above subject's head (4.00-5.90s)."
+    },
+    {
+      "t": 14.4,
+      "type": "rank_medal_badge",
+      "desc": "Glossy 3D silver #2 medal with laurel wreath and red ribbon tails popped in upper-center (14.40-16.07s)."
+    },
+    {
+      "t": 18.93,
+      "type": "anatomical_muscle_overlay_isolation",
+      "desc": "Skin-blended striated quadriceps muscle overlay on top-down POV thighs: lights full quads red-orange (18.93-20.6s), then dims vastus lateralis & medialis to muted blue-purple (~20.8-21.57s) to isolate the bright red-orange central rectus femoris."
+    },
+    {
+      "t": 22.2,
+      "type": "biomechanics_vector_diagram",
+      "desc": "Glowing cyan/white torso-and-femur vector lines meeting at a circular hip-joint lock ring with a yellow-green 90-degree angle wedge on side-profile leg extension (22.20-28.87s)."
+    },
+    {
+      "t": 26.23,
+      "type": "anatomical_popup_card",
+      "desc": "White rectangular pop-up diagram card at top-center animating anterior quadriceps/rectus femoris stretch and squeeze, synced to -13.6 dB pop SFX (26.23-28.87s)."
+    },
+    {
+      "t": 32.23,
+      "type": "anatomical_muscle_overlay",
+      "desc": "Skin-blended striated red-orange 4-head quadriceps anatomical overlay tracked onto both flexing POV thighs (32.23-34.40s)."
+    },
+    {
+      "t": 32.5,
+      "type": "anatomical_grid_card",
+      "desc": "White 4-panel labeled anatomy card at top-center highlighting Rectus Femoris, Vastus Lateralis, Vastus Medialis, and Vastus Intermedius individually in red-orange, synced to -17.5 dB pop SFX (32.50-34.40s)."
+    },
+    {
+      "t": 36.0,
+      "type": "tracked_rom_angle_vector",
+      "desc": "Glowing white/cyan L-shaped knee flexion depth vector tracked over femur/knee/tibia on side-profile leg extension, synced to -22.4 dB whoosh SFX (36.00-38.30s)."
+    },
+    {
+      "t": 39.6,
+      "type": "rank_medal_badge",
+      "desc": "Glossy 3D gold #1 medal with laurel wreath and red ribbon tails popped in at bottom-center below sneakers during #1 teaser shot (39.60-42.90s)."
+    },
+    {
+      "t": 47.95,
+      "type": "rotoscoped_body_outline + rank_medal_badge",
+      "desc": "Rotoscoped glowing orange-gold full-body Saber/aura outline hugging Jeff's entire crouching silhouette paired with glossy 3D gold #1 medal above his head during the slow-motion squat hold on 'It's the squat.' (47.95-49.25s)."
+    }
+  ],
+  "rotoscoping": {
+    "text_behind_subject": false,
+    "subject_cutout": true,
+    "background_replace": false,
+    "other": "Full-body rotoscoped silhouette mask driving a glowing orange-gold outer aura/outline around Jeff's crouching body in Shot #14 (47.95-49.25s); skin-blended anatomical quadriceps muscle overlays masked cleanly to shorts hem on moving thighs in Shots #1 (1.13-2.93s), #7 (18.93-21.57s), and #11 (32.23-34.40s).",
+    "evidence_t": [
+      1.2,
+      10.5,
+      20.0,
+      21.1,
+      33.3,
+      48.1,
+      48.37,
+      48.8
+    ]
+  },
+  "camera": {
+    "setup": "Multi-setup single-location shoot in Alphaland (Alphalete Athletics) (~11 camera angles): locked tripod wide/medium plates (bench intro, Bulgarian split squats, leg extensions, 3 squat variations), top-down handheld/chest POV on leg extension (#7, #11), and gimbal moves (#4 push-in, #5, #13 low feet, #14 continuous close-up-to-wide Smith squat pullback).",
+    "punch_in_zooms": 2,
+    "speed_ramps": 2,
+    "slow_motion": true,
+    "freeze_frames": 0,
+    "other": "Fast 6-frame +22.9% digital punch-in in Shot #1 (0.00-0.20s, SIFT scale 1.2286x, 0.79px error); continuous +26.9% push-in in Shot #4 (9.83-14.23s); choreographed speed-ramped physical gimbal pullback (47.40-48.20s) -> ~0.65s slow-motion hold (48.40-49.03s, -2.5% drift) -> speed-ramped ascent (49.10-49.85s) in Shot #14; fast-paced concentric ascents in Shots #15-16 (0.53s, 0.77s)."
+  },
+  "transitions": [
+    {
+      "type": "hard_cut",
+      "count": 14
+    },
+    {
+      "type": "action_match_cut",
+      "count": 2
+    }
+  ],
+  "grade": "Clean, crisp, neutral-to-slightly-cool commercial gym grade balancing dark matte ceilings and rubber flooring against bright white gym machines, large daylight perimeter windows, and sculpted warm skin tones so red-orange anatomy overlays, cyan vectors, and the glowing orange hero outline read at high contrast.",
+  "voice": {
+    "type": "human_voiceover",
+    "notes": "Jeff Nippard's human North American male voice (-20.8 dBFS RMS, median F0 163.3 Hz): direct on-camera delivery via clip-on black lavalier mic in Shot #1 (0.00-2.93s) transitioning smoothly into continuous narration across exercise B-roll."
+  },
+  "music": {
+    "present": true,
+    "genre": null,
+    "bpm_est": null,
+    "beat_synced_cuts": false
+  },
+  "sfx": {
+    "count": 10,
+    "types": [
+      "card_popup_pops (26.23s -13.6 dB on S08 anatomy card; 32.59s -17.5 dB on S11 4-panel card; 14.70s -28.5 dB on #2 medal)",
+      "vector_graphic_whooshes (22.04s -20.8 dB on S08 hip-lock diagram; 35.89s -22.4 dB on S12 knee ROM graphic)",
+      "subtle_graphic_and_transition_cues (1.08s, 3.14s, 19.43s, 20.23s, 21.18s; exact timbres unverified without listening)"
+    ]
+  },
+  "ending": {
+    "loops_to_start": false,
+    "cta": null
+  },
+  "remake_tools": [
+    "rough-cut",
+    "HyperFrames",
+    "scripts/roto.py",
+    "scripts/matte.py",
+    "ACE-Step (scripts/music.py)",
+    "ffmpeg (PLAYBOOK §0 / §4.7)"
+  ],
+  "rea_video_corrections": [
+    "Overturned 4 shots (shot_002, shot_008, shot_016 from cg_3d; shot_004 from screen_capture) and confirmed 13 unconfirmed shots to 100% live_action (17/17 shots; confidence raised from 0.359 to 0.817).",
+    "Cleared false-positive persistent sticker_01 (29.0-32.1s), which was the diegetic blue cursive 'Fashion Services' chest print on Jeff's Willy Chavarria t-shirt.",
+    "Reclassified 91 text cues: moved diegetic t-shirt, gym wall, and machine text ('WILLY CHAVARRIA', 'Fashion Services', 'ALPHALETE ATHLETICS', 'PRIME', 'OCYBEX', 'NEVER SATISFIED', 'MOBILITY', '<-RESTROOM', '45 LBS') to scene, restored 8 misfiled subtitle lines, and kept only the 4 anatomy card labels + medal numerals as overlays.",
+    "Corrected caption color from 'black text, white outline' to white fill (#FFFFFF) with thin black outer stroke (~2-3px) verified on 360x640 crops over white anatomy cards and light clothing.",
+    "Logged 11 missed motion-graphics/VFX overlays in packaging.missed (red quad glows, #3/#2/#1 medals, POV quad anatomy + rectus femoris isolation, cyan hip-lock vector, white stretch card, 4-panel anatomy card, cyan knee ROM angle, and Shot #14 rotoscoped glowing body outline).",
+    "Corrected music presence from False to True via stems/music.wav analysis (-34.0 dBFS continuous RMS, 71.1% energy in 20-80 Hz sub-bass, -0.0169 correlation with vocals, dipping 30-45s and swelling 45-53s).",
+    "Identified missed +22.9% 6-frame digital punch-in zoom in Shot #1 (0.00-0.20s) and the Shot #14 speed-ramped gimbal pullback -> 0.65s slow-motion hold -> speed-ramped ascent choreography (47.40-49.85s)."
+  ],
+  "confidence": "high",
+  "notes": "Visual analysis completed strictly within image budget (12/12 images, all <=1280px on longest side and <=220 KB, 1.78 MB total). Audio genre, exact BPM, and exact SFX timbres could not be verified by ear; music presence, sub-bass dominance, and dynamic level contour (30-45s dip, 45-53s climax swell) were verified mathematically via stem RMS, FFT bands, and vocal envelope decorrelation."
+}
