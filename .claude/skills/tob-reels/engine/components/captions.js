@@ -1,6 +1,6 @@
 /* Phrase-by-phrase captions, a system layer mounted from work/captions.json (inlined as reel._captions, ruling R4).
    One line per phrase; direction rtl when the first strong token is Arabic. English tokens are Bebas uppercase,
-   bidi-isolated so "السكوات 3 SETS" keeps reading order. Default bottom edge y 1450; a layer's caption_y overrides
+   bidi-isolated so "ÃƒËœÃ‚Â§Ãƒâ„¢Ã¢â‚¬Å¾ÃƒËœÃ‚Â³Ãƒâ„¢Ã†â€™Ãƒâ„¢Ã‹â€ ÃƒËœÃ‚Â§ÃƒËœÃ‚Âª 3 SETS" keeps reading order. Default bottom edge y 1450; a layer's caption_y overrides
    it while that layer is active; the result is clamped into [210+h, 1500]. Hidden while a holds_screen layer is on. */
 (function () {
   const BOTTOM = 1450, MAX_BOTTOM = 1500, TOP_KEEP = 210, LEFT = 60, RIGHT = 140;
@@ -12,7 +12,7 @@
     const SAFE_W = ctx.W - LEFT - RIGHT;
     const base = 74;
 
-    TOB.waitFor(Promise.all([document.fonts.load("900 40px 'Cairo'", 'السكوات'), document.fonts.load("400 40px 'Bebas Neue'", 'SETS')]));
+    TOB.waitFor(Promise.all([document.fonts.load("900 40px 'Cairo'", 'ÃƒËœÃ‚Â§Ãƒâ„¢Ã¢â‚¬Å¾ÃƒËœÃ‚Â³Ãƒâ„¢Ã†â€™Ãƒâ„¢Ã‹â€ ÃƒËœÃ‚Â§ÃƒËœÃ‚Âª'), document.fonts.load("400 40px 'Bebas Neue'", 'SETS')]));
 
     const box = document.createElement('div');
     box.style.cssText = `position:absolute;left:${LEFT}px;width:${SAFE_W}px;top:0;display:none;text-align:center;white-space:nowrap;` +
@@ -57,14 +57,15 @@
       for (let k = 0; k < caps.length; k++) if (t >= caps[k].tin && t < caps[k].tout) { i = k; break; }
       const hold = layers.some((l) => l.holds_screen && t >= l.in && t < l.out);
       if (i < 0 || hold) { box.style.display = 'none'; return; }
+      box.style.display = '';
       if (i !== shown) { build(i); shown = i; }
       let bottom = BOTTOM;
       for (const l of layers) {
         if (l.caption_y != null && t >= l.in && t < l.out) bottom = bottom === BOTTOM ? l.caption_y : Math.min(bottom, l.caption_y);
       }
-      const h = box.offsetHeight || fitH;
+      const h = box.offsetHeight;
       bottom = Math.min(MAX_BOTTOM, Math.max(TOP_KEEP + h, bottom));
-      box.style.top = (bottom - h) + 'px';
+      box.style.top = (bottom - h - 4) + 'px';  // 4 px inset keeps the stroke ink inside the bottom edge
       box.style.display = '';
       box.style.opacity = TOB.ease.out((t - caps[i].tin) / 0.12).toFixed(3);
     };

@@ -134,3 +134,23 @@ def test_hidden_when_holds_screen(tmp_path, media_root, monkeypatch):
     lay = [{"id": "n", "component": "noop", "in": 0.5, "out": 3.5, "holds_screen": True}]
     a = still(make(tmp_path, MIXED, lay), tmp_path / "h.png", 1.5)
     assert bbox(a) is None
+
+
+def test_caption_after_pause_clamped(tmp_path, media_root, monkeypatch):
+    monkeypatch.setenv("TOB_MEDIA", str(tmp_path / "media"))
+    caps = [dict(MIXED[0], tin=1.0, tout=3.0)]
+    lay = [{"id": "n", "component": "noop", "in": 0.5, "out": 3.5, "caption_y": 1700}]
+    a = still(make(tmp_path, caps, lay), tmp_path / "p.png", 1.2)
+    x0, x1, y0, y1 = bbox(a)
+    assert 1450 < y1 <= 1500
+
+
+def test_long_phrase_fits_safe_width(tmp_path, media_root, monkeypatch):
+    monkeypatch.setenv("TOB_MEDIA", str(tmp_path / "media"))
+    toks = [{"text": w, "lang": "ar"} for w in ["الاسكوات", "العميقة", "بتبني", "عضلات", "الرجلين"]]
+    toks[2:2] = [{"text": "3", "lang": "num"}, {"text": "REPS", "lang": "en"}]
+    caps = [{"tin": 1.0, "tout": 3.0, "keyword": 1, "tokens": toks}]
+    a = still(make(tmp_path, caps), tmp_path / "l.png", 1.5)
+    x0, x1, y0, y1 = bbox(a)
+    assert x0 >= 60 and x1 <= 940, (x0, x1)
+    assert y1 <= 1450
