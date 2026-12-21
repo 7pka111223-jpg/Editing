@@ -61,6 +61,7 @@ time, made-up data, other brands' names or logos on mockups, unconfirmed handles
 | Tool | How |
 |---|---|
 | **t1motion** skill (if listed) | First choice for TripleOneBars talking-head reels: the look is built in. |
+| **tob-reels** house skill (`.claude/skills/tob-reels`) | Default for TOB coach reels; loads `tokens.css`/`tokens.json` and the fonts here, Cairo 900 bundled for Arabic. Glow is allowed for this kit, in TOB colours only. |
 | motion-graphics router | Treat this file as the creator's style (the "manifest"); apply it to whichever repo it picks. |
 | HTML/CSS tools (HyperFrames local skills, Remotion, storyboard frames) | Link `tokens.css`; use `--t1-*` variables and the `.t1-*` classes. |
 | HyperFrames registry / `media-use` caption presets | Off-brand as shipped: "Hype" (scale-pop, `back.out`), "Social" (bounce, `elastic.out`, coloured pills), `caption-neon-glow`, `-pill-karaoke`, `-emoji-pop`, `-gradient-fill`, `-particle-burst`, `-glitch-rgb`. Closest: `caption-highlight`, restyled with the tokens (square 0–4px block, red on the spoken word, Bebas/Cairo). HyperFrames' default overlay (glass card, 0.4 s `power2.out` fade) is replaced by the enter/exit above. |

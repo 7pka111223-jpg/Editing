@@ -154,3 +154,14 @@ def test_long_phrase_fits_safe_width(tmp_path, media_root, monkeypatch):
     x0, x1, y0, y1 = bbox(a)
     assert x0 >= 60 and x1 <= 940, (x0, x1)
     assert y1 <= 1450
+
+
+def test_consecutive_english_tokens_keep_order(tmp_path, media_root, monkeypatch):
+    # regression: two English tokens in an RTL caption were isolated separately and displayed reversed
+    monkeypatch.setenv("TOB_MEDIA", str(tmp_path / "media"))
+    ar = {"text": "\u0623\u0643\u0628\u0631", "lang": "ar"}
+    split = [{"tin": 0.0, "tout": 3.0, "keyword": None, "tokens": [ar, {"text": "leg", "lang": "en"}, {"text": "extension", "lang": "en"}]}]
+    one = [{"tin": 0.0, "tout": 3.0, "keyword": None, "tokens": [ar, {"text": "leg extension", "lang": "en"}]}]
+    a = still(make(tmp_path, split), tmp_path / "a.png", 1.0)
+    b = still(make(tmp_path, one), tmp_path / "b.png", 1.0)
+    assert np.array_equal(a, b)

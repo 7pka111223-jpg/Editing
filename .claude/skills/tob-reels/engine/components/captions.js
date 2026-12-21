@@ -29,8 +29,16 @@
       const first = c.tokens.find((k) => k.lang === 'ar' || k.lang === 'en');
       inner.style.direction = first && first.lang === 'ar' ? 'rtl' : 'ltr';
       inner.textContent = '';
+      // consecutive English tokens share one isolate, else an RTL line reverses their order ("LEG EXTENSION")
+      const toks = [];
       c.tokens.forEach((k, j) => {
-        if (j) inner.appendChild(document.createTextNode(' '));
+        const prev = toks[toks.length - 1];
+        if (prev && k.lang === 'en' && prev.lang === 'en' && (prev.j === c.keyword) === (j === c.keyword)) prev.text += ' ' + k.text;
+        else toks.push({ text: k.text, lang: k.lang, j });
+      });
+      toks.forEach((k, n) => {
+        const j = k.j;
+        if (n) inner.appendChild(document.createTextNode(' '));
         const s = document.createElement('span');
         s.textContent = k.lang === 'en' ? k.text.toUpperCase() : k.text;
         if (k.lang === 'en') {

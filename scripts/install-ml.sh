@@ -7,6 +7,10 @@
 #                                    code-switching model (faster-whisper), ~4 GB of weights, a few minutes
 #   scripts/install-ml.sh roto       rotoscoping: SAM 2.1 (any object, from points/box; scripts/roto.py) +
 #                                    rembg (still cutouts) + onnxruntime (scripts/matte.py), ~0.3 GB of weights
+#   scripts/install-ml.sh tobreels   tob-reels skill (.claude/skills/tob-reels): vendor/.venvs/track (opencv, mediapipe,
+#                                    numpy, pillow, pytest, fonttools, brotli, truststore, jsonschema), npm install in
+#                                    its engine, MediaPipe Pose Landmarker model (~9 MB) into $TOB_MEDIA/models.
+#                                    Optional extra, only for captions.py --allow-whisper: pip install openai-whisper
 #   scripts/install-ml.sh all
 #
 # Picks the PyTorch build for the machine: CUDA wheels when `nvidia-smi` works, CPU-only wheels
@@ -17,7 +21,7 @@
 set -euo pipefail
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 V="$ROOT/vendor"
-[ "$#" -gt 0 ] || { sed -n '2,12p' "$0"; exit 2; }
+[ "$#" -gt 0 ] || { sed -n '2,16p' "$0"; exit 2; }
 
 if command -v nvidia-smi >/dev/null 2>&1 && nvidia-smi >/dev/null 2>&1; then GPU=1; else GPU=0; fi
 
@@ -129,13 +133,36 @@ install_roto() {
   echo "roto: installed (GPU=$GPU) -> $venv (weights in vendor/models)"
 }
 
+install_tobreels() {
+  local venv="$V/.venvs/track" eng="$ROOT/.claude/skills/tob-reels/engine" stamp py media model url
+  stamp="$venv/.tobreels.sha256"
+  media="${TOB_MEDIA:-$HOME/video-research/tob-reels}"; model="$media/models/pose_landmarker_full.task"
+  url="https://storage.googleapis.com/mediapipe-models/pose_landmarker/pose_landmarker_full/float16/latest/pose_landmarker_full.task"
+  command -v npm >/dev/null || { echo "tobreels needs Node.js (npm)" >&2; return 1; }
+  if stamp_ok "$stamp" && [ -s "$model" ] && [ -d "$eng/node_modules" ]; then echo "tobreels: already installed"; return; fi
+  rm -f "$stamp"
+  [ -d "$venv" ] || python3 -m venv "$venv"
+  py="$venv/bin/python"; [ -x "$py" ] || py="$venv/Scripts/python.exe"   # Git Bash on Windows
+  "$py" -m pip install -q --upgrade pip
+  "$py" -m pip install -q opencv-python mediapipe numpy pillow pytest fonttools brotli truststore jsonschema
+  (cd "$eng" && npm install --no-audit --no-fund)
+  mkdir -p "$media/models"
+  if [ ! -s "$model" ]; then
+    curl -fsSL -o "$model.part" "$url"
+    mv "$model.part" "$model"
+  fi
+  sha256sum "$eng/package.json" "$0" > "$stamp"
+  echo "tobreels: installed -> $venv (pose model: $model; optional: pip install openai-whisper for --allow-whisper)"
+}
+
 for t in "$@"; do
   case "$t" in
     mmaudio) install_mmaudio ;;
     acestep) install_acestep ;;
     asr) install_asr ;;
     roto) install_roto ;;
+    tobreels) install_tobreels ;;
     all) install_mmaudio; install_acestep; install_asr; install_roto ;;
-    *) echo "unknown tool: $t (mmaudio | acestep | asr | roto | all)" >&2; exit 2 ;;
+    *) echo "unknown tool: $t (mmaudio | acestep | asr | roto | tobreels | all)" >&2; exit 2 ;;
   esac
 done

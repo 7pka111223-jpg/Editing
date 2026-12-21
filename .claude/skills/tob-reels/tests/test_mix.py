@@ -50,3 +50,12 @@ def test_no_music_both_masters(tmp_path, media_root):
     out = mixmod.mix(_reel(tmp_path, with_music=False))
     assert out["with_music"].exists() and out["no_music"].exists()
     assert tone_amp(read_f32(out["with_music"])[SR:2 * SR], 1000) < 1e-3
+
+
+def test_sfx_bus_many_cues(tmp_path):
+    # regression: stream/label indices must count inputs, not argv items (3+ cues broke the filtergraph)
+    ffmpeg(["-f", "lavfi", "-i", "sine=f=800:d=0.2:r=48000", tmp_path / "a.wav"])
+    by_role = {"pop": [{"file": "a.wav", "peak_db": -6.0, "onset_ms": 0}]}
+    out = mixmod._sfx_bus([(0.5, "pop"), (1.0, "pop"), (1.5, "pop"), (2.0, "pop")], 3.0, tmp_path, tmp_path, by_role)
+    y = read_f32(out)
+    assert tone_amp(y[int(1.0 * SR):int(1.2 * SR)], 800) > 0.01

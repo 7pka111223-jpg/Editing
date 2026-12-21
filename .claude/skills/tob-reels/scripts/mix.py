@@ -114,7 +114,7 @@ def _sfx_bus(cues, dur, tmp, sfx_dir, by_role):
         k = seen.get(role, 0)
         seen[role] = k + 1
         it = by_role[role][k % len(by_role[role])]
-        n = len(ins)
+        n = len(chains)
         ins += ["-i", sfx_dir / it["file"]]
         gain = ROLE_DB.get(role, -14) - float(it["peak_db"])
         delay = round(t * 1000 - float(it["onset_ms"]))

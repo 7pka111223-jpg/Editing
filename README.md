@@ -20,6 +20,7 @@ House rules for agents are in [CLAUDE.md](CLAUDE.md); every graphic uses the
 | Transcript with word times | Deepgram nova-3 (`ar-EG` for Egyptian Arabic) · `scripts/transcribe.py` offline | PLAYBOOK §4.12 |
 | Cut silences and bad takes | `rough-cut` skill | §4.1 |
 | Captions and motion graphics | `t1motion` (account skill, if listed) · **HyperFrames** · `pixel-style` · Remotion · raea | §3.A, §4.16 |
+| TripleOneBars coach reel, Jeff Nippard Shorts style | **`tob-reels`** house skill | §3.F, §4.21 |
 | Cut a person out (text behind the speaker, background swap) | **RobustVideoMatting** `scripts/matte.py` | §4.7a |
 | Cut out any object, or one person of several | **SAM 2.1** `scripts/roto.py` (points or box) | §4.7b |
 | Still cutouts (thumbnails, stickers) | **rembg** | §4.7c |

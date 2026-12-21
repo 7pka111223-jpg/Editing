@@ -1,0 +1,291 @@
+{
+ "name": "tob-demo",
+ "format": "technique-breakdown",
+ "lang": "ar",
+ "fps": 30,
+ "size": [
+  1080,
+  1920
+ ],
+ "duration": 20,
+ "layers": [
+  {
+   "id": "hook-title",
+   "component": "title",
+   "depth": "behind",
+   "in": 0,
+   "out": 2.5,
+   "props": {
+    "text": "STOP THIS"
+   }
+  },
+  {
+   "id": "coach-card",
+   "component": "name-card",
+   "depth": "front",
+   "in": 2.6,
+   "out": 5.6,
+   "props": {
+    "name": "BEBO",
+    "role": "HEAD COACH"
+   }
+  },
+  {
+   "id": "fix-banner",
+   "component": "banner",
+   "depth": "front",
+   "in": 6,
+   "out": 9,
+   "props": {
+    "text": "THE FIX",
+    "sub": "PRESS THE QUADS"
+   }
+  },
+  {
+   "id": "cue-line",
+   "component": "callout",
+   "depth": "cutout",
+   "in": 9.5,
+   "out": 14,
+   "props": {
+    "kind": "line",
+    "points": [
+     [
+      200,
+      800
+     ],
+     [
+      800,
+      1000
+     ]
+    ]
+   }
+  },
+  {
+   "id": "reps",
+   "component": "hud",
+   "depth": "front",
+   "in": 12.8,
+   "out": 15.8,
+   "props": {
+    "kind": "reps",
+    "start": 0,
+    "end": 12
+   }
+  },
+  {
+   "id": "ladder",
+   "component": "level-ladder",
+   "depth": "front",
+   "in": 15.9,
+   "out": 18.9,
+   "holds_screen": true,
+   "props": {
+    "teaser": false,
+    "reveal_at": [
+     0,
+     0.01,
+     0.02
+    ],
+    "highlight": "SPARTANS"
+   }
+  },
+  {
+   "id": "cta",
+   "component": "offer-cta",
+   "depth": "front",
+   "in": 19.0,
+   "out": 20,
+   "props": {
+    "headline": "WANT MORE?",
+    "keyword": "QUADS"
+   }
+  }
+ ],
+ "plate": {
+  "cutout_ranges": [
+   [
+    0,
+    2.5
+   ]
+  ]
+ },
+ "muscles": [
+  {
+   "mode": "body",
+   "muscle": "quads",
+   "in": 10.4,
+   "out": 11.5
+  }
+ ],
+ "sfx": [
+  {
+   "t": 0,
+   "role": "impact"
+  },
+  {
+   "t": 2.6,
+   "role": "pop"
+  },
+  {
+   "t": 6,
+   "role": "pop"
+  },
+  {
+   "t": 9.5,
+   "role": "click"
+  },
+  {
+   "t": 10,
+   "role": "ding"
+  },
+  {
+   "t": 15.9,
+   "role": "ding"
+  },
+  {
+   "t": 19,
+   "role": "pop"
+  }
+ ],
+ "beats": [
+  {
+   "t": 0,
+   "label": "Hook: the mistake",
+   "say": "Say the common mistake in one line, mid-rep (Egyptian Arabic).",
+   "caption": "أكبر غلطة في LEG EXTENSION",
+   "components": [
+    "hook-title"
+   ],
+   "hook": true,
+   "camera": "locked",
+   "framing": "left",
+   "cutout": true,
+   "osmo": false,
+   "sfx": [
+    "impact"
+   ],
+   "hook_pattern": {
+    "visual": "coach already mid-rep; red-free title sits behind the coach (depth sandwich)",
+    "text": "STOP THIS",
+    "sound": "impact on frame 0"
+   }
+  },
+  {
+   "t": 2.6,
+   "label": "Who",
+   "say": "Name yourself in the same breath.",
+   "caption": "أنا كابتن بيبو",
+   "components": [
+    "coach-card"
+   ],
+   "hook": false,
+   "camera": "locked",
+   "framing": "left",
+   "cutout": false,
+   "osmo": false,
+   "sfx": [
+    "pop"
+   ]
+  },
+  {
+   "t": 6,
+   "label": "The fix",
+   "say": "Say the fix in one sentence.",
+   "caption": "ثبّت ضهرك على الكرسي",
+   "components": [
+    "fix-banner"
+   ],
+   "hook": false,
+   "camera": "locked",
+   "framing": "left",
+   "cutout": false,
+   "osmo": false,
+   "sfx": [
+    "pop"
+   ]
+  },
+  {
+   "t": 9.5,
+   "label": "The cue",
+   "say": "Demonstrate slowly; name the cue.",
+   "caption": "اضغط الكوادز لفوق",
+   "components": [
+    "cue-line"
+   ],
+   "hook": false,
+   "camera": "gimbal-follow",
+   "framing": "right",
+   "cutout": false,
+   "osmo": false,
+   "sfx": [
+    "click",
+    "ding"
+   ],
+   "muscle": "quads"
+  },
+  {
+   "t": 14,
+   "label": "Reps",
+   "say": "Do the rep count out loud.",
+   "caption": "اعمل 3 SETS من 12",
+   "components": [
+    "reps"
+   ],
+   "hook": false,
+   "camera": "gimbal-follow",
+   "framing": "right",
+   "cutout": false,
+   "osmo": false,
+   "sfx": []
+  },
+  {
+   "t": 16,
+   "label": "Recap",
+   "say": "One-line recap.",
+   "caption": "وانزل بالراحة",
+   "components": [],
+   "hook": false,
+   "camera": "locked",
+   "framing": "left",
+   "cutout": false,
+   "osmo": false,
+   "sfx": []
+  },
+  {
+   "t": 19,
+   "label": "CTA",
+   "say": "Tell them to DM the keyword.",
+   "caption": "DM QUADS",
+   "components": [
+    "cta"
+   ],
+   "hook": false,
+   "camera": "locked",
+   "framing": "left",
+   "cutout": false,
+   "osmo": false,
+   "sfx": [
+    "pop"
+   ]
+  }
+ ],
+ "cta": {
+  "handle": "@tripleonebars",
+  "keyword": "QUADS"
+ },
+ "music": {
+  "file": null,
+  "under_voice_db": -18
+ },
+ "coach": "Bebo",
+ "source": {
+  "video": "C:\\Users\\p001067m\\video-research\\tob-reels\\tob-demo\\jeff_leg_ext_5-25s.mp4",
+  "in": 0,
+  "out": 20
+ },
+ "transcript": {
+  "file": "projects/tob-demo/transcript.srt",
+  "kind": "srt"
+ }
+}

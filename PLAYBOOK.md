@@ -172,6 +172,8 @@ When two tools can do a job, take the first choice unless its row in §1 says it
 |---|---|---|
 | Word-timed transcript (any language) | **Deepgram nova-3** (`language=ar-EG` for Egyptian Arabic; configured in the cloud) | `scripts/transcribe.py` offline (§4.12); `npx hyperframes transcribe --model small --language <code>` (its default `small.en` *translates* non-English) |
 | Strip silences, ums, false starts, repeated takes | **rough-cut** (cuts from the transcript) | ChatCut `clean_script`; never a global `silencedetect` or `auto-editor` threshold pass |
+| **TripleOneBars coach reel** (technique breakdown, myth-busting, quiz, transformation, level breakdown, Ladies Only promo, class, interview, science fact, lead gen) in the Jeff Nippard Shorts style | **tob-reels** house skill (§3.F, §4.21): captions, muscle highlights, graphics, SFX, two masters | `t1motion` only when the user names it |
+| Highlight a muscle on the body or on an anatomy figure | **tob-reels** `muscles_track.py` (on-body: male coaches, upright front/¾ shots) | anatomy figure (female coaches, Ladies Only, failed guard) |
 | Burned-in captions, TripleOneBars, word highlight | **t1motion** when the skill is listed (account skill, not in this repo); else **HyperFrames** portrait captions styled with `tokens.css` (§3.A step 6) | pixel-style (its own word-by-word look); raea `<Captions/>` on a GPU machine. One caption system per reel |
 | Add stock cutaways, keep the voice | **b-roll**: ChatCut `search_stock_media` → `curl` → `assemble.py` (§4.2) | `stock.py` if keys are set |
 | The "pixel style" (word-by-word text, popping keyword, cards, face zoom → pull-out, SFX on every move) | **pixel-style** (§4.13), `"variant": "tripleonebars"` for TOB | Resolve guide in the skill |
@@ -216,6 +218,8 @@ When two tools can do a job, take the first choice unless its row in §1 says it
 Every pipeline ends in the §0 encode and QA. Masters are lossless (`-qp 0`) or ProRes; only the last step is lossy.
 
 ### A. Talking-head reel, raw take → posted
+
+> TripleOneBars coach reels use §3.F (the `tob-reels` skill), not this pipeline.
 
 0. **Ingest.** `ffprobe` the take. Phone footage is often variable frame rate: convert once to a CFR
    mezzanine (`ffmpeg -i raw.mov -vf fps=30 -c:v libx264 -crf 12 -c:a aac -b:a 256k take30.mp4`) and edit that,
@@ -270,6 +274,15 @@ Every pipeline ends in the §0 encode and QA. Masters are lossless (`-qp 0`) or 
 
 OpenScreen `openscreen-demo` end to end with 9:16 export (`openscreen-deliver`). Needs the desktop app and its
 MCP server on the user's machine; not possible in a cloud container. Otherwise mock the UI in HyperFrames.
+
+
+### F. TripleOneBars coach reel (Jeff style)
+
+The `tob-reels` house skill (`.claude/skills/tob-reels/SKILL.md`) is the default for TOB coach reels; `t1motion` only
+when the user names it. Order: intake (`reel.json` from a format template, `validate.py`) → captions from the
+user's transcript → prep (plate, cut-outs) → muscles → tracking if needed → storyboard board and approval →
+`deliver.py` (two 1080×1920 masters, with and without music) → `qa.py` and look at both sheets. Ends in the §0
+encode. Status: unproven on real TOB footage.
 
 ---
 
@@ -738,6 +751,12 @@ To tint only one of several people (a quiz guest, a contestant), matte that pers
 - **Use when:** researching hooks, comments, transcripts and trends (YouTube subtitles, Reddit, X, Bilibili,
   XiaoHongShu…). **No TikTok channel**; Instagram returns profile and post descriptions only. Never posts,
   never logs in for the user; login channels copy a site's session from Chrome only after the user agrees.
+
+### 4.21 tob-reels - TripleOneBars coach reels, Jeff Nippard Shorts style (house skill)
+- **Skill:** `.claude/skills/tob-reels` (written here, no upstream). **Venv:** `vendor/.venvs/track` (`scripts/install-ml.sh tobreels`).
+- **Run:** `S=.claude/skills/tob-reels/scripts`; `validate.py` → `captions.py` → `prep.py` → `muscles_track.py` → `storyboard.py board` → `deliver.py` → `qa.py`. Specs in `projects/<name>/reel.json`; media under `TOB_MEDIA` (default `C:\Users\p001067m\video-research\tob-reels\<name>\`), never in the repo.
+- **Use when:** any request to cut, caption or render a TOB coach video. **Not for:** other brands, screen demos (§3.E).
+- **Gotchas:** on-body muscles never on Farah, Rowaida, Donia or Ladies Only (figure only); text is rendered in Chromium (Pillow can't shape Arabic); levels always English; Tesseract's matte is blocked on the corporate network. Unproven on real TOB footage.
 
 ---
 

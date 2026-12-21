@@ -34,6 +34,7 @@ pinned toolkit of 20 upstream repos (`tools/repos.tsv`).
   It is an account skill, not in this repo: when it isn't listed, build captions and graphics in HyperFrames
   with `tokens.css` (PLAYBOOK §3.A step 6). The README's "Applying it per tool" table lists each engine's
   off-brand defaults (bouncy caption presets, pills, glows, 24 fps, rounded caption boxes) and their fixes.
+- **TOB coach reels default to the `tob-reels` house skill** (`.claude/skills/tob-reels`, PLAYBOOK §3.F, §4.21); use `t1motion` only when the user names it. For this kit glows are allowed, in TOB colours only.
 - Styles chosen by name in `animate` or `lemo-opuscar` keep their own look; TripleOneBars applies there only if
   the user asks for a TOB version.
 - Plugins: ChatCut has the saved Design Style "TripleOneBars" (`d01c0f76f0`): apply it to the project before
