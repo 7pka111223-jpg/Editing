@@ -42,51 +42,31 @@ def test_by_without_creator_rejected():
                                  _item(3, "by")]) == [_item(3, "by")]
 
 
-def test_fetch_skips_when_by_id_record_fails(tmp_path):
-    hit = {"results": [_item(1, "by"), _item(2, "by"), _item(3, "cc0")]}
-    detail = {"id1": dict(_item(1, "by"), license="by-nc"), "id2": dict(_item(2, "by"), creator=""),
-              "id3": _item(3, "cc0")}
-    def get_json(url):
-        calls.append(url)
-        return {"results": [_item(1, "by-nc"), _item(2, "by"), _item(3, "by-sa")]}
-
-    out = sfx_kit.search("impact", get_json=get_json, delay=0)
-    assert [i["id"] for i in out] == ["id2"]
-    assert "license=cc0%2Cby" in calls[0] or "license=cc0,by" in calls[0]
-    assert "source=freesound" in calls[0]
-
-
-def test_by_without_creator_rejected():
-    assert sfx_kit.filter_items([dict(_item(1, "by"), creator=""), dict(_item(2, "by"), creator=None),
-                                 _item(3, "by")]) == [_item(3, "by")]
-
-
-def test_fetch_skips_when_by_id_record_fails(tmp_path):
-    hit = {"results": [_item(1, "by"), _item(2, "by"), _item(3, "cc0")]}
-    detail = {"id1": dict(_item(1, "by"), license="by-nc"), "id2": dict(_item(2, "by"), creator=""),
-              "id3": _item(3, "cc0")}
+def test_fetch_skips_when_by_id_record_fails(tmp_path, monkeypatch):
+    search_hits = {"results": [dict(_item(1, "by"), filetype="wav"), dict(_item(2, "by"), filetype="wav"),
+                               dict(_item(3, "cc0"), filetype="wav")]}
+    by_id = {"id1": dict(_item(1, "by"), license="by-nc", filetype="wav"),
+             "id2": dict(_item(2, "by"), creator="", filetype="wav"),
+             "id3": dict(_item(3, "cc0"), filetype="wav")}
     downloaded = []
 
     def get_json(url):
-        return hit if "?" in url else detail[url.rstrip("/").rsplit("/", 1)[1]]
+        if "?" in url:
+            return search_hits
+        return by_id[url.rstrip("/").rsplit("/", 1)[1]]
 
-    sfx_kit.ROLES[:] = ["click"]
-    sfx_kit.QUERIES["click"] = ["click"]
-    sfx_kit.PER_ROLE = 1
-    try:
-        def dl(url, dest):
-            write_wav(Path(dest), np.r_[np.zeros(2000), np.full(100, 0.5), np.zeros(5000)])
+    def download(url, dest):
+        downloaded.append(url)
+        write_wav(Path(dest), np.r_[np.zeros(2000), np.full(100, 0.5), np.zeros(5000)])
 
-        for it in hit["results"]:
-            it["filetype"] = "wav"
-        for it in detail.values():
-            it["filetype"] = "wav"
-        m = sfx_kit.fetch(tmp_path / "sfx", tmp_path / "m.json", tmp_path / "c.md", get_json, dl, delay=0,
-                          log=lambda *_: None)
-    finally:
-        sfx_kit.ROLES[:] = ["impact", "pop", "tick", "ding", "buzz", "whoosh", "riser", "click", "shutter"]
-        sfx_kit.PER_ROLE = 2
+    monkeypatch.setattr(sfx_kit, "ROLES", ["click"])
+    monkeypatch.setattr(sfx_kit, "QUERIES", {"click": ["click"]})
+    monkeypatch.setattr(sfx_kit, "PER_ROLE", 2)
+    m = sfx_kit.fetch(tmp_path / "sfx", tmp_path / "m.json", tmp_path / "c.md", get_json, download, delay=0,
+                      log=lambda *_: None)
     assert [i["id"] for i in m] == ["id3"]
+    assert downloaded == ["https://x/3.mp3"]
+    assert json.loads((tmp_path / "m.json").read_text(encoding="utf-8"))[0]["id"] == "id3"
 
 
 def test_onset_and_peak(tmp_path):
