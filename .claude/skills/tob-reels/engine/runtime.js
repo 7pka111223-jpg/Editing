@@ -29,6 +29,7 @@
     const o = a * (1 - b);
     if (o < 0.003) { el.style.display = 'none'; return 0; }
     el.style.display = '';
+    el.style.willChange = 'opacity, transform';
     el.style.opacity = o.toFixed(4);
     el.style.transform = `translateY(${((1 - ease.soft((t - tin) / 0.35)) * dy0 - b * 20).toFixed(2)}px)`;
     const bl = (1 - a) * 8;
@@ -48,7 +49,44 @@
       display: "'Bebas Neue',Impact,sans-serif", ui: "'Inter',system-ui,sans-serif",
       mono: "'JetBrains Mono',ui-monospace,monospace", arabic: "'Cairo',sans-serif",
     };
-    const ctx = { W, H, tokens, ease, enter, font };
+    const byName = tokens.color || {};
+    const palette = Object.values(byName).filter(v => /^#[0-9a-f]{6}$/i.test(v)).map(v => v.toUpperCase());
+    // glow(color, px) -> CSS filter string; token colours only (name or hex), anything else throws (ruling R7)
+    const glow = (color, px = 18) => {
+      const hex = String(byName[color] || color).toUpperCase();
+      if (palette.indexOf(hex) < 0) throw new Error("glow colour '" + color + "' is not a TOB token colour");
+      return 'drop-shadow(0 0 ' + px + 'px ' + hex + ')';
+    };
+    // need(props, keys, comp): throw when a required prop is missing
+    const need = (props, keys, comp) => keys.forEach(k => {
+      if (props[k] == null || props[k] === '') throw new Error(comp + ": missing required prop '" + k + "'");
+    });
+    // h(parent, css, text, tag): tiny DOM helper
+    const h = (parent, css, text, tag) => {
+      const e = document.createElement(tag || 'div');
+      e.style.cssText = css || '';
+      if (text != null) e.textContent = text;
+      if (parent) parent.appendChild(e);
+      return e;
+    };
+    // frameUrl(t): plate frame URL for source time t (pip, counter split, ladder thumbs)
+    const frameUrl = (t) => {
+      const m = reel._media;
+      if (!m) throw new Error('plate frames needed: add "plate" or "source" to the reel');
+      const i = Math.max(0, Math.min(Math.max(0, (m.plate_frames || 1) - 1), Math.round(t * (reel.fps || 30))));
+      return m.plate + '/' + String(i).padStart(5, '0') + '.jpg';
+    };
+    const img = (parent, css, url) => {
+      const e = new Image();
+      e.style.cssText = css;
+      e.tobSet = u => { if (e._u === u) return; e._u = u; e.src = u; TOB.waitFor(e.decode().catch(() => {})); };
+      if (url) e.tobSet(url);
+      parent.appendChild(e);
+      return e;
+    };
+    const fam = s => (/[\u0600-\u06FF]/.test(s) ? font.arabic : font.display);
+    const safe = { l: 60, t: 210, r: W - 140, b: H - 420 };
+    const ctx = { W, H, tokens, ease, enter, font, glow, need, h, frameUrl, img, fam, safe };
     TOB.ctx = ctx;
     const layerEls = {};
     DEPTHS.forEach((d, i) => {
@@ -69,10 +107,10 @@
       const depth = l.depth || 'front';
       if (DEPTHS.indexOf(depth) < 0 || depth === 'plate' || depth === 'captions') throw new Error(`layer ${l.id}: illegal depth '${depth}'`);
       const root = document.createElement('div');
-      root.style.cssText = `position:absolute;left:0;top:0;width:${W}px;height:${H}px;display:none`;
+      root.style.cssText = `position:absolute;left:0;top:0;width:${W}px;height:${H}px;display:none;will-change:opacity`;
       root.dataset.layer = l.id;
       layerEls[depth].appendChild(root);
-      const update = factory(root, l.props || {}, ctx);
+      const update = factory(root, l.props || {}, ctx, l);
       items.push({ update, in: l.in, out: l.out, el: root, holds: !!l.holds_screen });
     }
     TOB._items = items;

@@ -24,6 +24,15 @@ def build(reel_json, out_dir):
     reel.setdefault("fps", 30)
     reel.setdefault("size", [1080, 1920])
     reel.setdefault("layers", [])
+    for l in reel["layers"]:
+        # R3: quiz feedback is a build-time expansion into reel.effects (no runtime event bus)
+        if l.get("component") == "quiz":
+            p = l.get("props") or {}
+            if "reveal_at" in p and "correct" in p:
+                at = l["in"] + p["reveal_at"]
+                fx = ({"type": "outline", "color": "chalk", "width": 6, "glow": 12} if p["correct"]
+                      else {"type": "tint", "color": "red"})
+                reel.setdefault("effects", []).append({**fx, "in": at, "out": l["out"]})
     root = media_root() / reel.get("name", reel_json.parent.name)
     if reel.get("plate") is not None or reel.get("source") is not None:
         work = root / "work"
