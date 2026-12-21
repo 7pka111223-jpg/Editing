@@ -1,4 +1,5 @@
 """build(reel_json, out_dir) -> out_dir/reel.html: reel inlined, fonts as file URLs, plate/cut-out paths under TOB_MEDIA."""
+import base64
 import json
 import os
 import re
@@ -8,6 +9,7 @@ from pathlib import Path
 ENGINE = Path(__file__).resolve().parent
 REPO = ENGINE.parents[3]
 DESIGN = REPO / "design" / "tripleonebars"
+THREE_COMPONENTS = ("glass-card", "badge")
 
 
 def media_root():
@@ -52,6 +54,15 @@ def build(reel_json, out_dir):
     cap = root / "work" / "captions.json"
     if cap.is_file():
         reel["_captions"] = json.loads(cap.read_text(encoding="utf-8-sig"))
+    importmap = ""
+    if any(l.get("component") in THREE_COMPONENTS for l in reel["layers"]):
+        tdir = ENGINE / "node_modules" / "three"
+        if not (tdir / "build" / "three.module.js").is_file():
+            raise FileNotFoundError("three not installed: run npm install in " + str(ENGINE))
+        main, addons = (tdir / "build" / "three.module.js").as_uri(), (tdir / "examples" / "jsm").as_uri() + "/"
+        reel["_three"] = {"main": main, "addons": addons,
+                          "bebas_b64": base64.b64encode((DESIGN / "fonts" / "BebasNeue.ttf").read_bytes()).decode()}
+        importmap = '<script type="importmap">' + json.dumps({"imports": {"three": main, "three/addons/": addons}}) + "</script>"
     tokens = json.loads((DESIGN / "tokens.json").read_text(encoding="utf-8"))
     css = (DESIGN / "tokens.css").read_text(encoding="utf-8")
     css = re.sub(r"url\((fonts/[^)]+)\)", lambda m: f"url({(DESIGN / m.group(1)).as_uri()})", css)
@@ -59,7 +70,7 @@ def build(reel_json, out_dir):
                     for p in sorted((ENGINE / "components").glob("*.js")))
     html = (ENGINE / "reel.html").read_text(encoding="utf-8")
     subs = {
-        "__LANG__": reel.get("lang", "en"), "__NAME__": reel.get("name", "reel"),
+        "__IMPORTMAP__": importmap, "__LANG__": reel.get("lang", "en"), "__NAME__": reel.get("name", "reel"),
         "__TOKENS_CSS__": css, "__REEL__": _js(reel), "__TOKENS__": _js(tokens),
         "__RUNTIME__": (ENGINE / "runtime.js").read_text(encoding="utf-8"), "__COMPONENTS__": comps,
     }
