@@ -1,0 +1,39 @@
+name: macos-install
+
+# Manual only: macOS minutes are costly. Proves the Apple Silicon install path and the tob-reels test suite.
+on:
+  workflow_dispatch:
+
+jobs:
+  tobreels:
+    runs-on: macos-14   # Apple Silicon (arm64)
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+      - name: Install ffmpeg
+        run: brew install ffmpeg
+      - name: Show toolchain
+        run: |
+          uname -m
+          python3 --version
+          node --version
+          ffmpeg -version | head -1
+          ls "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
+      - name: Install tob-reels (venv, engine, pose model)
+        run: bash scripts/install-ml.sh tobreels
+      - name: Test suite (not slow)
+        run: |
+          set -o pipefail
+          vendor/.venvs/track/bin/python -m pytest .claude/skills/tob-reels/tests -q -m "not slow" -rs 2>&1 | tee pytest.log
+      - name: Upload pytest log
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: pytest-log
+          path: pytest.log

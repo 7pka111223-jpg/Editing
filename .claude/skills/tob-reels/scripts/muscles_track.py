@@ -19,15 +19,17 @@ import argparse
 import json
 import os
 import shutil
+import sys
 import urllib.request
 from pathlib import Path
 
 import numpy as np
 
 SK = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(SK / "engine"))
 FPS = 30
 MODEL_URL = "https://storage.googleapis.com/mediapipe-models/pose_landmarker/pose_landmarker_full/float16/latest/pose_landmarker_full.task"
-SPIKE_MODEL = Path(r"C:\Users\p001067m\video-research\mg-spikes\tracking\pose_landmarker_full.task")
+
 LM = {"shoulder": (11, 12), "elbow": (13, 14), "wrist": (15, 16), "hip": (23, 24), "knee": (25, 26)}  # (L, R)
 L_SH, R_SH, L_HIP, R_HIP, L_KN, R_KN = 11, 12, 23, 24, 25, 26
 JUMP_BONES = ((L_SH, L_HIP), (R_SH, R_HIP), (L_HIP, L_KN), (R_HIP, R_KN))
@@ -39,8 +41,7 @@ _T = json.loads((SK / "assets" / "body_templates.json").read_text(encoding="utf-
 TEMPLATES = {k: v for k, v in _T.items() if not k.startswith("_")}
 
 
-def media_root():
-    return Path(os.environ.get("TOB_MEDIA") or r"C:\Users\p001067m\video-research\tob-reels")
+from tobenv import load_reel, media_root  # noqa: E402,F401
 
 
 def track_path(work, muscle, t_in):
@@ -224,10 +225,7 @@ def pose_model():
     dst = media_root() / "models" / "pose_landmarker_full.task"
     if not dst.is_file():
         dst.parent.mkdir(parents=True, exist_ok=True)
-        if SPIKE_MODEL.is_file():
-            shutil.copyfile(SPIKE_MODEL, dst)
-        else:
-            urllib.request.urlretrieve(MODEL_URL, dst)
+        urllib.request.urlretrieve(MODEL_URL, dst)
     return dst
 
 
@@ -301,7 +299,7 @@ def main(argv=None):
     a = ap.parse_args(argv)
     if a.reel:
         rp = Path(a.reel)
-        reel = json.loads(rp.read_text(encoding="utf-8-sig"))
+        reel = load_reel(rp)
         work = media_root() / reel.get("name", rp.parent.name) / "work"
         jobs = [(work / "plate", m["in"], m["out"], m["muscle"], work) for m in reel.get("muscles") or []
                 if m.get("mode") == "body"]

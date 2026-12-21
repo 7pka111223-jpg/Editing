@@ -144,7 +144,8 @@ def _whisper_words(audio):
         import whisper
     except ImportError:
         raise RuntimeError("openai-whisper is not installed; run: "
-                           "vendor\\.venvs\\track\\Scripts\\python.exe -m pip install openai-whisper")
+                           "<track venv python> -m pip install openai-whisper "
+                           "(vendor/.venvs/track/bin/python, or vendor\\.venvs\\track\\Scripts\\python.exe on Windows)")
     model = whisper.load_model("large-v3")
     return _word_list(model.transcribe(str(audio), word_timestamps=True))
 
@@ -170,6 +171,9 @@ def main(argv=None):
     ap.add_argument("--allow-whisper", action="store_true")
     ap.add_argument("--out", required=True, help="work/captions.json")
     a = ap.parse_args(argv)
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "engine"))
+    from tobenv import expand_media
+    a.transcript, a.audio, a.out = expand_media(a.transcript), expand_media(a.audio), expand_media(a.out)
     try:
         caps = build_captions(Path(a.transcript), a.kind, Path(a.audio) if a.audio else None, a.allow_whisper)
     except NeedsInput as e:

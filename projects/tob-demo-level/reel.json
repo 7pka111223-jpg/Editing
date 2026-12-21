@@ -221,7 +221,7 @@
  },
  "coach": "Bebo",
  "source": {
-  "video": "C:\\Users\\p001067m\\video-research\\tob-reels\\tob-demo\\synthetic_20s.mp4",
+  "video": "${TOB_MEDIA}/tob-demo/synthetic_20s.mp4",
   "in": 0,
   "out": 20
  },

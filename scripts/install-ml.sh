@@ -13,6 +13,7 @@
 #                                    Optional extra, only for captions.py --allow-whisper: pip install openai-whisper
 #   scripts/install-ml.sh all
 #
+# macOS (Apple Silicon): needs Homebrew python@3.12 (PYTHON=... overrides); installs PyPI torch (MPS), no CUDA.
 # Picks the PyTorch build for the machine: CUDA wheels when `nvidia-smi` works, CPU-only wheels
 # otherwise (a fraction of the size; the default Linux wheels bundle ~3 GB of CUDA).
 # Model weights are NOT downloaded here, except for asr: each tool fetches them on first run (MMAudio into
@@ -21,9 +22,29 @@
 set -euo pipefail
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 V="$ROOT/vendor"
-[ "$#" -gt 0 ] || { sed -n '2,16p' "$0"; exit 2; }
+[ "$#" -gt 0 ] || { sed -n '2,18p' "$0"; exit 2; }
 
-if command -v nvidia-smi >/dev/null 2>&1 && nvidia-smi >/dev/null 2>&1; then GPU=1; else GPU=0; fi
+# macOS has no sha256sum; shasum -a 256 prints and checks the same format.
+command -v sha256sum >/dev/null || sha256sum() { shasum -a 256 "$@"; }
+
+DARWIN=0; [ "$(uname -s)" = Darwin ] && DARWIN=1
+if [ "$DARWIN" = 1 ]; then
+  # Apple Silicon: PyPI's macOS wheels are MPS-capable; the cpu/cu128 indexes have no macOS builds.
+  GPU=0; CPU_INDEX=""; CPU_EXTRA=""
+else
+  if command -v nvidia-smi >/dev/null 2>&1 && nvidia-smi >/dev/null 2>&1; then GPU=1; else GPU=0; fi
+  CPU_INDEX="--index-url https://download.pytorch.org/whl/cpu"; CPU_EXTRA="--extra-index-url https://download.pytorch.org/whl/cpu"
+fi
+
+# Interpreter for the venvs: $PYTHON, else python3.12 on macOS (the system python3 is 3.9), else python3. Needs >= 3.10.
+if [ -z "${PYTHON:-}" ]; then
+  if [ "$DARWIN" = 1 ] && command -v python3.12 >/dev/null 2>&1; then PYTHON=python3.12; else PYTHON=python3; fi
+fi
+need_python() {
+  "$PYTHON" -c 'import sys; sys.exit(sys.version_info < (3, 10))' 2>/dev/null && return 0
+  echo "$PYTHON is missing or older than 3.10 (SAM 2 needs 3.10+, ACE-Step 3.11-3.12). On macOS: brew install python@3.12, or set PYTHON=/path/to/python3.12" >&2
+  return 1
+}
 
 stamp_ok() { sha256sum --check --status "$1" 2>/dev/null; }
 
@@ -32,14 +53,15 @@ install_mmaudio() {
   stamp="$venv/.installed.sha256"
   [ -f "$src/pyproject.toml" ] || { echo "run scripts/bootstrap.sh first" >&2; return 1; }
   if stamp_ok "$stamp"; then echo "mmaudio: already installed"; return; fi
+  need_python || return 1
   rm -f "$stamp"
-  python3 -m venv "$venv"
+  "$PYTHON" -m venv "$venv"
   "$venv/bin/python" -m pip install -q --upgrade pip
   if [ "$GPU" = 1 ]; then
     "$venv/bin/python" -m pip install -q torch torchvision torchaudio torchcodec
   else
-    # torchcodec too: its PyPI wheel is a CUDA build that fails to load without libnvrtc.
-    "$venv/bin/python" -m pip install -q torch torchvision torchaudio torchcodec --index-url https://download.pytorch.org/whl/cpu
+    # torchcodec too: its PyPI wheel is a CUDA build that fails to load without libnvrtc (Linux/Windows; untested on macOS).
+    "$venv/bin/python" -m pip install -q torch torchvision torchaudio torchcodec $CPU_INDEX
   fi
   "$venv/bin/python" -m pip install -q -e "$src"
   sha256sum "$src/pyproject.toml" "$0" > "$stamp"
@@ -57,6 +79,12 @@ install_acestep() {
     # Upstream's own path: its lockfile pins the CUDA 12.8 wheels.
     (cd "$src" && uv sync)
     rm -rf "$venv"; ln -s "$src/.venv" "$venv"   # rm: ln into an old CPU venv dir would nest the link
+  elif [ "$DARWIN" = 1 ]; then
+    # Apple Silicon: PyPI torch (MPS-capable), no nano-vllm (CUDA-only). Upstream's MLX backend for the language
+    # model is selected at run time with ACESTEP_LM_BACKEND=mlx (unverified here; see PLAYBOOK macOS section).
+    uv venv -q --clear -p 3.12 "$venv"
+    VIRTUAL_ENV="$venv" uv pip install -q torch torchvision torchaudio
+    VIRTUAL_ENV="$venv" uv pip install -q --no-sources -e "$src"
   else
     # CPU: same torch version as upstream pins, CPU build; nano-vllm comes from the repo's own folder.
     uv venv -q --clear -p 3.12 "$venv"
@@ -76,8 +104,9 @@ install_asr() {
   local venv="$V/.venvs/asr" models="$V/models/asr" stamp cs
   stamp="$venv/.installed.sha256"; cs="$models/egy-codeswitch-turbo-ct2"
   if stamp_ok "$stamp" && [ -f "$cs/model.bin" ]; then echo "asr: already installed"; return; fi
+  need_python || return 1
   rm -f "$stamp"
-  python3 -m venv "$venv"
+  "$PYTHON" -m venv "$venv"
   "$venv/bin/python" -m pip install -q --upgrade pip
   # av<19: PyAV 19 dropped an argument faster-whisper 1.2 still passes (TypeError: metadata_errors).
   "$venv/bin/python" -m pip install -q faster-whisper "av<19" huggingface_hub
@@ -88,9 +117,9 @@ install_asr() {
   #    the converter needs torch + transformers, which go in a throwaway venv.
   if [ ! -f "$cs/model.bin" ]; then
     local conv; conv="$(mktemp -d)"
-    python3 -m venv "$conv/venv"
+    "$PYTHON" -m venv "$conv/venv"
     "$conv/venv/bin/python" -m pip install -q --upgrade pip
-    "$conv/venv/bin/python" -m pip install -q ctranslate2 transformers torch --extra-index-url https://download.pytorch.org/whl/cpu
+    "$conv/venv/bin/python" -m pip install -q ctranslate2 transformers torch $CPU_EXTRA
     mkdir -p "$models"
     # HF_HOME inside $conv: the 1.6 GB source weights are deleted with the throwaway venv.
     HF_HOME="$conv/hf" "$conv/venv/bin/ct2-transformers-converter" --model mohammedaly22/whisper-large-v3-turbo-egyptian-code-switching \
@@ -108,14 +137,15 @@ install_roto() {
   stamp="$venv/.installed.sha256"
   [ -f "$src/setup.py" ] || { echo "run scripts/bootstrap.sh first (vendor/sam2 missing)" >&2; return 1; }
   if stamp_ok "$stamp"; then echo "roto: already installed"; return; fi
+  need_python || return 1
   rm -f "$stamp"
-  python3 -m venv "$venv"
+  "$PYTHON" -m venv "$venv"
   py="$venv/bin/python"; [ -x "$py" ] || py="$venv/Scripts/python.exe"   # Git Bash on Windows
   "$py" -m pip install -q --upgrade pip
   if [ "$GPU" = 1 ]; then
     "$py" -m pip install -q torch torchvision --index-url https://download.pytorch.org/whl/cu128
   else
-    "$py" -m pip install -q torch torchvision --index-url https://download.pytorch.org/whl/cpu
+    "$py" -m pip install -q torch torchvision $CPU_INDEX
   fi
   # Meta's package from the pinned repo: the PyPI name "sam2" belongs to a third party. No CUDA extension
   # (it only fills small holes in masks; SAM 2 runs without it).
@@ -140,8 +170,9 @@ install_tobreels() {
   url="https://storage.googleapis.com/mediapipe-models/pose_landmarker/pose_landmarker_full/float16/latest/pose_landmarker_full.task"
   command -v npm >/dev/null || { echo "tobreels needs Node.js (npm)" >&2; return 1; }
   if stamp_ok "$stamp" && [ -s "$model" ] && [ -d "$eng/node_modules" ]; then echo "tobreels: already installed"; return; fi
+  need_python || return 1
   rm -f "$stamp"
-  [ -d "$venv" ] || python3 -m venv "$venv"
+  [ -d "$venv" ] || "$PYTHON" -m venv "$venv"
   py="$venv/bin/python"; [ -x "$py" ] || py="$venv/Scripts/python.exe"   # Git Bash on Windows
   "$py" -m pip install -q --upgrade pip
   "$py" -m pip install -q opencv-python mediapipe numpy pillow pytest fonttools brotli truststore jsonschema

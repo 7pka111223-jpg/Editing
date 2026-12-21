@@ -172,7 +172,7 @@ def main():
     ap.add_argument("--start", type=float, help="trim: start second")
     ap.add_argument("--duration", type=float, help="trim: length in seconds")
     ap.add_argument("--model", choices=list(MODELS), default="small")
-    ap.add_argument("--device", choices=["auto", "cuda", "cpu"], default="auto")
+    ap.add_argument("--device", choices=["auto", "cuda", "mps", "cpu"], default="auto", help="auto = cuda, then mps (Apple Silicon), then cpu")
     ap.add_argument("--feather", type=float, default=1.0, help="gaussian blur sigma on the alpha, px (0 = off)")
     ap.add_argument("--hard", action="store_true", help="binary mask instead of SAM's soft edge")
     ap.add_argument("--alpha-mov")
@@ -198,10 +198,13 @@ def main():
             ap.error(f"{p} exists; refusing to overwrite")
     objs = parse_objects(a)
 
+    if sys.platform == "darwin":
+        os.environ.setdefault("PYTORCH_ENABLE_MPS_FALLBACK", "1")   # read when torch loads: unsupported ops fall back to CPU
     import torch
     from sam2.build_sam import build_sam2_video_predictor
+    from devices import available, pick_device
 
-    dev = a.device if a.device != "auto" else ("cuda" if torch.cuda.is_available() else "cpu")
+    dev = pick_device(a.device, *available(torch))
     work = tempfile.mkdtemp(prefix="roto-")
     try:
         frames = os.path.join(work, "frames")
@@ -242,6 +245,8 @@ def main():
         del pred, st
         if dev == "cuda":
             torch.cuda.empty_cache()
+        elif dev == "mps":
+            torch.mps.empty_cache()
 
         if a.feather > 0:
             for i in range(n):

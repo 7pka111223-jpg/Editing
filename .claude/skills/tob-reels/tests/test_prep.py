@@ -12,6 +12,7 @@ SK = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(SK / "scripts"))
 sys.path.insert(0, str(SK / "engine"))
 from prep import prep  # noqa: E402
+import tobenv  # noqa: E402
 
 
 def write_reel(tmp_path, src, **extra):
@@ -72,9 +73,9 @@ def test_prep_body_muscle_gets_matte_without_cutout(tmp_path, media_root, synthe
 def test_prep_real_matte_py(tmp_path, media_root, synthetic_clip):
     """Integration: really invokes scripts/matte.py (RVM) in the roto venv on a short range. RVM may find no person
     in the synthetic disc clip, so only the files/format are asserted. May be slow on first GPU load."""
-    py = Path(__file__).resolve().parents[4] / "vendor" / ".venvs" / "roto" / "Scripts" / "python.exe"
+    py = Path(tobenv.roto_python(Path(__file__).resolve().parents[4]))
     if not py.exists():
-        pytest.skip("roto venv missing")
+        pytest.skip(f"roto venv missing ({py}); run scripts/install-ml.sh roto")
     rj = write_reel(tmp_path, synthetic_clip, duration=3.0, plate={"cutout_ranges": [[0.0, 0.2]]})
     r = prep(rj)
     assert r["cut_frames"] == list(range(6))

@@ -5,6 +5,7 @@ import { chromium } from 'playwright';
 import { spawn } from 'node:child_process';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
+import { chromePath } from './chrome.mjs';
 
 const argv = process.argv.slice(2);
 const pos = argv.filter((a, i) => !a.startsWith('--') && !(i > 0 && /^--(fps|sub|from|to|still)$/.test(argv[i - 1])));
@@ -13,7 +14,6 @@ const [html, out] = pos;
 if (!html || !out) { console.error('usage: render.mjs <reel.html> <out> [--fps 30] [--sub 1|4] [--alpha] [--from s] [--to s] [--still t]'); process.exit(2); }
 const FPS = +(opt('fps') || 30), K = Math.max(1, +(opt('sub') || 1)), ALPHA = argv.includes('--alpha');
 const STILL = opt('still');
-const CHROME = process.env.TOB_CHROME || 'C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe';
 const DLL_FAIL = [0xC0000142, 0xC0000142 - 2 ** 32];
 
 function fail(msg) { console.error('RENDER ERROR: ' + msg); process.exit(1); }
@@ -33,7 +33,7 @@ async function startFF(args) {
 }
 
 const errs = [];
-const b = await chromium.launch({ executablePath: CHROME, args: ['--force-color-profile=srgb', '--font-render-hinting=none', '--allow-file-access-from-files'] });
+const b = await chromium.launch({ executablePath: chromePath(), args: ['--force-color-profile=srgb', '--font-render-hinting=none', '--allow-file-access-from-files'] });
 const p = await b.newPage({ viewport: { width: 1080, height: 1920 }, deviceScaleFactor: 1 });
 p.on('pageerror', e => errs.push(e.message));
 p.on('console', m => { if (m.type() === 'error') errs.push('console: ' + m.text()); });

@@ -41,7 +41,8 @@ its media is not.
 - `tools/repos.tsv`: pinned upstream repos.
   - `scripts/bootstrap.sh` clones them into `vendor/` and installs the light CLIs (rea-video, yt-dlp, agent-reach) into `vendor/.venvs/`.
   - It runs at session start; `--global` also links the skills into `~/.claude/skills`.
-- `scripts/install-ml.sh mmaudio|acestep|asr|roto` installs the heavy models on demand (CUDA or CPU PyTorch).
+- `scripts/install-ml.sh mmaudio|acestep|asr|roto|tobreels` installs the heavy models on demand (CUDA, CPU or Apple-Silicon MPS PyTorch).
+- macOS (Apple Silicon, tested target Mac mini M4 24 GB; verified only by the manual `macos-install` GitHub workflow): `brew install python@3.12 node ffmpeg git`, install Google Chrome (or `npx playwright install chromium` in `.claude/skills/tob-reels/engine`), then `bash scripts/bootstrap.sh` and `bash scripts/install-ml.sh tobreels` (or `roto`, `asr`, ...). SAM 2 uses MPS, faster-whisper and MediaPipe run on CPU; raea and Tesseract use their own macOS installers. Details: PLAYBOOK §1, "macOS (Apple Silicon) setup".
 - `.claude/skills/`: agent skills copied from those repos by `scripts/sync-skills.sh`, committed so they load in every session. `pixel-style` is a house skill.
 - Wrapper scripts:
   - `scripts/matte.py`: person matting (RVM).

@@ -12,8 +12,8 @@ DESIGN = REPO / "design" / "tripleonebars"
 THREE_COMPONENTS = ("glass-card", "badge")
 
 
-def media_root():
-    return Path(os.environ.get("TOB_MEDIA") or r"C:\Users\p001067m\video-research\tob-reels")
+sys.path.insert(0, str(ENGINE))
+from tobenv import load_reel, media_root  # noqa: E402,F401  (media_root is defined once, in tobenv)
 
 
 def _js(obj):
@@ -23,7 +23,7 @@ def _js(obj):
 def build(reel_json, out_dir, graphics_only=False):
     """graphics_only (R8): mount no plate or cut-out; render with --alpha for a transparent background."""
     reel_json, out_dir = Path(reel_json), Path(out_dir)
-    reel = json.loads(reel_json.read_text(encoding="utf-8-sig"))
+    reel = load_reel(reel_json)
     reel.setdefault("fps", 30)
     reel.setdefault("size", [1080, 1920])
     reel.setdefault("layers", [])

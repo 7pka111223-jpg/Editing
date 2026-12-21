@@ -112,7 +112,8 @@ def tracked_html(tmp_path, media_root, H, camera=None, child=None, ok=True):
 
 def probe(html, t, js):
     node = ("import { chromium } from 'playwright'; import path from 'node:path'; import { pathToFileURL } from 'node:url';"
-            "const b = await chromium.launch({ executablePath: process.env.TOB_CHROME || 'C:\\\\Program Files\\\\Google\\\\Chrome\\\\Application\\\\chrome.exe', args: ['--allow-file-access-from-files'] });"
+            "import { chromePath } from './chrome.mjs';"
+            "const b = await chromium.launch({ executablePath: chromePath(), args: ['--allow-file-access-from-files'] });"
             "const p = await b.newPage({ viewport: { width: 1080, height: 1920 } });"
             "const errs = []; p.on('pageerror', e => errs.push(e.message));"
             f"await p.goto(pathToFileURL(path.resolve({json.dumps(str(html))})).href);"

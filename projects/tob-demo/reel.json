@@ -280,7 +280,7 @@
  },
  "coach": "Bebo",
  "source": {
-  "video": "C:\\Users\\p001067m\\video-research\\tob-reels\\tob-demo\\jeff_leg_ext_5-25s.mp4",
+  "video": "${TOB_MEDIA}/tob-demo/jeff_leg_ext_5-25s.mp4",
   "in": 0,
   "out": 20
  },

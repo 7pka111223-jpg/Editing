@@ -41,10 +41,11 @@ def main():
         ap.error(f"{out} exists; refusing to overwrite")
     out.parent.mkdir(parents=True, exist_ok=True)
 
+    if sys.platform == "darwin":
+        os.environ.setdefault("PYTORCH_ENABLE_MPS_FALLBACK", "1")
     import torch
-    device = a.device
-    if device == "auto":
-        device = "cuda" if torch.cuda.is_available() else "cpu"
+    from devices import available, pick_device
+    device = pick_device(a.device, *available(torch))
     if device == "cpu":
         os.environ.setdefault("ACESTEP_VAE_DECODE_CHUNK_SIZE", "32")
 

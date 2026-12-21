@@ -30,10 +30,8 @@ MIN_INLIERS = 30
 MAX_ERR = 3.0
 
 
-def media_root():
-    sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "engine"))
-    from build import media_root as mr
-    return mr()
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "engine"))
+from tobenv import load_reel, media_root  # noqa: E402,F401
 
 
 def _read_gray(p):
@@ -219,7 +217,7 @@ def track(video, frame, corners, t_in, t_out, realign=True):
 
 def track_reel(reel_json, only=None):
     rp = Path(reel_json)
-    reel = json.loads(rp.read_text(encoding="utf-8-sig"))
+    reel = load_reel(rp)
     name = reel.get("name", rp.parent.name)
     work = media_root() / name / "work"
     done = {}

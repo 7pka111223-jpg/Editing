@@ -16,7 +16,8 @@ sys.path.insert(0, str(REPO / "scripts"))
 sys.path.insert(0, str(SK / "engine"))
 sys.path.insert(0, str(SK / "scripts"))
 from roto import ff_popen  # noqa: E402
-from build import build, media_root  # noqa: E402
+from build import build  # noqa: E402
+from tobenv import load_reel, media_root  # noqa: E402
 import mix as mixmod  # noqa: E402
 import validate as validatemod  # noqa: E402
 
@@ -53,7 +54,7 @@ def _check_work(reel, root):
 
 def deliver(reel_json):
     reel_json = Path(reel_json)
-    reel = json.loads(reel_json.read_text(encoding="utf-8-sig"))
+    reel = load_reel(reel_json)
     errs = validatemod.validate(reel)
     if errs:
         raise SystemExit("deliver: reel.json is not valid, fix these first:\n" + "\n".join(f"- {e}" for e in errs))

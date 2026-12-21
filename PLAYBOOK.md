@@ -134,7 +134,7 @@ on CPU-only wheels (`scripts/install-ml.sh`).
 Laptop GPU, 8 GB** (driver 596.71), Node 24, Python 3.12, ffmpeg 9.1, Git Bash at
 `%LOCALAPPDATA%\Programs\Git\bin\bash.exe` (not on PATH: run the repo's `.sh` scripts with it). Differences
 from the cloud:
-- venvs keep executables in `Scripts\` (`vendor\.venvs\roto\Scripts\python.exe`), not `bin/`.
+- venvs keep executables in `Scripts\` (`vendor\.venvs\roto\Scripts\python.exe`), not `bin/` (macOS/Linux use `bin/`).
 - **Hugging Face is blocked by the corporate network** (Parsons app filter, HTTP 503 "Application Blocked").
   GitHub releases, `dl.fbaipublicfiles.com`, PyPI and `download.pytorch.org` work. Anything whose weights come
   only from the Hub (ACE-Step, MMAudio's CLIP, the Arabic ASR models, SAM 3, BEN2, Remotion matting models)
@@ -143,9 +143,25 @@ from the cloud:
   venvs `yt-dlp`, `agent-reach`, `roto`. Not installed: `tsrct`, `raea`, Playwright Chromium, OpenScreen.
 - **Transient launch/network failures** happen on this managed machine: a child process dying with
   `0xC0000142` (3221225794) or Python's `WinError 10013` on a download. Both cleared on a plain retry; retry
-  once before debugging. `scripts/roto.py` retries ffmpeg launches by itself.
+  once before debugging. `scripts/roto.py` retries ffmpeg launches by itself. (Windows-only: `0xC0000142` never happens on macOS.)
 - PowerShell 5 wraps anything a native tool writes to stderr as `NativeCommandError` and sets exit code 1
   when you redirect `2>&1`; judge success by the tool's own output and files, or run through `cmd /c`.
+
+**macOS (Apple Silicon) setup** (target: Mac mini M4, 24 GB, macOS 15, no NVIDIA GPU). Not tested on a Mac here:
+the manually triggered workflow `.github/workflows/macos-install.yml` (macos-14, arm64) proves the install and the
+tob-reels test suite.
+1. `brew install python@3.12 node ffmpeg git` (the system `python3` is 3.9; the scripts prefer `python3.12`, or set `PYTHON=`).
+2. Google Chrome from google.com/chrome, or `cd .claude/skills/tob-reels/engine && npx playwright install chromium`
+   (the engine uses `TOB_CHROME`, then `/Applications/Google Chrome.app`, then Playwright's Chromium, and logs which).
+3. `bash scripts/bootstrap.sh`, then on demand `bash scripts/install-ml.sh tobreels|roto|asr|acestep|mmaudio`.
+   venv executables are in `bin/`, not `Scripts\`; `sha256sum` is shimmed with `shasum -a 256`.
+4. raea and Tesseract install through their own macOS installers (§4.6, §4.15), not bootstrap.
+- What runs where on an M4: SAM 2.1 on MPS (`roto.py --device auto` picks cuda, then mps, then cpu; sets
+  `PYTORCH_ENABLE_MPS_FALLBACK=1`); RVM/rembg on CPU ONNX; faster-whisper on CPU int8; MediaPipe pose on CPU;
+  ACE-Step with PyPI torch on MPS and no nano-vllm (upstream's MLX backend: `ACESTEP_LM_BACKEND=mlx`, unverified here);
+  MMAudio untested.
+- Media defaults to `~/video-research/tob-reels` on every platform (`TOB_MEDIA` overrides). `reel.json` paths may start
+  with `${TOB_MEDIA}/` or `~`.
 
 When a tool cannot run here, the connected **ChatCut** MCP (`mcp__chatcut__*`) covers much of the same
 ground in the cloud: timeline edits, captions, `submit_music`, `submit_sound`, `isolate_voice`, stock media.
@@ -754,7 +770,7 @@ To tint only one of several people (a quiz guest, a contestant), matte that pers
 
 ### 4.21 tob-reels - TripleOneBars coach reels, Jeff Nippard Shorts style (house skill)
 - **Skill:** `.claude/skills/tob-reels` (written here, no upstream). **Venv:** `vendor/.venvs/track` (`scripts/install-ml.sh tobreels`).
-- **Run:** `S=.claude/skills/tob-reels/scripts`; `validate.py` → `captions.py` → `prep.py` → `muscles_track.py` → `storyboard.py board` → `deliver.py` → `qa.py`. Specs in `projects/<name>/reel.json`; media under `TOB_MEDIA` (default `C:\Users\p001067m\video-research\tob-reels\<name>\`), never in the repo.
+- **Run:** `S=.claude/skills/tob-reels/scripts`; `validate.py` → `captions.py` → `prep.py` → `muscles_track.py` → `storyboard.py board` → `deliver.py` → `qa.py`. Specs in `projects/<name>/reel.json`; media under `TOB_MEDIA` (default `~/video-research/tob-reels/<name>/`; `C:\Users\<you>\video-research\tob-reels\<name>\` on Windows), never in the repo.
 - **Use when:** any request to cut, caption or render a TOB coach video. **Not for:** other brands, screen demos (§3.E).
 - **Gotchas:** on-body muscles never on Farah, Rowaida, Donia or Ladies Only (figure only); text is rendered in Chromium (Pillow can't shape Arabic); levels always English; Tesseract's matte is blocked on the corporate network. Unproven on real TOB footage.
 
@@ -787,7 +803,7 @@ private monorepo, so `scripts/sync-skills.sh` copies the real ones from motion-g
 | Task | Command |
 |---|---|
 | Install / repair (also runs automatically at session start; cloud adds `--with-raea`) | `scripts/bootstrap.sh [--with-raea]` |
-| Install MMAudio / ACE-Step / Egyptian ASR / rotoscoping (on demand, picks CUDA or CPU PyTorch) | `scripts/install-ml.sh mmaudio\|acestep\|asr\|roto\|all` (Windows: run it with Git Bash, `%LOCALAPPDATA%\Programs\Git\bin\bash.exe`) |
+| Install MMAudio / ACE-Step / Egyptian ASR / rotoscoping (on demand, picks CUDA or CPU PyTorch) | `scripts/install-ml.sh mmaudio\|acestep\|asr\|roto\|tobreels\|all` (Windows: run it with Git Bash, `%LOCALAPPDATA%\Programs\Git\bin\bash.exe`; macOS: see "macOS (Apple Silicon) setup" in §1) |
 | Make the skills available in every project on this machine | `scripts/bootstrap.sh --global` |
 | Re-copy skills from `vendor/` into `.claude/skills/` | `scripts/sync-skills.sh` |
 | Move pins to upstream HEAD (all or named; `raea-cli` = raea binary) | `scripts/update-tools.sh [name ...]`, review `git diff`, commit |

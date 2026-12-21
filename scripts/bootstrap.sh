@@ -13,6 +13,13 @@
 # they need a GPU and multi-GB weights. PLAYBOOK.md gives the exact install commands for each.
 set -euo pipefail
 
+# macOS has no sha256sum; shasum -a 256 prints and checks the same format.
+command -v sha256sum >/dev/null || sha256sum() { shasum -a 256 "$@"; }
+# Interpreter for the venvs: $PYTHON, else python3.12 on macOS (the system python3 is 3.9), else python3. Needs >= 3.10.
+if [ -z "${PYTHON:-}" ]; then
+  if [ "$(uname -s)" = Darwin ] && command -v python3.12 >/dev/null 2>&1; then PYTHON=python3.12; else PYTHON=python3; fi
+fi
+
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 VENDOR="$ROOT/vendor"
 GLOBAL=0
@@ -28,6 +35,10 @@ done
 
 mkdir -p "$VENDOR"
 failed=0
+if ! "$PYTHON" -c 'import sys; sys.exit(sys.version_info < (3, 10))' 2>/dev/null; then
+  echo "[bootstrap] $PYTHON is missing or older than 3.10, the CLI installs below will likely fail. On macOS: brew install python@3.12 (or set PYTHON=...)" >&2
+  failed=1
+fi
 
 # 1. Clone or move each repo to its pinned commit (shallow fetch of exactly that commit).
 while IFS=$'\t' read -r name url commit _role; do
@@ -61,7 +72,7 @@ if [ -f "$REA_SRC/pyproject.toml" ]; then
     echo "[bootstrap] installing rea-video CLI into vendor/.venvs/rea-video"
     log="$VENDOR/.venvs/rea-video-install.log"
     mkdir -p "$VENDOR/.venvs"
-    if { python3 -m venv "$REA_VENV" \
+    if { "$PYTHON" -m venv "$REA_VENV" \
          && "$REA_VENV/bin/python" -m pip install -q --upgrade pip \
          && "$REA_VENV/bin/python" -m pip install -q -e "$REA_SRC"; } >"$log" 2>&1; then
       sha256sum "$REA_SRC/pyproject.toml" "$ROOT/tools/repos.tsv" > "$stamp"
@@ -83,7 +94,7 @@ if [ -f "$YTDLP_SRC/pyproject.toml" ]; then
     echo "[bootstrap] installing yt-dlp CLI into vendor/.venvs/yt-dlp"
     log="$VENDOR/.venvs/yt-dlp-install.log"
     mkdir -p "$VENDOR/.venvs"
-    if { python3 -m venv "$YTDLP_VENV" \
+    if { "$PYTHON" -m venv "$YTDLP_VENV" \
          && "$YTDLP_VENV/bin/python" -m pip install -q --upgrade pip \
          && "$YTDLP_VENV/bin/python" -m pip install -q -e "$YTDLP_SRC[default]"; } >"$log" 2>&1; then
       sha256sum "$YTDLP_SRC/pyproject.toml" "$ROOT/tools/repos.tsv" > "$stamp"
@@ -105,7 +116,7 @@ if [ -f "$AR_SRC/pyproject.toml" ]; then
     echo "[bootstrap] installing Agent-Reach CLI into vendor/.venvs/agent-reach"
     log="$VENDOR/.venvs/agent-reach-install.log"
     mkdir -p "$VENDOR/.venvs"
-    if { python3 -m venv "$AR_VENV" \
+    if { "$PYTHON" -m venv "$AR_VENV" \
          && "$AR_VENV/bin/python" -m pip install -q --upgrade pip \
          && "$AR_VENV/bin/python" -m pip install -q -e "$AR_SRC"; } >"$log" 2>&1; then
       sha256sum "$AR_SRC/pyproject.toml" "$ROOT/tools/repos.tsv" > "$stamp"

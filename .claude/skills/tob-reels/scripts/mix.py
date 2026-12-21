@@ -20,7 +20,7 @@ REPO = SK.parents[2]
 sys.path.insert(0, str(REPO / "scripts"))
 sys.path.insert(0, str(SK / "engine"))
 from roto import ff_popen  # noqa: E402
-from build import media_root  # noqa: E402
+from tobenv import load_reel, media_root  # noqa: E402
 
 SR = 48000
 TARGET_LUFS = -14.0
@@ -131,7 +131,7 @@ def _sfx_bus(cues, dur, tmp, sfx_dir, by_role):
 
 def mix(reel_json, manifest=None):
     reel_json = Path(reel_json)
-    reel = json.loads(reel_json.read_text(encoding="utf-8-sig"))
+    reel = load_reel(reel_json)
     name = reel["name"]
     s = reel["source"]
     t_in = s.get("in", 0)

@@ -6,7 +6,7 @@ Writes under TOB_MEDIA/<name>/work/ (0-based frame numbers, frame i = reel time 
   matte/%05d.png   greyscale alpha for cutout_ranges + every muscles[] beat with mode "body"
 Mattes come from scripts/matte.py (RVM) or, when plate.matte == "sam", scripts/roto.py (plate.sam_args
 holds its prompts). `matte_fn(PIL RGB image) -> PIL "L" alpha` replaces both (tests, custom mattes).
-Interpreter for the matte tools: env TOB_ROTO_PY, default vendor/.venvs/roto/Scripts/python.exe.
+Interpreter for the matte tools: env TOB_ROTO_PY, default vendor/.venvs/roto/bin/python (Windows: Scripts/python.exe).
 """
 import json
 import os
@@ -23,7 +23,7 @@ REPO = SK.parents[2]
 sys.path.insert(0, str(REPO / "scripts"))
 sys.path.insert(0, str(SK / "engine"))
 from roto import ff_run  # noqa: E402  (retries ffmpeg on 0xC0000142)
-from build import media_root  # noqa: E402
+from tobenv import load_reel, media_root, roto_python  # noqa: E402
 
 FPS = 30
 HDR_TRC = ("smpte2084", "arib-std-b67")
@@ -96,7 +96,7 @@ def _extract_plate(src, reel, work, n):
 
 
 def _roto_py():
-    return os.environ.get("TOB_ROTO_PY") or str(REPO / "vendor" / ".venvs" / "roto" / "Scripts" / "python.exe")
+    return roto_python(REPO)
 
 
 def _tool_run(plate_cfg, work, a, b, tmp):
@@ -121,7 +121,7 @@ def _tool_run(plate_cfg, work, a, b, tmp):
 
 def prep(reel_json, matte_fn=None):
     reel_json = Path(reel_json)
-    reel = json.loads(reel_json.read_text(encoding="utf-8-sig"))
+    reel = load_reel(reel_json)
     src = _source(reel, reel_json)
     s = reel["source"]
     dur = reel.get("duration") or ((s["out"] - s.get("in", 0)) if "out" in s else probe(src)["duration"] - s.get("in", 0))
