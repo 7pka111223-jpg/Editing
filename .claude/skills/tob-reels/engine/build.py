@@ -96,6 +96,12 @@ def build(reel_json, out_dir):
     cap = root / "work" / "captions.json"
     if cap.is_file():
         reel["_captions"] = json.loads(cap.read_text(encoding="utf-8-sig"))
+    for l in reel["layers"]:
+        if l.get("component") == "tracked":
+            tid = (l.get("props") or {}).get("track")
+            tp = root / "work" / "tracks" / f"{tid}.json"
+            if tid and tp.is_file():
+                reel.setdefault("_tracks", {})[tid] = json.loads(tp.read_text(encoding="utf-8-sig"))
     importmap = ""
     if any(l.get("component") in THREE_COMPONENTS for l in reel["layers"]):
         tdir = ENGINE / "node_modules" / "three"
