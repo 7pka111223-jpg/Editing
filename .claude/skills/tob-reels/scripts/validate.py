@@ -7,7 +7,11 @@ from pathlib import Path
 SK = Path(__file__).resolve().parents[1]
 SCHEMA = json.loads((SK / "schema" / "reel.schema.json").read_text(encoding="utf-8"))
 COACHES = {c["name"]: c for c in json.loads((SK / "assets" / "coaches.json").read_text(encoding="utf-8"))}
-MUSCLE_IDS = {m["id"] for m in json.loads((SK / "assets" / "muscles.json").read_text(encoding="utf-8"))}
+_MUSCLES = json.loads((SK / "assets" / "muscles.json").read_text(encoding="utf-8"))
+MUSCLE_IDS = {m["id"] for m in _MUSCLES}
+MUSCLE_BODY = {m["id"]: m.get("body_template") for m in _MUSCLES}
+BODY_TEMPLATES = {k for k in json.loads((SK / "assets" / "body_templates.json").read_text(encoding="utf-8"))
+                  if not k.startswith("_")}
 LEVELS = ("WARRIORS", "SPARTANS", "LEGENDS")
 LEVEL_RE = re.compile(r"warrior|spartan|legend", re.I)
 HANDLE = "@tripleonebars"
@@ -57,6 +61,12 @@ def validate(reel):
         if isinstance(m, dict) and m.get("mode") == "body" and (female or ladies):
             why = "format ladies-only-promo" if ladies else f"coach {coach}"
             errs.append(f"On-body muscle '{m.get('muscle')}' at {m.get('in')}s is not allowed for {why}: use the anatomy figure (mode 'figure') instead.")
+
+    for m in reel.get("muscles") or []:
+        if isinstance(m, dict) and m.get("mode") == "body" and m.get("muscle") in MUSCLE_IDS \
+                and MUSCLE_BODY.get(m["muscle"]) not in BODY_TEMPLATES:
+            errs.append(f"Muscle '{m['muscle']}' at {m.get('in')}s has no on-body template: use mode 'figure' "
+                        f"(on-body templates: {', '.join(sorted(BODY_TEMPLATES))}).")
 
     def check_muscle(mid, where):
         if isinstance(mid, str) and mid not in MUSCLE_IDS:

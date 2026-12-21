@@ -36,7 +36,34 @@ def build(reel_json, out_dir):
                       else {"type": "tint", "color": "red"})
                 reel.setdefault("effects", []).append({**fx, "in": at, "out": l["out"]})
     muscles = json.loads((ENGINE.parent / "assets" / "muscles.json").read_text(encoding="utf-8"))
-    for i, m in enumerate(x for x in reel.get("muscles") or [] if x.get("mode") == "figure"):
+    root = media_root() / reel.get("name", reel_json.parent.name)
+    beats, fallbacks, bodies = [], [], []
+    for bi, m in enumerate(reel.get("muscles") or []):
+        if m.get("mode") != "body":
+            beats.append(m)
+            continue
+        # R6: on-body beats need a track with ok_ratio >= 0.9, else they render as the anatomy figure
+        tp = root / "work" / "muscles" / f"{m['muscle']}_{m['in']:g}.json"   # same name as scripts/muscles_track.py
+        reason = None
+        if not tp.is_file():
+            reason = f"no track file ({tp.name}): run scripts/muscles_track.py"
+        else:
+            tr = json.loads(tp.read_text(encoding="utf-8-sig"))
+            if tr.get("ok_ratio", 0) < 0.9:
+                reason = tr.get("reason") or f"ok_ratio {tr.get('ok_ratio')} < 0.9"
+        if reason:
+            fallbacks.append({"beat": bi, "muscle": m["muscle"], "in": m["in"], "out": m["out"],
+                              "reason": reason})
+            beats.append({**m, "mode": "figure"})
+        else:
+            bodies.append({"muscle": m["muscle"], "in": m["in"], "out": m["out"], "side": m.get("side", "both"),
+                           "frames": tr["frames"]})
+    if reel.get("muscles"):
+        (root / "work").mkdir(parents=True, exist_ok=True)
+        (root / "work" / "fallbacks.json").write_text(json.dumps(fallbacks, indent=1), encoding="utf-8")
+    if bodies:
+        reel["_body_muscles"] = bodies
+    for i, m in enumerate(x for x in beats if x.get("mode") == "figure"):
         # figure beats (also the on-body fallback) become ordinary anatomy layers
         info = next((u for u in muscles if u["id"] == m["muscle"]), None)
         if info is None:
@@ -51,7 +78,6 @@ def build(reel_json, out_dir):
     if any(l.get("component") == "anatomy" for l in reel["layers"]):
         reel["_muscles"] = muscles
         reel["_anatomy"] = {v: (ENGINE.parent / "assets" / "anatomy" / f"{v}.svg").read_text(encoding="utf-8") for v in ("front", "back")}
-    root = media_root() / reel.get("name", reel_json.parent.name)
     if reel.get("plate") is not None or reel.get("source") is not None:
         work = root / "work"
 
