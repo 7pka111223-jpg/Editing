@@ -65,3 +65,11 @@ def test_render_fails_on_component_throw(tmp_path, media_root):
                 layers=[{"id": "x", "component": "nope", "depth": "front", "in": 0, "out": 1, "props": {}}])
     r = render(html, tmp_path / "o.png", "--still", "0.2")
     assert r.returncode != 0
+
+
+def test_render_frame_count_sub4(tmp_path, media_root):
+    html = make(tmp_path, duration=1.0)
+    out = tmp_path / "o.mp4"
+    r = render(html, out, "--sub", "4")
+    assert r.returncode == 0, r.stderr + r.stdout
+    assert probe(out, "nb_read_frames") == "30"

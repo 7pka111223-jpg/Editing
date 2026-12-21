@@ -80,4 +80,9 @@ const code = await closed;
 await b.close();
 if (code !== 0) fail('ffmpeg exit code ' + code);
 if (written !== N) fail(`frame count ${written} != ${N}`);
+const pr = await new Promise(res => {
+  const q = spawn('ffprobe', ['-v', 'error', '-count_frames', '-select_streams', 'v:0', '-show_entries', 'stream=nb_read_frames', '-of', 'csv=p=0', out]);
+  let s = ''; q.stdout.on('data', d => s += d); q.on('close', () => res(s.trim())); q.on('error', () => res(''));
+});
+if (+pr !== N) fail(`output has ${pr || 'unknown'} frames, expected ${N}`);
 console.log('rendered', out, written, 'frames');
