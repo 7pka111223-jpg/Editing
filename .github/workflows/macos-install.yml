@@ -27,6 +27,32 @@ jobs:
           ls "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
       - name: Install tob-reels (venv, engine, pose model)
         run: bash scripts/install-ml.sh tobreels
+      - name: Second run must hit the stamp (sha256sum shim, --check --status)
+        run: |
+          out="$(/bin/bash scripts/install-ml.sh tobreels 2>&1)"   # /bin/bash is 3.2 on macOS
+          echo "$out"
+          echo "$out" | grep -q "tobreels: already installed"
+      - name: sha256sum shim and bash 3.2 syntax
+        run: |
+          /bin/bash --version | head -1
+          /bin/bash -n scripts/bootstrap.sh
+          /bin/bash -n scripts/install-ml.sh
+          for f in scripts/bootstrap.sh scripts/install-ml.sh; do
+            sed -n '/^command -v sha256sum/,/^}/p' "$f" > shim.sh
+            /bin/bash -c '
+              set -euo pipefail
+              ! command -v sha256sum >/dev/null || { echo "real sha256sum present, shim not exercised"; exit 1; }
+              . ./shim.sh
+              d="$(mktemp -d)"; echo hello > "$d/f"
+              sha256sum "$d/f" > "$d/f.sha256"
+              grep -Eq "^[0-9a-f]{64}  " "$d/f.sha256"
+              sha256sum --check --status "$d/f.sha256"
+              sha256sum -c "$d/f.sha256" >/dev/null
+              echo tampered >> "$d/f"
+              if sha256sum --check --status "$d/f.sha256"; then echo "tampered file accepted"; exit 1; fi
+              echo "shim ok"
+            '
+          done
       - name: Test suite (not slow)
         run: |
           set -o pipefail

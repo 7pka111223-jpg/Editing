@@ -14,7 +14,9 @@
 set -euo pipefail
 
 # macOS has no sha256sum; shasum -a 256 prints and checks the same format.
-command -v sha256sum >/dev/null || sha256sum() { shasum -a 256 "$@"; }
+command -v sha256sum >/dev/null || sha256sum() {
+  if [ "${1:-}" = --check ] && [ "${2:-}" = --status ]; then shift 2; shasum -a 256 -c -s "$@"; else shasum -a 256 "$@"; fi
+}
 # Interpreter for the venvs: $PYTHON, else python3.12 on macOS (the system python3 is 3.9), else python3. Needs >= 3.10.
 if [ -z "${PYTHON:-}" ]; then
   if [ "$(uname -s)" = Darwin ] && command -v python3.12 >/dev/null 2>&1; then PYTHON=python3.12; else PYTHON=python3; fi

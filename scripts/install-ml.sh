@@ -25,7 +25,9 @@ V="$ROOT/vendor"
 [ "$#" -gt 0 ] || { sed -n '2,18p' "$0"; exit 2; }
 
 # macOS has no sha256sum; shasum -a 256 prints and checks the same format.
-command -v sha256sum >/dev/null || sha256sum() { shasum -a 256 "$@"; }
+command -v sha256sum >/dev/null || sha256sum() {
+  if [ "${1:-}" = --check ] && [ "${2:-}" = --status ]; then shift 2; shasum -a 256 -c -s "$@"; else shasum -a 256 "$@"; fi
+}
 
 DARWIN=0; [ "$(uname -s)" = Darwin ] && DARWIN=1
 if [ "$DARWIN" = 1 ]; then
