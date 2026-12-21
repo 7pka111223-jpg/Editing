@@ -40,6 +40,9 @@ def build(reel_json, out_dir):
             "cut_frames": frames("cut"),
             "matte_frames": frames("matte"),
         }
+    cap = root / "work" / "captions.json"
+    if cap.is_file():
+        reel["_captions"] = json.loads(cap.read_text(encoding="utf-8-sig"))
     tokens = json.loads((DESIGN / "tokens.json").read_text(encoding="utf-8"))
     css = (DESIGN / "tokens.css").read_text(encoding="utf-8")
     css = re.sub(r"url\((fonts/[^)]+)\)", lambda m: f"url({(DESIGN / m.group(1)).as_uri()})", css)
