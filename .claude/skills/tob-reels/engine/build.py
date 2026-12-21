@@ -20,7 +20,8 @@ def _js(obj):
     return json.dumps(obj, ensure_ascii=False).replace("</", "<\\/").replace("\u2028", "\\u2028").replace("\u2029", "\\u2029")
 
 
-def build(reel_json, out_dir):
+def build(reel_json, out_dir, graphics_only=False):
+    """graphics_only (R8): mount no plate or cut-out; render with --alpha for a transparent background."""
     reel_json, out_dir = Path(reel_json), Path(out_dir)
     reel = json.loads(reel_json.read_text(encoding="utf-8-sig"))
     reel.setdefault("fps", 30)
@@ -78,7 +79,7 @@ def build(reel_json, out_dir):
     if any(l.get("component") == "anatomy" for l in reel["layers"]):
         reel["_muscles"] = muscles
         reel["_anatomy"] = {v: (ENGINE.parent / "assets" / "anatomy" / f"{v}.svg").read_text(encoding="utf-8") for v in ("front", "back")}
-    if reel.get("plate") is not None or reel.get("source") is not None:
+    if not graphics_only and (reel.get("plate") is not None or reel.get("source") is not None):
         work = root / "work"
 
         def frames(sub):
