@@ -1,0 +1,3 @@
+{"name":"tob-reels-engine","private":true,"version":"1.0.0","type":"module",
+ "scripts":{"render":"node render.mjs"},
+ "dependencies":{"playwright":"^1.49.0","three":"^0.170.0"}}

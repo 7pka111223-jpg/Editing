@@ -1,0 +1,55 @@
+"""build(reel_json, out_dir) -> out_dir/reel.html: reel inlined, fonts as file URLs, plate/cut-out paths under TOB_MEDIA."""
+import json
+import os
+import re
+import sys
+from pathlib import Path
+
+ENGINE = Path(__file__).resolve().parent
+REPO = ENGINE.parents[3]
+DESIGN = REPO / "design" / "tripleonebars"
+
+
+def media_root():
+    return Path(os.environ.get("TOB_MEDIA") or r"C:\Users\p001067m\video-research\tob-reels")
+
+
+def _js(obj):
+    return json.dumps(obj, ensure_ascii=False).replace("</", "<\\/").replace("\u2028", "\\u2028").replace("\u2029", "\\u2029")
+
+
+def build(reel_json, out_dir):
+    reel_json, out_dir = Path(reel_json), Path(out_dir)
+    reel = json.loads(reel_json.read_text(encoding="utf-8-sig"))
+    reel.setdefault("fps", 30)
+    reel.setdefault("size", [1080, 1920])
+    reel.setdefault("layers", [])
+    root = media_root() / reel.get("name", reel_json.parent.name)
+    if reel.get("plate") is not None:
+        reel["_media"] = {
+            "root": root.as_uri(),
+            "plate": (root / "work" / "plate").as_uri(),
+            "cutout": (root / "work" / "cutout").as_uri(),
+        }
+    tokens = json.loads((DESIGN / "tokens.json").read_text(encoding="utf-8"))
+    css = (DESIGN / "tokens.css").read_text(encoding="utf-8")
+    css = re.sub(r"url\((fonts/[^)]+)\)", lambda m: f"url({(DESIGN / m.group(1)).as_uri()})", css)
+    comps = "".join(f"<script>\n{p.read_text(encoding='utf-8')}\n</script>\n"
+                    for p in sorted((ENGINE / "components").glob("*.js")))
+    html = (ENGINE / "reel.html").read_text(encoding="utf-8")
+    subs = {
+        "__LANG__": reel.get("lang", "en"), "__NAME__": reel.get("name", "reel"),
+        "__TOKENS_CSS__": css, "__REEL__": _js(reel), "__TOKENS__": _js(tokens),
+        "__RUNTIME__": (ENGINE / "runtime.js").read_text(encoding="utf-8"), "__COMPONENTS__": comps,
+    }
+    html = re.sub("|".join(map(re.escape, subs)), lambda m: subs[m.group(0)], html)
+    out_dir.mkdir(parents=True, exist_ok=True)
+    out = out_dir / "reel.html"
+    out.write_text(html, encoding="utf-8")
+    return out
+
+
+if __name__ == "__main__":
+    if len(sys.argv) != 3:
+        sys.exit("usage: build.py projects/<name>/reel.json <out_dir>")
+    print(build(Path(sys.argv[1]), Path(sys.argv[2])))

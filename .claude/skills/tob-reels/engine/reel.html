@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="__LANG__"><head><meta charset="utf-8"><title>__NAME__</title>
+<style>
+__TOKENS_CSS__
+html,body{margin:0;padding:0;background:#0A0A0A;overflow:hidden}
+#stage{position:relative;overflow:hidden;background:#0A0A0A;width:1080px;height:1920px}
+html.alpha,html.alpha body,html.alpha #stage{background:transparent}
+</style></head>
+<body><div id="stage"></div>
+<script>window.REEL_DATA=__REEL__;window.TOKEN_DATA=__TOKENS__;</script>
+<script>
+__RUNTIME__
+</script>
+__COMPONENTS__
+<script>
+TOB.init(window.REEL_DATA, window.TOKEN_DATA);
+if(location.search.indexOf('alpha')>=0)document.documentElement.classList.add('alpha');
+seek(0);
+</script>
+</body></html>
