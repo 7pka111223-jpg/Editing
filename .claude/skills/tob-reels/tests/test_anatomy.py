@@ -83,14 +83,38 @@ def test_chest_lit_not_lats_box(tmp_path, media_root):
     assert count(m, box("front", "quads")) == 0
 
 
+TOL = 18
+
+
 def test_palette_and_assist(tmp_path, media_root):
     out = fig(tmp_path, {"muscle": "lats", "assist": ["rear-delts", "biceps"], "view": "back", "label_lang": "both"})
-    # the red glow tints neighbouring 1.5 px chalk outlines (a 3-way anti-aliased blend); tolerance covers that only\n    assert_tob_palette(out, tolerance=60)
+    # Inside the glow halo, antialiased chalk outlines blend three token colours (red glow over chalk over graphite),
+    # which no two-colour token line covers (measured max distance 57.6). Mask the halo (lats box + 40 px) and
+    # hold everything else - body, assist, label card - to the default palette tolerance.
+    im = Image.open(out).convert('RGB')
+    x0, y0, x1, y1 = box('back', 'lats')
+    im.paste((10, 10, 10), (x0 - 40, y0 - 40, x1 + 40, y1 + 40))
+    im.save(tmp_path / 'masked.png')
+    assert_tob_palette(tmp_path / 'masked.png', tolerance=TOL)
+
+
+def test_assist_is_chalk_at_035(tmp_path, media_root):
+    out = fig(tmp_path, {"muscle": "lats", "assist": ["rear-delts"], "view": "back", "label_lang": "en"})
+    px = np.asarray(Image.open(out).convert("RGB")).astype(int)[476, 159]
+    assert np.abs(px - round(0.35 * 244 + 0.65 * 38)).max() <= 8, px.tolist()
 
 
 def test_side_delts_front(tmp_path, media_root):
     m = red_mask(fig(tmp_path, {"muscle": "side-delts", "view": "front", "label_lang": "ar"}))
     assert count(m, box("front", "side-delts")) > 150
+
+
+def test_turn_arriving_view(tmp_path, media_root):
+    p = {"muscle": "lats", "view": "front", "turn_at": 1.0, "label_lang": "en"}
+    m = red_mask(fig(tmp_path, p, t=1.35))
+    assert count(m, box("back", "lats")) > 400, "back view with lats lit must be showing 0.35 s after turn_at"
+    (tmp_path / "x").mkdir()
+    assert count(red_mask(fig(tmp_path / "x", p, t=1.0)), box("back", "lats")) == 0  # squeeze midpoint: flat
 
 
 def test_turn_at(tmp_path, media_root):

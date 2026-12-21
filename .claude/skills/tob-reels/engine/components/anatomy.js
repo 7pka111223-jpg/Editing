@@ -26,12 +26,12 @@
       svg.style.cssText = 'display:block;overflow:visible';
       svg.querySelectorAll('path').forEach(e => e.setAttribute('vector-effect', 'non-scaling-stroke'));
       const lit = (id, fill, op) => { const e = svg.querySelector('#m-' + id); if (e) { e.setAttribute('fill', fill); e.setAttribute('fill-opacity', op); } return e; };
-      // order: base shapes, target glow, assists, target. Assist = chalk at 0.35 pre-blended onto graphite (#6E6E6E, opaque), so the red glow never mixes with a translucent layer and stays on-palette
+      // order: base shapes, target glow, assists (chalk at 0.35), target
       const g = svg.querySelector('g');
       const t = lit(p.muscle, '#E10600', 1);
       if (t) t.setAttribute('stroke', '#E10600');
       if (t) { const gl = t.cloneNode(); gl.removeAttribute('id'); gl.style.filter = ctx.glow('red', 10); g.appendChild(gl); }
-      assist.forEach(a => { const e = lit(a, '#6E6E6E', 1); if (e) g.appendChild(e); });
+      assist.forEach(a => { const e = lit(a, '#F4F4F4', 0.35); if (e) g.appendChild(e); });
       if (t) g.appendChild(t);
       views[v] = box;
     };
