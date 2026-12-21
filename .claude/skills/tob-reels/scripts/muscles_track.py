@@ -147,6 +147,12 @@ def muscle_polys(L, muscle):
 
 
 # ---------- guard ----------
+def _nose_between_ears(L, tol=0.15):
+    x0, x1 = sorted((L[7][0], L[8][0]))
+    m = tol * body_scale(L)
+    return x0 - m <= L[0][0] <= x1 + m
+
+
 def guard(P, tpl):
     """P: (n,33,2) raw (gap-filled) landmarks, NaN = no pose. Returns (ok[n] bool, reasons[n] str|None)."""
     n = len(P)
@@ -182,6 +188,8 @@ def guard(P, tpl):
         for t in np.nonzero(have)[0]:
             if tpl.get("upright") and (P[t, L_SH, 1] + P[t, R_SH, 1]) / 2 > (P[t, L_HIP, 1] + P[t, R_HIP, 1]) / 2:
                 flag(t, "inverted torso (shoulders below hips)")
+            if abs(dx[t]) / body_scale(P[t]) > 0.6 and not _nose_between_ears(P[t]):
+                flag(t, "mirrored skeleton (back view: nose outside the ears)")
             mf = tpl.get("min_facing")
             if mf is not None and dx[t] / body_scale(P[t]) < mf:
                 flag(t, "side or back view for a front-facing muscle")

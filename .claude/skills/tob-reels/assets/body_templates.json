@@ -1,5 +1,5 @@
 {
-  "_doc": "Landmark-relative muscle regions for on-body tracking. Keys are the body_template names in assets/muscles.json; muscles whose template is missing here can only be mode 'figure'. Each region is generated per side (L = person's left). kinds: torso (u: 0 midline -> 1 shoulder/hip edge, v: 0 shoulders -> 1 hips), limb (belly polygon between two landmarks, half_width in body-scale units, profile = sin(pi*(p0+p1*s))^pow*(a+b*s)), ellipse (centre = from + c_along*(to-from) + c_in*(shoulder mid - from)). upright: torso must not be inverted. min_facing: lowest allowed (Lsh.x-Rsh.x)/body-scale (null = any), a cheap side/back guard.",
+  "_doc": "Landmark-relative muscle regions for on-body tracking. Keys are the body_template names in assets/muscles.json; muscles whose template is missing here can only be mode 'figure'. Each region is generated per side (L = person's left). kinds: torso (u: 0 midline -> 1 shoulder/hip edge, v: 0 shoulders -> 1 hips), limb (belly polygon between two landmarks, half_width in body-scale units, profile = sin(pi*(p0+p1*s))^pow*(a+b*s)), ellipse (centre = from + c_along*(to-from) + c_in*(shoulder mid - from)). upright: torso must not be inverted. min_facing: lowest allowed (Lsh.x-Rsh.x)/body-scale (null = any), a cheap side/back guard. Every template has a numeric min_facing (lats included: on-body lats are drawn from front/three-quarter views only; back views go to the figure). All templates also get the face-cue guard: on a wide torso the nose must sit between the ears (a mirrored back-view skeleton fails it).",
   "quads": {
     "upright": true, "min_facing": -0.25,
     "regions": [{"kind": "limb", "from": "hip", "to": "knee", "t": [0.06, 0.95], "half_width": 0.21,
@@ -20,7 +20,7 @@
     "regions": [{"kind": "torso", "uv": [[0.06, 0.06], [0.55, 0.02], [0.85, 0.08], [0.93, 0.17], [0.80, 0.30], [0.55, 0.37], [0.25, 0.38], [0.06, 0.33]]}]
   },
   "lats": {
-    "upright": true, "min_facing": null,
+    "upright": true, "min_facing": 0.12,
     "regions": [{"kind": "torso", "uv": [[0.86, 0.17], [0.97, 0.25], [0.95, 0.45], [0.86, 0.62], [0.78, 0.66], [0.74, 0.48], [0.78, 0.30]]}]
   }
 }

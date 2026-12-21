@@ -160,3 +160,33 @@ def test_missing_track_falls_back(tmp_path, media_root, synthetic_clip):
     fb = json.loads((media_root / "t" / "work" / "fallbacks.json").read_text(encoding="utf-8"))
     assert len(fb) == 1 and "no track file" in fb[0]["reason"]
     assert '"side":"right"' in html.read_text(encoding="utf-8").replace(" ", "")
+
+
+def test_guard_mirrored_back_view_lats():
+    """Steadily mirrored skeleton: shoulder sign never changes, torso upright, bones steady -> only the facing cues catch it."""
+    P = pose(40)
+    P[:, 0, 0] = 720                     # nose far outside the ears: back-facing hallucination
+    ok, reasons = mt.guard(P, mt.TEMPLATES["lats"])
+    assert not ok.any() and "mirrored" in reasons[0]
+    out = mt.build_track(P, "lats")
+    assert out["ok_ratio"] < 0.9 and out["reason"]
+
+
+def test_guard_lats_back_facing_shoulders():
+    P = pose(40)
+    P[:, [L_SH, R_SH]] = P[:, [R_SH, L_SH]]          # steady back view with real (un-mirrored) shoulder order
+    P[:, [L_HIP, R_HIP]] = P[:, [R_HIP, L_HIP]]
+    out = mt.build_track(P, "lats")
+    assert out["ok_ratio"] < 0.9
+
+
+def test_min_facing_chest_side_view():
+    P = pose(20)
+    P[:, L_SH, 0], P[:, R_SH, 0] = 505, 495          # narrow shoulders: side-on
+    ok, reasons = mt.guard(P, mt.TEMPLATES["chest"])
+    assert not ok.any() and "side or back" in reasons[0]
+    assert mt.guard(pose(20), mt.TEMPLATES["chest"])[0].all()
+
+
+def test_no_template_without_numeric_min_facing():
+    assert all(isinstance(t["min_facing"], (int, float)) for t in mt.TEMPLATES.values())
