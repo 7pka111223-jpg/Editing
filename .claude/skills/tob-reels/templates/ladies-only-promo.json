@@ -1,0 +1,220 @@
+{
+ "name": "ladies-only-promo-template",
+ "format": "ladies-only-promo",
+ "lang": "ar",
+ "fps": 30,
+ "size": [
+  1080,
+  1920
+ ],
+ "duration": 24,
+ "layers": [
+  {
+   "id": "hook-title",
+   "component": "title",
+   "depth": "behind",
+   "in": 0,
+   "out": 2.5,
+   "props": {
+    "text": "LADIES\nONLY"
+   }
+  },
+  {
+   "id": "coach-card",
+   "component": "name-card",
+   "depth": "front",
+   "in": 3,
+   "out": 6,
+   "props": {
+    "name": "COACH",
+    "role": "TOB COACH"
+   }
+  },
+  {
+   "id": "muscle-fig",
+   "component": "anatomy",
+   "depth": "front",
+   "in": 7,
+   "out": 13,
+   "props": {
+    "muscle": "glutes",
+    "view": "back",
+    "side": "right"
+   }
+  },
+  {
+   "id": "cta",
+   "component": "offer-cta",
+   "depth": "front",
+   "in": 16,
+   "out": 24,
+   "props": {
+    "headline": "BOOK YOUR SPOT",
+    "keyword": "LADIES"
+   }
+  }
+ ],
+ "plate": {
+  "cutout_ranges": [
+   [
+    0,
+    2.5
+   ]
+  ]
+ },
+ "muscles": [
+  {
+   "mode": "figure",
+   "muscle": "glutes",
+   "view": "back",
+   "side": "right",
+   "in": 7,
+   "out": 13
+  }
+ ],
+ "cta": {
+  "handle": "@tripleonebars"
+ },
+ "sfx": [
+  {
+   "t": 0,
+   "role": "impact"
+  },
+  {
+   "t": 3,
+   "role": "pop"
+  },
+  {
+   "t": 7,
+   "role": "pop"
+  },
+  {
+   "t": 16,
+   "role": "pop"
+  }
+ ],
+ "beats": [
+  {
+   "t": 0,
+   "label": "Hook: Ladies Only",
+   "say": "Open by calling the women it is for.",
+   "caption": "LADIES ONLY CLASS",
+   "components": [
+    "hook-title"
+   ],
+   "hook": true,
+   "camera": "locked",
+   "framing": "left",
+   "cutout": true,
+   "osmo": false,
+   "sfx": [
+    "impact"
+   ],
+   "hook_pattern": {
+    "visual": "title behind the coach, coach mid-gesture",
+    "text": "LADIES ONLY",
+    "sound": "impact on frame 0"
+   }
+  },
+  {
+   "t": 3,
+   "label": "Who",
+   "say": "Name the coach.",
+   "caption": "WITH COACH",
+   "components": [
+    "coach-card"
+   ],
+   "hook": false,
+   "camera": "locked",
+   "framing": "left",
+   "cutout": false,
+   "osmo": false,
+   "sfx": [
+    "pop"
+   ]
+  },
+  {
+   "t": 7,
+   "label": "What you train",
+   "say": "Say what the class trains (anatomy figure only, never on-body).",
+   "caption": "WHAT YOU TRAIN",
+   "components": [
+    "muscle-fig"
+   ],
+   "hook": false,
+   "camera": "locked",
+   "framing": "left",
+   "cutout": false,
+   "osmo": false,
+   "sfx": [
+    "pop"
+   ],
+   "muscle": "glutes"
+  },
+  {
+   "t": 12,
+   "label": "When and where",
+   "say": "Day, time, branch.",
+   "caption": "DAY, TIME, BRANCH",
+   "components": [],
+   "hook": false,
+   "camera": "locked",
+   "framing": "left",
+   "cutout": false,
+   "osmo": false,
+   "sfx": []
+  },
+  {
+   "t": 16,
+   "label": "CTA",
+   "say": "DM LADIES.",
+   "caption": "DM LADIES",
+   "components": [
+    "cta"
+   ],
+   "hook": false,
+   "camera": "locked",
+   "framing": "left",
+   "cutout": false,
+   "osmo": false,
+   "sfx": [
+    "pop"
+   ]
+  }
+ ],
+ "intake": [
+  {
+   "key": "footage",
+   "ask": "Which video file(s) from the shoot should I edit (path), and which take?"
+  },
+  {
+   "key": "transcript",
+   "ask": "Which transcript file (SRT/VTT/text) should I use? Or should I run Whisper large-v3?"
+  },
+  {
+   "key": "coach",
+   "ask": "Which coach is on camera (Bebo, Sameh, Farah, Rowaida, Donia) or which athlete?"
+  },
+  {
+   "key": "music",
+   "ask": "Which licensed music track for the bed, or none (a trending sound is added in the app)?"
+  },
+  {
+   "key": "offer",
+   "ask": "What are the class details (name, day, time, price if shown, branch CFC or New Cairo)?"
+  },
+  {
+   "key": "muscle",
+   "ask": "Which muscle does the class focus on? (shown with the anatomy figure; on-body highlights are never used in Ladies Only)"
+  },
+  {
+   "key": "keyword",
+   "ask": "What DM keyword? (the last one used was LADIES)"
+  }
+ ],
+ "music": {
+  "file": null,
+  "under_voice_db": -18
+ },
+ "note": "Female coaches only on camera; muscles are always mode 'figure'."
+}

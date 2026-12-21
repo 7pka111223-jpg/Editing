@@ -1,0 +1,243 @@
+{
+ "name": "transformation-template",
+ "format": "transformation",
+ "lang": "ar",
+ "fps": 30,
+ "size": [
+  1080,
+  1920
+ ],
+ "duration": 30,
+ "layers": [
+  {
+   "id": "flash",
+   "component": "counter",
+   "depth": "front",
+   "in": 0,
+   "out": 3,
+   "props": {
+    "before_t": 0.5,
+    "after_t": 12.0,
+    "labels": [
+     "BEFORE",
+     "AFTER"
+    ]
+   }
+  },
+  {
+   "id": "who",
+   "component": "name-card",
+   "depth": "front",
+   "in": 3.2,
+   "out": 6.2,
+   "props": {
+    "name": "ATHLETE",
+    "role": "TOB ATHLETE"
+   }
+  },
+  {
+   "id": "months",
+   "component": "counter",
+   "depth": "front",
+   "in": 7,
+   "out": 14,
+   "props": {
+    "from": 0,
+    "to": 6,
+    "unit": "MONTHS",
+    "mono": true,
+    "dur": 1.5
+   }
+  },
+  {
+   "id": "level",
+   "component": "level-ladder",
+   "depth": "front",
+   "in": 15,
+   "out": 22,
+   "props": {
+    "teaser": false,
+    "reveal_at": [
+     0.2,
+     0.5,
+     0.8
+    ],
+    "highlight": "WARRIORS"
+   }
+  },
+  {
+   "id": "cta",
+   "component": "offer-cta",
+   "depth": "front",
+   "in": 25,
+   "out": 30,
+   "props": {
+    "headline": "START YOUR OWN",
+    "keyword": "KEYWORD"
+   }
+  }
+ ],
+ "plate": {
+  "cutout_ranges": []
+ },
+ "sfx": [
+  {
+   "t": 0,
+   "role": "impact"
+  },
+  {
+   "t": 3.2,
+   "role": "pop"
+  },
+  {
+   "t": 7,
+   "role": "tick"
+  },
+  {
+   "t": 8.5,
+   "role": "ding"
+  },
+  {
+   "t": 15.8,
+   "role": "ding"
+  },
+  {
+   "t": 25,
+   "role": "pop"
+  }
+ ],
+ "beats": [
+  {
+   "t": 0,
+   "label": "Hook: before/after flash",
+   "say": "Open on the athlete's result line.",
+   "caption": "6 MONTHS. LOOK.",
+   "components": [
+    "flash"
+   ],
+   "hook": true,
+   "camera": "locked",
+   "framing": "left",
+   "cutout": false,
+   "osmo": false,
+   "sfx": [
+    "impact"
+   ],
+   "hook_pattern": {
+    "visual": "before/after split flash",
+    "text": "<result in the athlete's words>",
+    "sound": "impact on frame 0"
+   }
+  },
+  {
+   "t": 3.2,
+   "label": "Who",
+   "say": "Athlete says their name and starting point.",
+   "caption": "MEET THE ATHLETE",
+   "components": [
+    "who"
+   ],
+   "hook": false,
+   "camera": "locked",
+   "framing": "left",
+   "cutout": false,
+   "osmo": false,
+   "sfx": [
+    "pop"
+   ]
+  },
+  {
+   "t": 7,
+   "label": "The time",
+   "say": "Athlete says how long it took.",
+   "caption": "IT TOOK 6 MONTHS",
+   "components": [
+    "months"
+   ],
+   "hook": false,
+   "camera": "locked",
+   "framing": "left",
+   "cutout": false,
+   "osmo": false,
+   "sfx": [
+    "tick",
+    "ding"
+   ]
+  },
+  {
+   "t": 15,
+   "label": "The level",
+   "say": "Say which TOB level they reached.",
+   "caption": "NOW A WARRIOR",
+   "components": [
+    "level"
+   ],
+   "hook": false,
+   "camera": "locked",
+   "framing": "left",
+   "cutout": false,
+   "osmo": false,
+   "sfx": [
+    "ding"
+   ]
+  },
+  {
+   "t": 25,
+   "label": "CTA",
+   "say": "DM the keyword.",
+   "caption": "DM US",
+   "components": [
+    "cta"
+   ],
+   "hook": false,
+   "camera": "locked",
+   "framing": "left",
+   "cutout": false,
+   "osmo": false,
+   "sfx": [
+    "pop"
+   ]
+  }
+ ],
+ "intake": [
+  {
+   "key": "footage",
+   "ask": "Which video file(s) from the shoot should I edit (path), and which take?"
+  },
+  {
+   "key": "transcript",
+   "ask": "Which transcript file (SRT/VTT/text) should I use? Or should I run Whisper large-v3?"
+  },
+  {
+   "key": "coach",
+   "ask": "Which coach is on camera (Bebo, Sameh, Farah, Rowaida, Donia) or which athlete?"
+  },
+  {
+   "key": "music",
+   "ask": "Which licensed music track for the bed, or none (a trending sound is added in the app)?"
+  },
+  {
+   "key": "athlete",
+   "ask": "Who is the athlete, and may we show their before and after?"
+  },
+  {
+   "key": "before_after",
+   "ask": "Which footage or photos are the before and the after (paths and the time of each)?"
+  },
+  {
+   "key": "duration",
+   "ask": "How many months or weeks did it take, and which TOB level did they reach (Warriors, Spartans, Legends)?"
+  },
+  {
+   "key": "keyword",
+   "ask": "What DM keyword for the call to action?"
+  }
+ ],
+ "cta": {
+  "handle": "@tripleonebars"
+ },
+ "music": {
+  "file": null,
+  "under_voice_db": -18
+ }
+}

@@ -1,0 +1,247 @@
+{
+ "name": "level-breakdown-template",
+ "format": "level-breakdown",
+ "lang": "ar",
+ "fps": 30,
+ "size": [
+  1080,
+  1920
+ ],
+ "duration": 30,
+ "layers": [
+  {
+   "id": "teaser",
+   "component": "level-ladder",
+   "depth": "front",
+   "in": 0,
+   "out": 2.6,
+   "props": {
+    "teaser": true,
+    "reveal_at": [
+     0.1,
+     0.3,
+     0.5
+    ]
+   }
+  },
+  {
+   "id": "lad-w",
+   "component": "level-ladder",
+   "depth": "front",
+   "in": 3,
+   "out": 9,
+   "props": {
+    "teaser": false,
+    "reveal_at": [
+     0.2,
+     0.5,
+     0.8
+    ],
+    "highlight": "WARRIORS"
+   }
+  },
+  {
+   "id": "lad-s",
+   "component": "level-ladder",
+   "depth": "front",
+   "in": 9,
+   "out": 15,
+   "props": {
+    "teaser": false,
+    "reveal_at": [
+     0,
+     0.01,
+     0.02
+    ],
+    "highlight": "SPARTANS"
+   }
+  },
+  {
+   "id": "lad-l",
+   "component": "level-ladder",
+   "depth": "front",
+   "in": 15,
+   "out": 21,
+   "props": {
+    "teaser": false,
+    "reveal_at": [
+     0,
+     0.01,
+     0.02
+    ],
+    "highlight": "LEGENDS"
+   }
+  },
+  {
+   "id": "cta",
+   "component": "offer-cta",
+   "depth": "front",
+   "in": 24,
+   "out": 30,
+   "props": {
+    "headline": "FIND YOUR LEVEL",
+    "keyword": "KEYWORD"
+   }
+  }
+ ],
+ "sfx": [
+  {
+   "t": 0,
+   "role": "impact"
+  },
+  {
+   "t": 3.2,
+   "role": "ding"
+  },
+  {
+   "t": 9,
+   "role": "ding"
+  },
+  {
+   "t": 15,
+   "role": "ding"
+  },
+  {
+   "t": 24,
+   "role": "pop"
+  }
+ ],
+ "beats": [
+  {
+   "t": 0,
+   "label": "Hook: blurred ladder",
+   "say": "Tease: which level are you? (levels stay in English).",
+   "caption": "WHICH LEVEL ARE YOU?",
+   "components": [
+    "teaser"
+   ],
+   "hook": true,
+   "camera": "locked",
+   "framing": "left",
+   "cutout": false,
+   "osmo": false,
+   "sfx": [
+    "impact"
+   ],
+   "hook_pattern": {
+    "visual": "blurred level ladder with a ? beside it",
+    "text": "WHICH LEVEL ARE YOU?",
+    "sound": "impact on frame 0"
+   }
+  },
+  {
+   "t": 3,
+   "label": "WARRIORS",
+   "say": "Explain WARRIORS: who it is for, what they can do.",
+   "caption": "WARRIORS",
+   "components": [
+    "lad-w"
+   ],
+   "hook": false,
+   "camera": "locked",
+   "framing": "left",
+   "cutout": false,
+   "osmo": false,
+   "sfx": [
+    "ding"
+   ]
+  },
+  {
+   "t": 9,
+   "label": "SPARTANS",
+   "say": "Explain SPARTANS.",
+   "caption": "SPARTANS",
+   "components": [
+    "lad-s"
+   ],
+   "hook": false,
+   "camera": "locked",
+   "framing": "left",
+   "cutout": false,
+   "osmo": false,
+   "sfx": [
+    "ding"
+   ]
+  },
+  {
+   "t": 15,
+   "label": "LEGENDS",
+   "say": "Explain LEGENDS.",
+   "caption": "LEGENDS",
+   "components": [
+    "lad-l"
+   ],
+   "hook": false,
+   "camera": "locked",
+   "framing": "left",
+   "cutout": false,
+   "osmo": false,
+   "sfx": [
+    "ding"
+   ]
+  },
+  {
+   "t": 21,
+   "label": "Where to start",
+   "say": "Tell them how to find their level.",
+   "caption": "FIND YOUR LEVEL",
+   "components": [],
+   "hook": false,
+   "camera": "locked",
+   "framing": "left",
+   "cutout": false,
+   "osmo": false,
+   "sfx": []
+  },
+  {
+   "t": 24,
+   "label": "CTA",
+   "say": "DM the keyword.",
+   "caption": "DM US",
+   "components": [
+    "cta"
+   ],
+   "hook": false,
+   "camera": "locked",
+   "framing": "left",
+   "cutout": false,
+   "osmo": false,
+   "sfx": [
+    "pop"
+   ]
+  }
+ ],
+ "intake": [
+  {
+   "key": "footage",
+   "ask": "Which video file(s) from the shoot should I edit (path), and which take?"
+  },
+  {
+   "key": "transcript",
+   "ask": "Which transcript file (SRT/VTT/text) should I use? Or should I run Whisper large-v3?"
+  },
+  {
+   "key": "coach",
+   "ask": "Which coach is on camera (Bebo, Sameh, Farah, Rowaida, Donia) or which athlete?"
+  },
+  {
+   "key": "music",
+   "ask": "Which licensed music track for the bed, or none (a trending sound is added in the app)?"
+  },
+  {
+   "key": "levels",
+   "ask": "What can an athlete do at each level (WARRIORS, SPARTANS, LEGENDS) - which skills or numbers to say?"
+  },
+  {
+   "key": "keyword",
+   "ask": "What DM keyword for the call to action?"
+  }
+ ],
+ "cta": {
+  "handle": "@tripleonebars"
+ },
+ "music": {
+  "file": null,
+  "under_voice_db": -18
+ }
+}

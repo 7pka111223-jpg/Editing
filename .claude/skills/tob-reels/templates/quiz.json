@@ -1,0 +1,206 @@
+{
+ "name": "quiz-template",
+ "format": "quiz",
+ "lang": "ar",
+ "fps": 30,
+ "size": [
+  1080,
+  1920
+ ],
+ "duration": 28,
+ "layers": [
+  {
+   "id": "q1",
+   "component": "quiz",
+   "depth": "front",
+   "in": 0,
+   "out": 9,
+   "props": {
+    "question": "WHICH ONE IS RIGHT?",
+    "answer": "A",
+    "correct": false,
+    "reveal_at": 6
+   }
+  },
+  {
+   "id": "q2",
+   "component": "quiz",
+   "depth": "front",
+   "in": 10,
+   "out": 20,
+   "props": {
+    "question": "AND THIS ONE?",
+    "answer": "B",
+    "correct": true,
+    "reveal_at": 6
+   }
+  },
+  {
+   "id": "cta",
+   "component": "offer-cta",
+   "depth": "front",
+   "in": 23,
+   "out": 28,
+   "props": {
+    "headline": "ANSWER IN THE DMS",
+    "keyword": "KEYWORD"
+   }
+  }
+ ],
+ "plate": {
+  "cutout_ranges": [
+   [
+    0,
+    20
+   ]
+  ]
+ },
+ "sfx": [
+  {
+   "t": 0,
+   "role": "impact"
+  },
+  {
+   "t": 6,
+   "role": "buzz"
+  },
+  {
+   "t": 10,
+   "role": "pop"
+  },
+  {
+   "t": 16,
+   "role": "ding"
+  },
+  {
+   "t": 23,
+   "role": "pop"
+  }
+ ],
+ "beats": [
+  {
+   "t": 0,
+   "label": "Hook: the question",
+   "say": "Ask the question with the athletes already in position.",
+   "caption": "WHICH ONE IS RIGHT?",
+   "components": [
+    "q1"
+   ],
+   "hook": true,
+   "camera": "locked",
+   "framing": "left",
+   "cutout": true,
+   "osmo": false,
+   "sfx": [
+    "impact"
+   ],
+   "hook_pattern": {
+    "visual": "question card with athletes lined up in frame",
+    "text": "WHICH ONE IS RIGHT?",
+    "sound": "impact on frame 0"
+   }
+  },
+  {
+   "t": 6,
+   "label": "Wrong answer",
+   "say": "Reveal the wrong one: red tint on that athlete.",
+   "caption": "NOT THAT ONE",
+   "components": [],
+   "hook": false,
+   "camera": "locked",
+   "framing": "left",
+   "cutout": true,
+   "osmo": false,
+   "sfx": [
+    "buzz"
+   ]
+  },
+  {
+   "t": 10,
+   "label": "Second question",
+   "say": "Ask the next one.",
+   "caption": "AND THIS ONE?",
+   "components": [
+    "q2"
+   ],
+   "hook": false,
+   "camera": "locked",
+   "framing": "left",
+   "cutout": true,
+   "osmo": false,
+   "sfx": [
+    "pop"
+   ]
+  },
+  {
+   "t": 16,
+   "label": "Right answer",
+   "say": "Reveal the right one: chalk outline plus a check.",
+   "caption": "YES, THIS ONE",
+   "components": [],
+   "hook": false,
+   "camera": "locked",
+   "framing": "left",
+   "cutout": true,
+   "osmo": false,
+   "sfx": [
+    "ding"
+   ]
+  },
+  {
+   "t": 23,
+   "label": "CTA",
+   "say": "DM your answer.",
+   "caption": "DM US",
+   "components": [
+    "cta"
+   ],
+   "hook": false,
+   "camera": "locked",
+   "framing": "left",
+   "cutout": false,
+   "osmo": false,
+   "sfx": [
+    "pop"
+   ]
+  }
+ ],
+ "intake": [
+  {
+   "key": "footage",
+   "ask": "Which video file(s) from the shoot should I edit (path), and which take?"
+  },
+  {
+   "key": "transcript",
+   "ask": "Which transcript file (SRT/VTT/text) should I use? Or should I run Whisper large-v3?"
+  },
+  {
+   "key": "coach",
+   "ask": "Which coach is on camera (Bebo, Sameh, Farah, Rowaida, Donia) or which athlete?"
+  },
+  {
+   "key": "music",
+   "ask": "Which licensed music track for the bed, or none (a trending sound is added in the app)?"
+  },
+  {
+   "key": "questions",
+   "ask": "What are the quiz questions and the answer options?"
+  },
+  {
+   "key": "answers",
+   "ask": "Which answer is right and which is wrong, and who is the athlete on each?"
+  },
+  {
+   "key": "keyword",
+   "ask": "What DM keyword for the call to action?"
+  }
+ ],
+ "cta": {
+  "handle": "@tripleonebars"
+ },
+ "music": {
+  "file": null,
+  "under_voice_db": -18
+ },
+ "note": "Needs a locked phone and a roto of the athlete who answers (roto.py when several people are in frame)."
+}

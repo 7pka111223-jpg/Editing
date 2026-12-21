@@ -1,0 +1,246 @@
+{
+ "name": "myth-busting-template",
+ "format": "myth-busting",
+ "lang": "ar",
+ "fps": 30,
+ "size": [
+  1080,
+  1920
+ ],
+ "duration": 30,
+ "layers": [
+  {
+   "id": "myth-banner",
+   "component": "banner",
+   "depth": "front",
+   "in": 0,
+   "out": 3,
+   "props": {
+    "text": "MYTH",
+    "sub": "SAY THE MYTH HERE"
+   }
+  },
+  {
+   "id": "myth-x",
+   "component": "callout",
+   "depth": "front",
+   "in": 0.4,
+   "out": 3,
+   "props": {
+    "kind": "x",
+    "points": [
+     [
+      540,
+      800
+     ]
+    ]
+   }
+  },
+  {
+   "id": "proof",
+   "component": "evidence-card",
+   "depth": "front",
+   "in": 8,
+   "out": 15,
+   "props": {
+    "claim_index": 0
+   },
+   "holds_screen": true
+  },
+  {
+   "id": "muscle-fig",
+   "component": "anatomy",
+   "depth": "front",
+   "in": 16,
+   "out": 22,
+   "props": {
+    "muscle": "lats",
+    "view": "back",
+    "side": "right"
+   }
+  },
+  {
+   "id": "cta",
+   "component": "offer-cta",
+   "depth": "front",
+   "in": 26,
+   "out": 30,
+   "props": {
+    "headline": "MORE TRUTH IN YOUR DMS",
+    "keyword": "KEYWORD"
+   }
+  }
+ ],
+ "sfx": [
+  {
+   "t": 0,
+   "role": "impact"
+  },
+  {
+   "t": 0.4,
+   "role": "buzz"
+  },
+  {
+   "t": 7.8,
+   "role": "riser"
+  },
+  {
+   "t": 8,
+   "role": "pop"
+  },
+  {
+   "t": 16,
+   "role": "pop"
+  },
+  {
+   "t": 26,
+   "role": "pop"
+  }
+ ],
+ "beats": [
+  {
+   "t": 0,
+   "label": "Hook: myth + red X",
+   "say": "State the myth as if it were true, then cut yourself off.",
+   "caption": "MYTH: SAY IT HERE",
+   "components": [
+    "myth-banner",
+    "myth-x"
+   ],
+   "hook": true,
+   "camera": "locked",
+   "framing": "left",
+   "cutout": false,
+   "osmo": false,
+   "sfx": [
+    "impact",
+    "buzz"
+   ],
+   "hook_pattern": {
+    "visual": "myth statement banner plus a red X",
+    "text": "MYTH: <the myth>",
+    "sound": "impact then buzz"
+   }
+  },
+  {
+   "t": 3.5,
+   "label": "The truth",
+   "say": "Say what is actually true.",
+   "caption": "HERE IS THE TRUTH",
+   "components": [],
+   "hook": false,
+   "camera": "locked",
+   "framing": "left",
+   "cutout": false,
+   "osmo": false,
+   "sfx": []
+  },
+  {
+   "t": 8,
+   "label": "Proof",
+   "say": "Say where it comes from (author, year).",
+   "caption": "THE STUDY SAYS",
+   "components": [
+    "proof"
+   ],
+   "hook": false,
+   "camera": "locked",
+   "framing": "left",
+   "cutout": false,
+   "osmo": false,
+   "sfx": [
+    "riser",
+    "pop"
+   ],
+   "claim": 0
+  },
+  {
+   "t": 16,
+   "label": "Why",
+   "say": "Explain the muscle or mechanism.",
+   "caption": "WHY IT WORKS",
+   "components": [
+    "muscle-fig"
+   ],
+   "hook": false,
+   "camera": "locked",
+   "framing": "left",
+   "cutout": false,
+   "osmo": false,
+   "sfx": [
+    "pop"
+   ]
+  },
+  {
+   "t": 22,
+   "label": "Takeaway",
+   "say": "One line the viewer can use today.",
+   "caption": "DO THIS INSTEAD",
+   "components": [],
+   "hook": false,
+   "camera": "locked",
+   "framing": "left",
+   "cutout": false,
+   "osmo": false,
+   "sfx": []
+  },
+  {
+   "t": 26,
+   "label": "CTA",
+   "say": "DM the keyword.",
+   "caption": "DM US",
+   "components": [
+    "cta"
+   ],
+   "hook": false,
+   "camera": "locked",
+   "framing": "left",
+   "cutout": false,
+   "osmo": false,
+   "sfx": [
+    "pop"
+   ]
+  }
+ ],
+ "intake": [
+  {
+   "key": "footage",
+   "ask": "Which video file(s) from the shoot should I edit (path), and which take?"
+  },
+  {
+   "key": "transcript",
+   "ask": "Which transcript file (SRT/VTT/text) should I use? Or should I run Whisper large-v3?"
+  },
+  {
+   "key": "coach",
+   "ask": "Which coach is on camera (Bebo, Sameh, Farah, Rowaida, Donia) or which athlete?"
+  },
+  {
+   "key": "music",
+   "ask": "Which licensed music track for the bed, or none (a trending sound is added in the app)?"
+  },
+  {
+   "key": "claims",
+   "ask": "What is each claim you will say on camera, word for word?"
+  },
+  {
+   "key": "sources",
+   "ask": "What is the source for each claim (study, link or DOI)? I will find author, year and journal in a primary source (PubMed or the journal) for the coach to confirm."
+  },
+  {
+   "key": "myth",
+   "ask": "What is the myth in one sentence, and what is the truth?"
+  },
+  {
+   "key": "keyword",
+   "ask": "What DM keyword for the call to action?"
+  }
+ ],
+ "cta": {
+  "handle": "@tripleonebars"
+ },
+ "music": {
+  "file": null,
+  "under_voice_db": -18
+ }
+}

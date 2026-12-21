@@ -43,7 +43,8 @@
     "music": {"type": "object", "additionalProperties": false,
       "properties": {"file": {"type": ["string", "null"]}, "under_voice_db": {"type": "number"}}},
     "beats": {"type": "array"},
-    "intake": {"type": "object"},
+    "intake": {"type": ["object", "array"]},
+    "note": {"type": "string"},
     "tracks": {"type": "array", "items": {"type": "object", "required": ["id"],
       "properties": {"id": {"type": "string"}, "frame": {}, "corners": {}, "in": {"$ref": "#/definitions/time"}, "out": {"$ref": "#/definitions/time"}, "realign": {}}}}
   }

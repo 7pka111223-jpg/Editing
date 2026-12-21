@@ -1,0 +1,234 @@
+{
+ "name": "athlete-interview-template",
+ "format": "athlete-interview",
+ "lang": "ar",
+ "fps": 30,
+ "size": [
+  1080,
+  1920
+ ],
+ "duration": 40,
+ "plate": {
+  "cutout_ranges": []
+ },
+ "layers": [
+  {
+   "id": "who",
+   "component": "name-card",
+   "depth": "front",
+   "in": 0.3,
+   "out": 4,
+   "props": {
+    "name": "ATHLETE",
+    "role": "TOB ATHLETE"
+   }
+  },
+  {
+   "id": "broll",
+   "component": "pip",
+   "depth": "front",
+   "in": 12,
+   "out": 18,
+   "props": {
+    "src_t_in": 0,
+    "src_t_out": 4,
+    "x": 600,
+    "y": 300,
+    "size": 300
+   }
+  },
+  {
+   "id": "point",
+   "component": "callout",
+   "depth": "front",
+   "in": 22,
+   "out": 26,
+   "props": {
+    "kind": "ring",
+    "points": [
+     [
+      540,
+      900
+     ]
+    ]
+   }
+  },
+  {
+   "id": "cta",
+   "component": "offer-cta",
+   "depth": "front",
+   "in": 34,
+   "out": 40,
+   "props": {
+    "headline": "TRAIN WITH US",
+    "keyword": "KEYWORD"
+   }
+  }
+ ],
+ "sfx": [
+  {
+   "t": 0,
+   "role": "impact"
+  },
+  {
+   "t": 0.3,
+   "role": "pop"
+  },
+  {
+   "t": 12,
+   "role": "pop"
+  },
+  {
+   "t": 22,
+   "role": "click"
+  },
+  {
+   "t": 34,
+   "role": "pop"
+  }
+ ],
+ "beats": [
+  {
+   "t": 0,
+   "label": "Hook: the quote",
+   "say": "Open on the athlete's strongest line.",
+   "caption": "THE STRONGEST LINE",
+   "components": [
+    "who"
+   ],
+   "hook": true,
+   "camera": "locked",
+   "framing": "left",
+   "cutout": false,
+   "osmo": true,
+   "sfx": [
+    "impact",
+    "pop"
+   ],
+   "hook_pattern": {
+    "visual": "athlete mid-answer, name card enters at 0.3 s",
+    "text": "<their strongest line>",
+    "sound": "impact on frame 0"
+   }
+  },
+  {
+   "t": 4,
+   "label": "Question 1",
+   "say": "Ask the first question off camera.",
+   "caption": "FIRST QUESTION",
+   "components": [],
+   "hook": false,
+   "camera": "locked",
+   "framing": "left",
+   "cutout": false,
+   "osmo": true,
+   "sfx": []
+  },
+  {
+   "t": 12,
+   "label": "Show it",
+   "say": "Athlete shows the move; cut to b-roll.",
+   "caption": "SHOW IT",
+   "components": [
+    "broll"
+   ],
+   "hook": false,
+   "camera": "gimbal-follow",
+   "framing": "right",
+   "cutout": false,
+   "osmo": false,
+   "sfx": [
+    "pop"
+   ]
+  },
+  {
+   "t": 22,
+   "label": "Key moment",
+   "say": "Athlete names the key thing.",
+   "caption": "THE KEY THING",
+   "components": [
+    "point"
+   ],
+   "hook": false,
+   "camera": "locked",
+   "framing": "left",
+   "cutout": false,
+   "osmo": true,
+   "sfx": [
+    "click"
+   ]
+  },
+  {
+   "t": 30,
+   "label": "Advice",
+   "say": "Athlete's advice to beginners.",
+   "caption": "MY ADVICE",
+   "components": [],
+   "hook": false,
+   "camera": "locked",
+   "framing": "left",
+   "cutout": false,
+   "osmo": true,
+   "sfx": []
+  },
+  {
+   "t": 34,
+   "label": "CTA",
+   "say": "DM the keyword.",
+   "caption": "DM US",
+   "components": [
+    "cta"
+   ],
+   "hook": false,
+   "camera": "locked",
+   "framing": "left",
+   "cutout": false,
+   "osmo": false,
+   "sfx": [
+    "pop"
+   ]
+  }
+ ],
+ "intake": [
+  {
+   "key": "footage",
+   "ask": "Which video file(s) from the shoot should I edit (path), and which take?"
+  },
+  {
+   "key": "transcript",
+   "ask": "Which transcript file (SRT/VTT/text) should I use? Or should I run Whisper large-v3?"
+  },
+  {
+   "key": "coach",
+   "ask": "Which coach is on camera (Bebo, Sameh, Farah, Rowaida, Donia) or which athlete?"
+  },
+  {
+   "key": "music",
+   "ask": "Which licensed music track for the bed, or none (a trending sound is added in the app)?"
+  },
+  {
+   "key": "athlete",
+   "ask": "Who is the athlete (name, role or level, what to show on their name card)?"
+  },
+  {
+   "key": "questions",
+   "ask": "Which questions do you ask, and which answer is the hook line?"
+  },
+  {
+   "key": "angles",
+   "ask": "Do you have a second angle (DJI Osmo Nano)? If yes, where is the clap that syncs it?"
+  },
+  {
+   "key": "keyword",
+   "ask": "What DM keyword for the call to action?"
+  }
+ ],
+ "cta": {
+  "handle": "@tripleonebars"
+ },
+ "music": {
+  "file": null,
+  "under_voice_db": -18
+ },
+ "note": "Captions sit spatially beside the speaker. Second angle: Osmo Nano, clap once at the start to sync."
+}

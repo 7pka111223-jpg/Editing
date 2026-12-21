@@ -1,0 +1,203 @@
+{
+ "name": "class-announcement-template",
+ "format": "class-announcement",
+ "lang": "ar",
+ "fps": 30,
+ "size": [
+  1080,
+  1920
+ ],
+ "duration": 24,
+ "layers": [
+  {
+   "id": "hook-title",
+   "component": "title",
+   "depth": "behind",
+   "in": 0,
+   "out": 2.5,
+   "props": {
+    "text": "NEW\nCLASS"
+   }
+  },
+  {
+   "id": "coach-card",
+   "component": "name-card",
+   "depth": "front",
+   "in": 3,
+   "out": 6,
+   "props": {
+    "name": "COACH",
+    "role": "TOB COACH"
+   }
+  },
+  {
+   "id": "when",
+   "component": "banner",
+   "depth": "front",
+   "in": 7,
+   "out": 11,
+   "props": {
+    "text": "DAY AND TIME",
+    "sub": "BRANCH"
+   }
+  },
+  {
+   "id": "cta",
+   "component": "offer-cta",
+   "depth": "front",
+   "in": 16,
+   "out": 24,
+   "props": {
+    "headline": "BOOK YOUR SPOT",
+    "keyword": "KEYWORD"
+   }
+  }
+ ],
+ "plate": {
+  "cutout_ranges": [
+   [
+    0,
+    2.5
+   ]
+  ]
+ },
+ "sfx": [
+  {
+   "t": 0,
+   "role": "impact"
+  },
+  {
+   "t": 3,
+   "role": "pop"
+  },
+  {
+   "t": 7,
+   "role": "pop"
+  },
+  {
+   "t": 16,
+   "role": "pop"
+  }
+ ],
+ "beats": [
+  {
+   "t": 0,
+   "label": "Hook: new class",
+   "say": "Announce the class in one line.",
+   "caption": "NEW CLASS AT TOB",
+   "components": [
+    "hook-title"
+   ],
+   "hook": true,
+   "camera": "locked",
+   "framing": "left",
+   "cutout": true,
+   "osmo": false,
+   "sfx": [
+    "impact"
+   ],
+   "hook_pattern": {
+    "visual": "title behind the coach, coach mid-gesture",
+    "text": "NEW CLASS",
+    "sound": "impact on frame 0"
+   }
+  },
+  {
+   "t": 3,
+   "label": "Who",
+   "say": "Name the coach teaching it.",
+   "caption": "WITH COACH",
+   "components": [
+    "coach-card"
+   ],
+   "hook": false,
+   "camera": "locked",
+   "framing": "left",
+   "cutout": false,
+   "osmo": false,
+   "sfx": [
+    "pop"
+   ]
+  },
+  {
+   "t": 7,
+   "label": "When and where",
+   "say": "Day, time, branch.",
+   "caption": "DAY, TIME, BRANCH",
+   "components": [
+    "when"
+   ],
+   "hook": false,
+   "camera": "locked",
+   "framing": "left",
+   "cutout": false,
+   "osmo": false,
+   "sfx": [
+    "pop"
+   ]
+  },
+  {
+   "t": 12,
+   "label": "Who it is for",
+   "say": "Who should come.",
+   "caption": "FOR EVERY LEVEL",
+   "components": [],
+   "hook": false,
+   "camera": "locked",
+   "framing": "left",
+   "cutout": false,
+   "osmo": false,
+   "sfx": []
+  },
+  {
+   "t": 16,
+   "label": "CTA",
+   "say": "DM the keyword to book.",
+   "caption": "DM US",
+   "components": [
+    "cta"
+   ],
+   "hook": false,
+   "camera": "locked",
+   "framing": "left",
+   "cutout": false,
+   "osmo": false,
+   "sfx": [
+    "pop"
+   ]
+  }
+ ],
+ "intake": [
+  {
+   "key": "footage",
+   "ask": "Which video file(s) from the shoot should I edit (path), and which take?"
+  },
+  {
+   "key": "transcript",
+   "ask": "Which transcript file (SRT/VTT/text) should I use? Or should I run Whisper large-v3?"
+  },
+  {
+   "key": "coach",
+   "ask": "Which coach is on camera (Bebo, Sameh, Farah, Rowaida, Donia) or which athlete?"
+  },
+  {
+   "key": "music",
+   "ask": "Which licensed music track for the bed, or none (a trending sound is added in the app)?"
+  },
+  {
+   "key": "offer",
+   "ask": "What is the class (name, level, price if shown), the day and time, and which branch (CFC or New Cairo)?"
+  },
+  {
+   "key": "keyword",
+   "ask": "What DM keyword for the call to action?"
+  }
+ ],
+ "cta": {
+  "handle": "@tripleonebars"
+ },
+ "music": {
+  "file": null,
+  "under_voice_db": -18
+ }
+}

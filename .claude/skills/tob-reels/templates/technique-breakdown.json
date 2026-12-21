@@ -1,0 +1,291 @@
+{
+ "name": "technique-breakdown-template",
+ "format": "technique-breakdown",
+ "lang": "ar",
+ "fps": 30,
+ "size": [
+  1080,
+  1920
+ ],
+ "duration": 30,
+ "layers": [
+  {
+   "id": "hook-title",
+   "component": "title",
+   "depth": "behind",
+   "in": 0,
+   "out": 2.5,
+   "props": {
+    "text": "STOP\nTHIS"
+   }
+  },
+  {
+   "id": "coach-card",
+   "component": "name-card",
+   "depth": "front",
+   "in": 2.6,
+   "out": 5.6,
+   "props": {
+    "name": "COACH",
+    "role": "TOB COACH"
+   }
+  },
+  {
+   "id": "fix-banner",
+   "component": "banner",
+   "depth": "front",
+   "in": 6,
+   "out": 9,
+   "props": {
+    "text": "THE FIX",
+    "sub": "ONE CUE"
+   }
+  },
+  {
+   "id": "cue-line",
+   "component": "callout",
+   "depth": "cutout",
+   "in": 9.5,
+   "out": 14,
+   "props": {
+    "kind": "line",
+    "points": [
+     [
+      200,
+      800
+     ],
+     [
+      800,
+      1000
+     ]
+    ]
+   }
+  },
+  {
+   "id": "reps",
+   "component": "hud",
+   "depth": "front",
+   "in": 14,
+   "out": 24,
+   "props": {
+    "kind": "reps",
+    "start": 0,
+    "end": 10
+   }
+  },
+  {
+   "id": "cta",
+   "component": "offer-cta",
+   "depth": "front",
+   "in": 26,
+   "out": 30,
+   "props": {
+    "headline": "WANT THE FULL PROGRESSION?",
+    "keyword": "KEYWORD"
+   }
+  }
+ ],
+ "plate": {
+  "cutout_ranges": [
+   [
+    0,
+    2.5
+   ]
+  ]
+ },
+ "muscles": [
+  {
+   "mode": "body",
+   "muscle": "chest",
+   "view": "front",
+   "in": 10,
+   "out": 16
+  }
+ ],
+ "sfx": [
+  {
+   "t": 0,
+   "role": "impact"
+  },
+  {
+   "t": 2.6,
+   "role": "pop"
+  },
+  {
+   "t": 6,
+   "role": "pop"
+  },
+  {
+   "t": 9.5,
+   "role": "click"
+  },
+  {
+   "t": 10,
+   "role": "ding"
+  },
+  {
+   "t": 26,
+   "role": "pop"
+  }
+ ],
+ "beats": [
+  {
+   "t": 0,
+   "label": "Hook: the mistake",
+   "say": "Say the common mistake in one line, mid-rep (Egyptian Arabic).",
+   "caption": "STOP DOING THIS",
+   "components": [
+    "hook-title"
+   ],
+   "hook": true,
+   "camera": "locked",
+   "framing": "left",
+   "cutout": true,
+   "osmo": false,
+   "sfx": [
+    "impact"
+   ],
+   "hook_pattern": {
+    "visual": "coach already mid-rep; red-free title sits behind the coach (depth sandwich)",
+    "text": "STOP DOING THIS",
+    "sound": "impact on frame 0"
+   }
+  },
+  {
+   "t": 2.6,
+   "label": "Who",
+   "say": "Name yourself in the same breath.",
+   "caption": "I'M COACH",
+   "components": [
+    "coach-card"
+   ],
+   "hook": false,
+   "camera": "locked",
+   "framing": "left",
+   "cutout": false,
+   "osmo": false,
+   "sfx": [
+    "pop"
+   ]
+  },
+  {
+   "t": 6,
+   "label": "The fix",
+   "say": "Say the fix in one sentence.",
+   "caption": "THE FIX IS SIMPLE",
+   "components": [
+    "fix-banner"
+   ],
+   "hook": false,
+   "camera": "locked",
+   "framing": "left",
+   "cutout": false,
+   "osmo": false,
+   "sfx": [
+    "pop"
+   ]
+  },
+  {
+   "t": 9.5,
+   "label": "The cue",
+   "say": "Demonstrate slowly; name the cue.",
+   "caption": "KEEP YOUR BODY LINE",
+   "components": [
+    "cue-line"
+   ],
+   "hook": false,
+   "camera": "gimbal-follow",
+   "framing": "right",
+   "cutout": false,
+   "osmo": false,
+   "sfx": [
+    "click",
+    "ding"
+   ],
+   "muscle": "chest"
+  },
+  {
+   "t": 14,
+   "label": "Reps",
+   "say": "Do the rep count out loud.",
+   "caption": "10 REPS",
+   "components": [
+    "reps"
+   ],
+   "hook": false,
+   "camera": "gimbal-follow",
+   "framing": "right",
+   "cutout": false,
+   "osmo": false,
+   "sfx": []
+  },
+  {
+   "t": 22,
+   "label": "Recap",
+   "say": "One-line recap.",
+   "caption": "THAT'S IT",
+   "components": [],
+   "hook": false,
+   "camera": "locked",
+   "framing": "left",
+   "cutout": false,
+   "osmo": false,
+   "sfx": []
+  },
+  {
+   "t": 26,
+   "label": "CTA",
+   "say": "Tell them to DM the keyword.",
+   "caption": "DM US",
+   "components": [
+    "cta"
+   ],
+   "hook": false,
+   "camera": "locked",
+   "framing": "left",
+   "cutout": false,
+   "osmo": false,
+   "sfx": [
+    "pop"
+   ]
+  }
+ ],
+ "intake": [
+  {
+   "key": "footage",
+   "ask": "Which video file(s) from the shoot should I edit (path), and which take?"
+  },
+  {
+   "key": "transcript",
+   "ask": "Which transcript file (SRT/VTT/text) should I use? Or should I run Whisper large-v3?"
+  },
+  {
+   "key": "coach",
+   "ask": "Which coach is on camera (Bebo, Sameh, Farah, Rowaida, Donia) or which athlete?"
+  },
+  {
+   "key": "music",
+   "ask": "Which licensed music track for the bed, or none (a trending sound is added in the app)?"
+  },
+  {
+   "key": "movement",
+   "ask": "Which movement is this, and what is the common mistake and the fix?"
+  },
+  {
+   "key": "muscle",
+   "ask": "Which muscle does the move work (target) and which assist? Is the coach on camera demonstrating it (on-body) or talking (figure)?"
+  },
+  {
+   "key": "keyword",
+   "ask": "What DM keyword for the call to action?"
+  }
+ ],
+ "cta": {
+  "handle": "@tripleonebars"
+ },
+ "music": {
+  "file": null,
+  "under_voice_db": -18
+ },
+ "note": "Female coaches (Farah, Rowaida, Donia): change every muscles[].mode to 'figure' before validating."
+}

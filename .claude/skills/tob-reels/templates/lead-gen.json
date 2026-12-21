@@ -1,0 +1,212 @@
+{
+ "name": "lead-gen-template",
+ "format": "lead-gen",
+ "lang": "ar",
+ "fps": 30,
+ "size": [
+  1080,
+  1920
+ ],
+ "duration": 24,
+ "layers": [
+  {
+   "id": "hook-title",
+   "component": "title",
+   "depth": "behind",
+   "in": 0,
+   "out": 2.5,
+   "props": {
+    "text": "STUCK?"
+   }
+  },
+  {
+   "id": "ring",
+   "component": "callout",
+   "depth": "front",
+   "in": 3,
+   "out": 6,
+   "props": {
+    "kind": "ring",
+    "points": [
+     [
+      540,
+      800
+     ]
+    ]
+   }
+  },
+  {
+   "id": "proof-banner",
+   "component": "banner",
+   "depth": "front",
+   "in": 7,
+   "out": 11,
+   "props": {
+    "text": "WE FIX IT",
+    "sub": "FREE ADVICE"
+   }
+  },
+  {
+   "id": "cta",
+   "component": "offer-cta",
+   "depth": "front",
+   "in": 15,
+   "out": 24,
+   "props": {
+    "headline": "GET THE PLAN",
+    "keyword": "KEYWORD"
+   }
+  }
+ ],
+ "plate": {
+  "cutout_ranges": [
+   [
+    0,
+    2.5
+   ]
+  ]
+ },
+ "sfx": [
+  {
+   "t": 0,
+   "role": "impact"
+  },
+  {
+   "t": 3,
+   "role": "click"
+  },
+  {
+   "t": 7,
+   "role": "pop"
+  },
+  {
+   "t": 15,
+   "role": "pop"
+  }
+ ],
+ "beats": [
+  {
+   "t": 0,
+   "label": "Hook: the pain",
+   "say": "Name the pain point in one line.",
+   "caption": "STUCK ON THIS?",
+   "components": [
+    "hook-title"
+   ],
+   "hook": true,
+   "camera": "locked",
+   "framing": "left",
+   "cutout": true,
+   "osmo": false,
+   "sfx": [
+    "impact"
+   ],
+   "hook_pattern": {
+    "visual": "title behind the coach, coach mid-gesture",
+    "text": "STUCK?",
+    "sound": "impact on frame 0"
+   }
+  },
+  {
+   "t": 3,
+   "label": "The cause",
+   "say": "Say why people get stuck.",
+   "caption": "HERE IS WHY",
+   "components": [
+    "ring"
+   ],
+   "hook": false,
+   "camera": "locked",
+   "framing": "left",
+   "cutout": false,
+   "osmo": false,
+   "sfx": [
+    "click"
+   ]
+  },
+  {
+   "t": 7,
+   "label": "The offer",
+   "say": "Say what you will send them.",
+   "caption": "WE FIX IT",
+   "components": [
+    "proof-banner"
+   ],
+   "hook": false,
+   "camera": "locked",
+   "framing": "left",
+   "cutout": false,
+   "osmo": false,
+   "sfx": [
+    "pop"
+   ]
+  },
+  {
+   "t": 11,
+   "label": "How",
+   "say": "How to get it: DM.",
+   "caption": "HOW TO GET IT",
+   "components": [],
+   "hook": false,
+   "camera": "locked",
+   "framing": "left",
+   "cutout": false,
+   "osmo": false,
+   "sfx": []
+  },
+  {
+   "t": 15,
+   "label": "CTA",
+   "say": "DM the keyword.",
+   "caption": "DM US",
+   "components": [
+    "cta"
+   ],
+   "hook": false,
+   "camera": "locked",
+   "framing": "left",
+   "cutout": false,
+   "osmo": false,
+   "sfx": [
+    "pop"
+   ]
+  }
+ ],
+ "intake": [
+  {
+   "key": "footage",
+   "ask": "Which video file(s) from the shoot should I edit (path), and which take?"
+  },
+  {
+   "key": "transcript",
+   "ask": "Which transcript file (SRT/VTT/text) should I use? Or should I run Whisper large-v3?"
+  },
+  {
+   "key": "coach",
+   "ask": "Which coach is on camera (Bebo, Sameh, Farah, Rowaida, Donia) or which athlete?"
+  },
+  {
+   "key": "music",
+   "ask": "Which licensed music track for the bed, or none (a trending sound is added in the app)?"
+  },
+  {
+   "key": "offer",
+   "ask": "What do people get when they DM (plan, assessment, class), and is anything not free?"
+  },
+  {
+   "key": "pain",
+   "ask": "What problem does the viewer have (the hook line)?"
+  },
+  {
+   "key": "keyword",
+   "ask": "What DM keyword for the call to action?"
+  }
+ ],
+ "cta": {
+  "handle": "@tripleonebars"
+ },
+ "music": {
+  "file": null,
+  "under_voice_db": -18
+ }
+}

@@ -1,0 +1,212 @@
+{
+ "name": "science-fact-template",
+ "format": "science-fact",
+ "lang": "ar",
+ "fps": 30,
+ "size": [
+  1080,
+  1920
+ ],
+ "duration": 32,
+ "layers": [
+  {
+   "id": "hook-banner",
+   "component": "banner",
+   "depth": "front",
+   "in": 0,
+   "out": 3,
+   "props": {
+    "text": "STUDY SAYS",
+    "sub": "SOURCE ON SCREEN"
+   }
+  },
+  {
+   "id": "proof",
+   "component": "evidence-card",
+   "depth": "front",
+   "in": 6,
+   "out": 13,
+   "props": {
+    "claim_index": 0
+   },
+   "holds_screen": true
+  },
+  {
+   "id": "muscle-fig",
+   "component": "anatomy",
+   "depth": "front",
+   "in": 14,
+   "out": 21,
+   "props": {
+    "muscle": "lats",
+    "view": "back",
+    "side": "right"
+   }
+  },
+  {
+   "id": "cta",
+   "component": "offer-cta",
+   "depth": "front",
+   "in": 27,
+   "out": 32,
+   "props": {
+    "headline": "MORE SCIENCE IN YOUR DMS",
+    "keyword": "KEYWORD"
+   }
+  }
+ ],
+ "sfx": [
+  {
+   "t": 0,
+   "role": "impact"
+  },
+  {
+   "t": 5.8,
+   "role": "riser"
+  },
+  {
+   "t": 6,
+   "role": "pop"
+  },
+  {
+   "t": 14,
+   "role": "pop"
+  },
+  {
+   "t": 27,
+   "role": "pop"
+  }
+ ],
+ "beats": [
+  {
+   "t": 0,
+   "label": "Hook: the finding",
+   "say": "State the finding in plain words, mid-gesture.",
+   "caption": "THE SCIENCE SAYS",
+   "components": [
+    "hook-banner"
+   ],
+   "hook": true,
+   "camera": "locked",
+   "framing": "left",
+   "cutout": false,
+   "osmo": false,
+   "sfx": [
+    "impact"
+   ],
+   "hook_pattern": {
+    "visual": "banner with the finding, coach talking",
+    "text": "STUDY SAYS: <the finding>",
+    "sound": "impact on frame 0"
+   }
+  },
+  {
+   "t": 6,
+   "label": "Evidence",
+   "say": "Say it with the author and year.",
+   "caption": "FROM THE STUDY",
+   "components": [
+    "proof"
+   ],
+   "hook": false,
+   "camera": "locked",
+   "framing": "left",
+   "cutout": false,
+   "osmo": false,
+   "sfx": [
+    "riser",
+    "pop"
+   ],
+   "claim": 0
+  },
+  {
+   "t": 14,
+   "label": "What it means",
+   "say": "Show the muscle involved; say why it matters.",
+   "caption": "WHAT THIS MEANS",
+   "components": [
+    "muscle-fig"
+   ],
+   "hook": false,
+   "camera": "locked",
+   "framing": "left",
+   "cutout": false,
+   "osmo": false,
+   "sfx": [
+    "pop"
+   ]
+  },
+  {
+   "t": 21,
+   "label": "Apply it",
+   "say": "Tell them what to do in training.",
+   "caption": "DO THIS",
+   "components": [],
+   "hook": false,
+   "camera": "locked",
+   "framing": "left",
+   "cutout": false,
+   "osmo": false,
+   "sfx": []
+  },
+  {
+   "t": 27,
+   "label": "CTA",
+   "say": "DM the keyword.",
+   "caption": "DM US",
+   "components": [
+    "cta"
+   ],
+   "hook": false,
+   "camera": "locked",
+   "framing": "left",
+   "cutout": false,
+   "osmo": false,
+   "sfx": [
+    "pop"
+   ]
+  }
+ ],
+ "intake": [
+  {
+   "key": "footage",
+   "ask": "Which video file(s) from the shoot should I edit (path), and which take?"
+  },
+  {
+   "key": "transcript",
+   "ask": "Which transcript file (SRT/VTT/text) should I use? Or should I run Whisper large-v3?"
+  },
+  {
+   "key": "coach",
+   "ask": "Which coach is on camera (Bebo, Sameh, Farah, Rowaida, Donia) or which athlete?"
+  },
+  {
+   "key": "music",
+   "ask": "Which licensed music track for the bed, or none (a trending sound is added in the app)?"
+  },
+  {
+   "key": "claims",
+   "ask": "What is each claim you will say on camera, word for word?"
+  },
+  {
+   "key": "sources",
+   "ask": "What is the source for each claim (study, link or DOI)? I will find author, year and journal in a primary source (PubMed or the journal) for the coach to confirm."
+  },
+  {
+   "key": "muscle",
+   "ask": "Which muscle or movement does the finding relate to?"
+  },
+  {
+   "key": "keyword",
+   "ask": "What DM keyword for the call to action?"
+  }
+ ],
+ "cta": {
+  "handle": "@tripleonebars"
+ },
+ "music": {
+  "file": null,
+  "under_voice_db": -18
+ },
+ "note": "The skill finds author, year and journal in a primary source (PubMed or the journal) and the coach confirms them in the storyboard."
+}
