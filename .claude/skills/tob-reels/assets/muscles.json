@@ -1,0 +1,20 @@
+[
+  {"id":"lats","en":"LATS","ar":"العضلة الظهرية العريضة","views":["back"],"body_template":"lats"},
+  {"id":"chest","en":"CHEST","ar":"عضلات الصدر","views":["front"],"body_template":"chest"},
+  {"id":"front-delts","en":"FRONT DELTS","ar":"الكتف الأمامي","views":["front"],"body_template":"front-delts"},
+  {"id":"side-delts","en":"SIDE DELTS","ar":"الكتف الجانبي","views":["front","back"],"body_template":"side-delts"},
+  {"id":"rear-delts","en":"REAR DELTS","ar":"الكتف الخلفي","views":["back"],"body_template":"rear-delts"},
+  {"id":"biceps","en":"BICEPS","ar":"العضلة ذات الرأسين","views":["front"],"body_template":"biceps"},
+  {"id":"triceps","en":"TRICEPS","ar":"العضلة ثلاثية الرؤوس","views":["back","front"],"body_template":"triceps"},
+  {"id":"forearms","en":"FOREARMS","ar":"عضلات الساعد","views":["front","back"],"body_template":"forearms"},
+  {"id":"abs","en":"ABS","ar":"عضلات البطن","views":["front"],"body_template":"abs"},
+  {"id":"obliques","en":"OBLIQUES","ar":"العضلات المائلة","views":["front"],"body_template":"obliques"},
+  {"id":"traps","en":"TRAPS","ar":"العضلة شبه المنحرفة","views":["back"],"body_template":"traps"},
+  {"id":"upper-back","en":"UPPER BACK","ar":"أعلى الظهر","views":["back"],"body_template":"upper-back"},
+  {"id":"lower-back","en":"LOWER BACK","ar":"أسفل الظهر","views":["back"],"body_template":"lower-back"},
+  {"id":"glutes","en":"GLUTES","ar":"العضلات الألوية","views":["back"],"body_template":"glutes"},
+  {"id":"quads","en":"QUADS","ar":"العضلة الرباعية الرؤوس","views":["front"],"body_template":"quads"},
+  {"id":"hamstrings","en":"HAMSTRINGS","ar":"عضلات الفخذ الخلفية","views":["back"],"body_template":"hamstrings"},
+  {"id":"calves","en":"CALVES","ar":"عضلات السمانة","views":["back","front"],"body_template":"calves"},
+  {"id":"adductors","en":"ADDUCTORS","ar":"العضلات المقرّبة","views":["back"],"body_template":"adductors"}
+]

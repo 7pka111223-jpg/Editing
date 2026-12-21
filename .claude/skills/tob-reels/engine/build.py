@@ -35,6 +35,22 @@ def build(reel_json, out_dir):
                 fx = ({"type": "outline", "color": "chalk", "width": 6, "glow": 12} if p["correct"]
                       else {"type": "tint", "color": "red"})
                 reel.setdefault("effects", []).append({**fx, "in": at, "out": l["out"]})
+    muscles = json.loads((ENGINE.parent / "assets" / "muscles.json").read_text(encoding="utf-8"))
+    for i, m in enumerate(x for x in reel.get("muscles") or [] if x.get("mode") == "figure"):
+        # figure beats (also the on-body fallback) become ordinary anatomy layers
+        info = next((u for u in muscles if u["id"] == m["muscle"]), None)
+        if info is None:
+            raise ValueError(f"unknown muscle '{m['muscle']}': expected one of {', '.join(u['id'] for u in muscles)}")
+        props = {"muscle": m["muscle"], "view": m.get("view") or info["views"][0],
+                 "side": "right" if m.get("side") == "right" else "left", "label_lang": m.get("label_lang") or reel.get("lang", "en")}
+        for k in ("assist", "turn_at"):
+            if k in m:
+                props[k] = m[k]
+        reel["layers"].append({"id": f"figure-{m['muscle']}-{i}", "component": "anatomy", "depth": "front",
+                               "in": m["in"], "out": m["out"], "props": props})
+    if any(l.get("component") == "anatomy" for l in reel["layers"]):
+        reel["_muscles"] = muscles
+        reel["_anatomy"] = {v: (ENGINE.parent / "assets" / "anatomy" / f"{v}.svg").read_text(encoding="utf-8") for v in ("front", "back")}
     root = media_root() / reel.get("name", reel_json.parent.name)
     if reel.get("plate") is not None or reel.get("source") is not None:
         work = root / "work"

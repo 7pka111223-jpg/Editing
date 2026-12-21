@@ -7,6 +7,7 @@ from pathlib import Path
 SK = Path(__file__).resolve().parents[1]
 SCHEMA = json.loads((SK / "schema" / "reel.schema.json").read_text(encoding="utf-8"))
 COACHES = {c["name"]: c for c in json.loads((SK / "assets" / "coaches.json").read_text(encoding="utf-8"))}
+MUSCLE_IDS = {m["id"] for m in json.loads((SK / "assets" / "muscles.json").read_text(encoding="utf-8"))}
 LEVELS = ("WARRIORS", "SPARTANS", "LEGENDS")
 LEVEL_RE = re.compile(r"warrior|spartan|legend", re.I)
 HANDLE = "@tripleonebars"
@@ -57,7 +58,18 @@ def validate(reel):
             why = "format ladies-only-promo" if ladies else f"coach {coach}"
             errs.append(f"On-body muscle '{m.get('muscle')}' at {m.get('in')}s is not allowed for {why}: use the anatomy figure (mode 'figure') instead.")
 
+    def check_muscle(mid, where):
+        if isinstance(mid, str) and mid not in MUSCLE_IDS:
+            errs.append(f"Unknown muscle '{mid}' in {where}: expected one of {', '.join(sorted(MUSCLE_IDS))}.")
+    for i, m in enumerate(reel.get("muscles") or []):
+        if isinstance(m, dict):
+            check_muscle(m.get("muscle"), f"muscles[{i}]")
     for l in reel.get("layers") or []:
+        if isinstance(l, dict) and l.get("component") == "anatomy":
+            pr = l.get("props") or {}
+            check_muscle(pr.get("muscle"), f"layer '{l.get('id')}'")
+            for a in pr.get("assist") or []:
+                check_muscle(a, f"layer '{l.get('id')}' assist")
         if isinstance(l, dict) and l.get("component") in ("level-ladder", "badge"):
             for s in _strings(l.get("props") or {}):
                 if not _level_ok(s):
