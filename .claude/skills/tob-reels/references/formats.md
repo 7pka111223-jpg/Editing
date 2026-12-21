@@ -4,7 +4,10 @@ The 10 formats, each a `templates/<format>.json` skeleton: `beats` (used by `sto
 
 Language: Egyptian Arabic, sometimes mixed with English. Levels are always `WARRIORS`, `SPARTANS`, `LEGENDS`. CTA is always "DM `<keyword>` on Instagram" with `@tripleonebars`; the keyword is set per reel (ask, never guess).
 
-## Rules every format follows (from the Jeff Nippard Shorts analysis)
+## Placeholders and intake
+Every value the user must supply is a `{{PLACEHOLDER}}` (for example `{{KEYWORD}}`, `{{COACH_NAME}}`, `{{CTA_HEADLINE}}`); templates carry no invented copy or offers. Each placeholder is listed in the `fills` field of an `intake` question. Ask the question, replace the placeholder, and delete the `intake` list. `validate.py` fails on any remaining placeholder (naming its JSON path) and on a leftover `intake` list.
+
+## Rules every format follows
 - **Hook at frame 0.** No intro, logo or greeting. The caption is already on screen and the coach is already talking or moving. A hook beat has `hook: true` at `t: 0` with a `caption` and a `hook_pattern` (visual + text + sound). Impact SFX on frame 0.
 - **First cut late** (Jeff's median is 2.7 s). Graphics provide the change, not fast cutting (median 18 cuts a minute).
 - **About 10 SFX per reel**, each on a graphic event: pop (card in), tick (counter), ding (level or right answer), buzz (wrong), whoosh (whip), riser (before a reveal), impact (hook), click (UI), shutter (freeze).

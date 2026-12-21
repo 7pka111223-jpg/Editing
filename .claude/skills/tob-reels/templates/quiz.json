@@ -1,5 +1,5 @@
 {
- "name": "quiz-template",
+ "name": "{{REEL_NAME}}",
  "format": "quiz",
  "lang": "ar",
  "fps": 30,
@@ -16,8 +16,8 @@
    "in": 0,
    "out": 9,
    "props": {
-    "question": "WHICH ONE IS RIGHT?",
-    "answer": "A",
+    "question": "{{QUESTION_1}}",
+    "answer": "{{ANSWER_1}}",
     "correct": false,
     "reveal_at": 6
    }
@@ -29,8 +29,8 @@
    "in": 10,
    "out": 20,
    "props": {
-    "question": "AND THIS ONE?",
-    "answer": "B",
+    "question": "{{QUESTION_2}}",
+    "answer": "{{ANSWER_2}}",
     "correct": true,
     "reveal_at": 6
    }
@@ -42,8 +42,8 @@
    "in": 23,
    "out": 28,
    "props": {
-    "headline": "ANSWER IN THE DMS",
-    "keyword": "KEYWORD"
+    "headline": "{{CTA_HEADLINE}}",
+    "keyword": "{{KEYWORD}}"
    }
   }
  ],
@@ -82,7 +82,7 @@
    "t": 0,
    "label": "Hook: the question",
    "say": "Ask the question with the athletes already in position.",
-   "caption": "WHICH ONE IS RIGHT?",
+   "caption": "{{HOOK_CAPTION}}",
    "components": [
     "q1"
    ],
@@ -96,7 +96,7 @@
    ],
    "hook_pattern": {
     "visual": "question card with athletes lined up in frame",
-    "text": "WHICH ONE IS RIGHT?",
+    "text": "{{HOOK_TEXT}}",
     "sound": "impact on frame 0"
    }
   },
@@ -104,7 +104,7 @@
    "t": 6,
    "label": "Wrong answer",
    "say": "Reveal the wrong one: red tint on that athlete.",
-   "caption": "NOT THAT ONE",
+   "caption": "{{CAPTION_1}}",
    "components": [],
    "hook": false,
    "camera": "locked",
@@ -119,7 +119,7 @@
    "t": 10,
    "label": "Second question",
    "say": "Ask the next one.",
-   "caption": "AND THIS ONE?",
+   "caption": "{{CAPTION_2}}",
    "components": [
     "q2"
    ],
@@ -136,7 +136,7 @@
    "t": 16,
    "label": "Right answer",
    "say": "Reveal the right one: chalk outline plus a check.",
-   "caption": "YES, THIS ONE",
+   "caption": "{{CAPTION_3}}",
    "components": [],
    "hook": false,
    "camera": "locked",
@@ -151,7 +151,7 @@
    "t": 23,
    "label": "CTA",
    "say": "DM your answer.",
-   "caption": "DM US",
+   "caption": "DM {{KEYWORD}}",
    "components": [
     "cta"
    ],
@@ -192,11 +192,92 @@
   },
   {
    "key": "keyword",
-   "ask": "What DM keyword for the call to action?"
+   "ask": "What DM keyword for the call to action?",
+   "fills": [
+    "{{KEYWORD}}"
+   ]
+  },
+  {
+   "key": "answer_1",
+   "ask": "What is the answer shown for question 1?",
+   "fills": [
+    "{{ANSWER_1}}"
+   ]
+  },
+  {
+   "key": "answer_2",
+   "ask": "What is the answer shown for question 2?",
+   "fills": [
+    "{{ANSWER_2}}"
+   ]
+  },
+  {
+   "key": "caption_1",
+   "ask": "What does the caption say for beat 'Wrong answer' (usually from the transcript)?",
+   "fills": [
+    "{{CAPTION_1}}"
+   ]
+  },
+  {
+   "key": "caption_2",
+   "ask": "What does the caption say for beat 'Second question' (usually from the transcript)?",
+   "fills": [
+    "{{CAPTION_2}}"
+   ]
+  },
+  {
+   "key": "caption_3",
+   "ask": "What does the caption say for beat 'Right answer' (usually from the transcript)?",
+   "fills": [
+    "{{CAPTION_3}}"
+   ]
+  },
+  {
+   "key": "cta_headline",
+   "ask": "What is the headline on the call-to-action card?",
+   "fills": [
+    "{{CTA_HEADLINE}}"
+   ]
+  },
+  {
+   "key": "hook_caption",
+   "ask": "What is the hook line the coach says at frame 0 (shown as the caption)?",
+   "fills": [
+    "{{HOOK_CAPTION}}"
+   ]
+  },
+  {
+   "key": "hook_text",
+   "ask": "What is the hook text (the line on screen at frame 0)?",
+   "fills": [
+    "{{HOOK_TEXT}}"
+   ]
+  },
+  {
+   "key": "question_1",
+   "ask": "What is quiz question 1?",
+   "fills": [
+    "{{QUESTION_1}}"
+   ]
+  },
+  {
+   "key": "question_2",
+   "ask": "What is quiz question 2?",
+   "fills": [
+    "{{QUESTION_2}}"
+   ]
+  },
+  {
+   "key": "reel_name",
+   "ask": "What short name should this reel's project folder have?",
+   "fills": [
+    "{{REEL_NAME}}"
+   ]
   }
  ],
  "cta": {
-  "handle": "@tripleonebars"
+  "handle": "@tripleonebars",
+  "keyword": "{{KEYWORD}}"
  },
  "music": {
   "file": null,

@@ -1,5 +1,5 @@
 {
- "name": "athlete-interview-template",
+ "name": "{{REEL_NAME}}",
  "format": "athlete-interview",
  "lang": "ar",
  "fps": 30,
@@ -19,8 +19,8 @@
    "in": 0.3,
    "out": 4,
    "props": {
-    "name": "ATHLETE",
-    "role": "TOB ATHLETE"
+    "name": "{{ATHLETE_NAME}}",
+    "role": "{{ATHLETE_ROLE}}"
    }
   },
   {
@@ -60,8 +60,8 @@
    "in": 34,
    "out": 40,
    "props": {
-    "headline": "TRAIN WITH US",
-    "keyword": "KEYWORD"
+    "headline": "{{CTA_HEADLINE}}",
+    "keyword": "{{KEYWORD}}"
    }
   }
  ],
@@ -92,7 +92,7 @@
    "t": 0,
    "label": "Hook: the quote",
    "say": "Open on the athlete's strongest line.",
-   "caption": "THE STRONGEST LINE",
+   "caption": "{{HOOK_CAPTION}}",
    "components": [
     "who"
    ],
@@ -107,7 +107,7 @@
    ],
    "hook_pattern": {
     "visual": "athlete mid-answer, name card enters at 0.3 s",
-    "text": "<their strongest line>",
+    "text": "{{HOOK_TEXT}}",
     "sound": "impact on frame 0"
    }
   },
@@ -115,7 +115,7 @@
    "t": 4,
    "label": "Question 1",
    "say": "Ask the first question off camera.",
-   "caption": "FIRST QUESTION",
+   "caption": "{{CAPTION_1}}",
    "components": [],
    "hook": false,
    "camera": "locked",
@@ -128,7 +128,7 @@
    "t": 12,
    "label": "Show it",
    "say": "Athlete shows the move; cut to b-roll.",
-   "caption": "SHOW IT",
+   "caption": "{{CAPTION_2}}",
    "components": [
     "broll"
    ],
@@ -145,7 +145,7 @@
    "t": 22,
    "label": "Key moment",
    "say": "Athlete names the key thing.",
-   "caption": "THE KEY THING",
+   "caption": "{{CAPTION_3}}",
    "components": [
     "point"
    ],
@@ -162,7 +162,7 @@
    "t": 30,
    "label": "Advice",
    "say": "Athlete's advice to beginners.",
-   "caption": "MY ADVICE",
+   "caption": "{{CAPTION_4}}",
    "components": [],
    "hook": false,
    "camera": "locked",
@@ -175,7 +175,7 @@
    "t": 34,
    "label": "CTA",
    "say": "DM the keyword.",
-   "caption": "DM US",
+   "caption": "DM {{KEYWORD}}",
    "components": [
     "cta"
    ],
@@ -220,11 +220,85 @@
   },
   {
    "key": "keyword",
-   "ask": "What DM keyword for the call to action?"
+   "ask": "What DM keyword for the call to action?",
+   "fills": [
+    "{{KEYWORD}}"
+   ]
+  },
+  {
+   "key": "athlete_name",
+   "ask": "What name goes on the athlete's name card?",
+   "fills": [
+    "{{ATHLETE_NAME}}"
+   ]
+  },
+  {
+   "key": "athlete_role",
+   "ask": "What role, level or credential goes under the athlete's name?",
+   "fills": [
+    "{{ATHLETE_ROLE}}"
+   ]
+  },
+  {
+   "key": "caption_1",
+   "ask": "What does the caption say for beat 'Question 1' (usually from the transcript)?",
+   "fills": [
+    "{{CAPTION_1}}"
+   ]
+  },
+  {
+   "key": "caption_2",
+   "ask": "What does the caption say for beat 'Show it' (usually from the transcript)?",
+   "fills": [
+    "{{CAPTION_2}}"
+   ]
+  },
+  {
+   "key": "caption_3",
+   "ask": "What does the caption say for beat 'Key moment' (usually from the transcript)?",
+   "fills": [
+    "{{CAPTION_3}}"
+   ]
+  },
+  {
+   "key": "caption_4",
+   "ask": "What does the caption say for beat 'Advice' (usually from the transcript)?",
+   "fills": [
+    "{{CAPTION_4}}"
+   ]
+  },
+  {
+   "key": "cta_headline",
+   "ask": "What is the headline on the call-to-action card?",
+   "fills": [
+    "{{CTA_HEADLINE}}"
+   ]
+  },
+  {
+   "key": "hook_caption",
+   "ask": "What is the hook line the coach says at frame 0 (shown as the caption)?",
+   "fills": [
+    "{{HOOK_CAPTION}}"
+   ]
+  },
+  {
+   "key": "hook_text",
+   "ask": "What is the hook text (the line on screen at frame 0)?",
+   "fills": [
+    "{{HOOK_TEXT}}"
+   ]
+  },
+  {
+   "key": "reel_name",
+   "ask": "What short name should this reel's project folder have?",
+   "fills": [
+    "{{REEL_NAME}}"
+   ]
   }
  ],
  "cta": {
-  "handle": "@tripleonebars"
+  "handle": "@tripleonebars",
+  "keyword": "{{KEYWORD}}"
  },
  "music": {
   "file": null,

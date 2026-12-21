@@ -1,5 +1,5 @@
 {
- "name": "science-fact-template",
+ "name": "{{REEL_NAME}}",
  "format": "science-fact",
  "lang": "ar",
  "fps": 30,
@@ -16,8 +16,8 @@
    "in": 0,
    "out": 3,
    "props": {
-    "text": "STUDY SAYS",
-    "sub": "SOURCE ON SCREEN"
+    "text": "{{HOOK_TITLE}}",
+    "sub": "{{BANNER_SUBTITLE}}"
    }
   },
   {
@@ -38,8 +38,8 @@
    "in": 14,
    "out": 21,
    "props": {
-    "muscle": "lats",
-    "view": "back",
+    "muscle": "{{MUSCLE}}",
+    "view": "{{VIEW}}",
     "side": "right"
    }
   },
@@ -50,8 +50,8 @@
    "in": 27,
    "out": 32,
    "props": {
-    "headline": "MORE SCIENCE IN YOUR DMS",
-    "keyword": "KEYWORD"
+    "headline": "{{CTA_HEADLINE}}",
+    "keyword": "{{KEYWORD}}"
    }
   }
  ],
@@ -82,7 +82,7 @@
    "t": 0,
    "label": "Hook: the finding",
    "say": "State the finding in plain words, mid-gesture.",
-   "caption": "THE SCIENCE SAYS",
+   "caption": "{{HOOK_CAPTION}}",
    "components": [
     "hook-banner"
    ],
@@ -96,7 +96,7 @@
    ],
    "hook_pattern": {
     "visual": "banner with the finding, coach talking",
-    "text": "STUDY SAYS: <the finding>",
+    "text": "{{HOOK_TEXT}}",
     "sound": "impact on frame 0"
    }
   },
@@ -104,7 +104,7 @@
    "t": 6,
    "label": "Evidence",
    "say": "Say it with the author and year.",
-   "caption": "FROM THE STUDY",
+   "caption": "{{CAPTION_1}}",
    "components": [
     "proof"
    ],
@@ -123,7 +123,7 @@
    "t": 14,
    "label": "What it means",
    "say": "Show the muscle involved; say why it matters.",
-   "caption": "WHAT THIS MEANS",
+   "caption": "{{CAPTION_2}}",
    "components": [
     "muscle-fig"
    ],
@@ -140,7 +140,7 @@
    "t": 21,
    "label": "Apply it",
    "say": "Tell them what to do in training.",
-   "caption": "DO THIS",
+   "caption": "{{CAPTION_3}}",
    "components": [],
    "hook": false,
    "camera": "locked",
@@ -153,7 +153,7 @@
    "t": 27,
    "label": "CTA",
    "say": "DM the keyword.",
-   "caption": "DM US",
+   "caption": "DM {{KEYWORD}}",
    "components": [
     "cta"
    ],
@@ -194,15 +194,92 @@
   },
   {
    "key": "muscle",
-   "ask": "Which muscle or movement does the finding relate to?"
+   "ask": "Which muscle or movement does the finding relate to?",
+   "fills": [
+    "{{MUSCLE}}"
+   ]
   },
   {
    "key": "keyword",
-   "ask": "What DM keyword for the call to action?"
+   "ask": "What DM keyword for the call to action?",
+   "fills": [
+    "{{KEYWORD}}"
+   ]
+  },
+  {
+   "key": "banner_subtitle",
+   "ask": "What is the banner sub-line for this beat?",
+   "fills": [
+    "{{BANNER_SUBTITLE}}"
+   ]
+  },
+  {
+   "key": "caption_1",
+   "ask": "What does the caption say for beat 'Evidence' (usually from the transcript)?",
+   "fills": [
+    "{{CAPTION_1}}"
+   ]
+  },
+  {
+   "key": "caption_2",
+   "ask": "What does the caption say for beat 'What it means' (usually from the transcript)?",
+   "fills": [
+    "{{CAPTION_2}}"
+   ]
+  },
+  {
+   "key": "caption_3",
+   "ask": "What does the caption say for beat 'Apply it' (usually from the transcript)?",
+   "fills": [
+    "{{CAPTION_3}}"
+   ]
+  },
+  {
+   "key": "cta_headline",
+   "ask": "What is the headline on the call-to-action card?",
+   "fills": [
+    "{{CTA_HEADLINE}}"
+   ]
+  },
+  {
+   "key": "hook_caption",
+   "ask": "What is the hook line the coach says at frame 0 (shown as the caption)?",
+   "fills": [
+    "{{HOOK_CAPTION}}"
+   ]
+  },
+  {
+   "key": "hook_text",
+   "ask": "What is the hook text (the line on screen at frame 0)?",
+   "fills": [
+    "{{HOOK_TEXT}}"
+   ]
+  },
+  {
+   "key": "hook_title",
+   "ask": "What is the hook title text on screen at frame 0?",
+   "fills": [
+    "{{HOOK_TITLE}}"
+   ]
+  },
+  {
+   "key": "reel_name",
+   "ask": "What short name should this reel's project folder have?",
+   "fills": [
+    "{{REEL_NAME}}"
+   ]
+  },
+  {
+   "key": "view",
+   "ask": "Which anatomy view for that muscle (front or back)?",
+   "fills": [
+    "{{VIEW}}"
+   ]
   }
  ],
  "cta": {
-  "handle": "@tripleonebars"
+  "handle": "@tripleonebars",
+  "keyword": "{{KEYWORD}}"
  },
  "music": {
   "file": null,

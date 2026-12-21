@@ -1,5 +1,5 @@
 {
- "name": "technique-breakdown-template",
+ "name": "{{REEL_NAME}}",
  "format": "technique-breakdown",
  "lang": "ar",
  "fps": 30,
@@ -16,7 +16,7 @@
    "in": 0,
    "out": 2.5,
    "props": {
-    "text": "STOP\nTHIS"
+    "text": "{{HOOK_TITLE}}"
    }
   },
   {
@@ -26,8 +26,8 @@
    "in": 2.6,
    "out": 5.6,
    "props": {
-    "name": "COACH",
-    "role": "TOB COACH"
+    "name": "{{COACH_NAME}}",
+    "role": "{{COACH_ROLE}}"
    }
   },
   {
@@ -37,8 +37,8 @@
    "in": 6,
    "out": 9,
    "props": {
-    "text": "THE FIX",
-    "sub": "ONE CUE"
+    "text": "{{BANNER_TITLE}}",
+    "sub": "{{BANNER_SUBTITLE}}"
    }
   },
   {
@@ -70,7 +70,7 @@
    "props": {
     "kind": "reps",
     "start": 0,
-    "end": 10
+    "end": "{{REP_COUNT}}"
    }
   },
   {
@@ -80,8 +80,8 @@
    "in": 26,
    "out": 30,
    "props": {
-    "headline": "WANT THE FULL PROGRESSION?",
-    "keyword": "KEYWORD"
+    "headline": "{{CTA_HEADLINE}}",
+    "keyword": "{{KEYWORD}}"
    }
   }
  ],
@@ -96,8 +96,7 @@
  "muscles": [
   {
    "mode": "body",
-   "muscle": "chest",
-   "view": "front",
+   "muscle": "{{MUSCLE}}",
    "in": 10,
    "out": 16
   }
@@ -133,7 +132,7 @@
    "t": 0,
    "label": "Hook: the mistake",
    "say": "Say the common mistake in one line, mid-rep (Egyptian Arabic).",
-   "caption": "STOP DOING THIS",
+   "caption": "{{HOOK_CAPTION}}",
    "components": [
     "hook-title"
    ],
@@ -147,7 +146,7 @@
    ],
    "hook_pattern": {
     "visual": "coach already mid-rep; red-free title sits behind the coach (depth sandwich)",
-    "text": "STOP DOING THIS",
+    "text": "{{HOOK_TEXT}}",
     "sound": "impact on frame 0"
    }
   },
@@ -155,7 +154,7 @@
    "t": 2.6,
    "label": "Who",
    "say": "Name yourself in the same breath.",
-   "caption": "I'M COACH",
+   "caption": "{{CAPTION_1}}",
    "components": [
     "coach-card"
    ],
@@ -172,7 +171,7 @@
    "t": 6,
    "label": "The fix",
    "say": "Say the fix in one sentence.",
-   "caption": "THE FIX IS SIMPLE",
+   "caption": "{{CAPTION_2}}",
    "components": [
     "fix-banner"
    ],
@@ -189,7 +188,7 @@
    "t": 9.5,
    "label": "The cue",
    "say": "Demonstrate slowly; name the cue.",
-   "caption": "KEEP YOUR BODY LINE",
+   "caption": "{{CAPTION_3}}",
    "components": [
     "cue-line"
    ],
@@ -202,13 +201,13 @@
     "click",
     "ding"
    ],
-   "muscle": "chest"
+   "muscle": "{{MUSCLE}}"
   },
   {
    "t": 14,
    "label": "Reps",
    "say": "Do the rep count out loud.",
-   "caption": "10 REPS",
+   "caption": "{{CAPTION_4}}",
    "components": [
     "reps"
    ],
@@ -223,7 +222,7 @@
    "t": 22,
    "label": "Recap",
    "say": "One-line recap.",
-   "caption": "THAT'S IT",
+   "caption": "{{CAPTION_5}}",
    "components": [],
    "hook": false,
    "camera": "locked",
@@ -236,7 +235,7 @@
    "t": 26,
    "label": "CTA",
    "say": "Tell them to DM the keyword.",
-   "caption": "DM US",
+   "caption": "DM {{KEYWORD}}",
    "components": [
     "cta"
    ],
@@ -273,15 +272,127 @@
   },
   {
    "key": "muscle",
-   "ask": "Which muscle does the move work (target) and which assist? Is the coach on camera demonstrating it (on-body) or talking (figure)?"
+   "ask": "Which muscle does the move work (target) and which assist? Is the coach on camera demonstrating it (on-body) or talking (figure)?",
+   "fills": [
+    "{{MUSCLE}}"
+   ]
   },
   {
    "key": "keyword",
-   "ask": "What DM keyword for the call to action?"
+   "ask": "What DM keyword for the call to action?",
+   "fills": [
+    "{{KEYWORD}}"
+   ]
+  },
+  {
+   "key": "banner_subtitle",
+   "ask": "What is the banner sub-line for this beat?",
+   "fills": [
+    "{{BANNER_SUBTITLE}}"
+   ]
+  },
+  {
+   "key": "banner_title",
+   "ask": "What is the banner text for this beat?",
+   "fills": [
+    "{{BANNER_TITLE}}"
+   ]
+  },
+  {
+   "key": "caption_1",
+   "ask": "What does the caption say for beat 'Who' (usually from the transcript)?",
+   "fills": [
+    "{{CAPTION_1}}"
+   ]
+  },
+  {
+   "key": "caption_2",
+   "ask": "What does the caption say for beat 'The fix' (usually from the transcript)?",
+   "fills": [
+    "{{CAPTION_2}}"
+   ]
+  },
+  {
+   "key": "caption_3",
+   "ask": "What does the caption say for beat 'The cue' (usually from the transcript)?",
+   "fills": [
+    "{{CAPTION_3}}"
+   ]
+  },
+  {
+   "key": "caption_4",
+   "ask": "What does the caption say for beat 'Reps' (usually from the transcript)?",
+   "fills": [
+    "{{CAPTION_4}}"
+   ]
+  },
+  {
+   "key": "caption_5",
+   "ask": "What does the caption say for beat 'Recap' (usually from the transcript)?",
+   "fills": [
+    "{{CAPTION_5}}"
+   ]
+  },
+  {
+   "key": "coach_name",
+   "ask": "What name goes on the coach's name card?",
+   "fills": [
+    "{{COACH_NAME}}"
+   ]
+  },
+  {
+   "key": "coach_role",
+   "ask": "What role or credential goes under the coach's name?",
+   "fills": [
+    "{{COACH_ROLE}}"
+   ]
+  },
+  {
+   "key": "cta_headline",
+   "ask": "What is the headline on the call-to-action card?",
+   "fills": [
+    "{{CTA_HEADLINE}}"
+   ]
+  },
+  {
+   "key": "hook_caption",
+   "ask": "What is the hook line the coach says at frame 0 (shown as the caption)?",
+   "fills": [
+    "{{HOOK_CAPTION}}"
+   ]
+  },
+  {
+   "key": "hook_text",
+   "ask": "What is the hook text (the line on screen at frame 0)?",
+   "fills": [
+    "{{HOOK_TEXT}}"
+   ]
+  },
+  {
+   "key": "hook_title",
+   "ask": "What is the hook title text on screen at frame 0?",
+   "fills": [
+    "{{HOOK_TITLE}}"
+   ]
+  },
+  {
+   "key": "reel_name",
+   "ask": "What short name should this reel's project folder have?",
+   "fills": [
+    "{{REEL_NAME}}"
+   ]
+  },
+  {
+   "key": "rep_count",
+   "ask": "How many reps will the coach count (a number)?",
+   "fills": [
+    "{{REP_COUNT}}"
+   ]
   }
  ],
  "cta": {
-  "handle": "@tripleonebars"
+  "handle": "@tripleonebars",
+  "keyword": "{{KEYWORD}}"
  },
  "music": {
   "file": null,

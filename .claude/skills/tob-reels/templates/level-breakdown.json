@@ -1,5 +1,5 @@
 {
- "name": "level-breakdown-template",
+ "name": "{{REEL_NAME}}",
  "format": "level-breakdown",
  "lang": "ar",
  "fps": 30,
@@ -79,8 +79,8 @@
    "in": 24,
    "out": 30,
    "props": {
-    "headline": "FIND YOUR LEVEL",
-    "keyword": "KEYWORD"
+    "headline": "{{CTA_HEADLINE}}",
+    "keyword": "{{KEYWORD}}"
    }
   }
  ],
@@ -111,7 +111,7 @@
    "t": 0,
    "label": "Hook: blurred ladder",
    "say": "Tease: which level are you? (levels stay in English).",
-   "caption": "WHICH LEVEL ARE YOU?",
+   "caption": "{{HOOK_CAPTION}}",
    "components": [
     "teaser"
    ],
@@ -125,7 +125,7 @@
    ],
    "hook_pattern": {
     "visual": "blurred level ladder with a ? beside it",
-    "text": "WHICH LEVEL ARE YOU?",
+    "text": "{{HOOK_TEXT}}",
     "sound": "impact on frame 0"
    }
   },
@@ -184,7 +184,7 @@
    "t": 21,
    "label": "Where to start",
    "say": "Tell them how to find their level.",
-   "caption": "FIND YOUR LEVEL",
+   "caption": "{{CAPTION_1}}",
    "components": [],
    "hook": false,
    "camera": "locked",
@@ -197,7 +197,7 @@
    "t": 24,
    "label": "CTA",
    "say": "DM the keyword.",
-   "caption": "DM US",
+   "caption": "DM {{KEYWORD}}",
    "components": [
     "cta"
    ],
@@ -234,11 +234,50 @@
   },
   {
    "key": "keyword",
-   "ask": "What DM keyword for the call to action?"
+   "ask": "What DM keyword for the call to action?",
+   "fills": [
+    "{{KEYWORD}}"
+   ]
+  },
+  {
+   "key": "caption_1",
+   "ask": "What does the caption say for beat 'Where to start' (usually from the transcript)?",
+   "fills": [
+    "{{CAPTION_1}}"
+   ]
+  },
+  {
+   "key": "cta_headline",
+   "ask": "What is the headline on the call-to-action card?",
+   "fills": [
+    "{{CTA_HEADLINE}}"
+   ]
+  },
+  {
+   "key": "hook_caption",
+   "ask": "What is the hook line the coach says at frame 0 (shown as the caption)?",
+   "fills": [
+    "{{HOOK_CAPTION}}"
+   ]
+  },
+  {
+   "key": "hook_text",
+   "ask": "What is the hook text (the line on screen at frame 0)?",
+   "fills": [
+    "{{HOOK_TEXT}}"
+   ]
+  },
+  {
+   "key": "reel_name",
+   "ask": "What short name should this reel's project folder have?",
+   "fills": [
+    "{{REEL_NAME}}"
+   ]
   }
  ],
  "cta": {
-  "handle": "@tripleonebars"
+  "handle": "@tripleonebars",
+  "keyword": "{{KEYWORD}}"
  },
  "music": {
   "file": null,

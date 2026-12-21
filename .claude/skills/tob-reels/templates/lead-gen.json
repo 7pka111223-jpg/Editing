@@ -1,5 +1,5 @@
 {
- "name": "lead-gen-template",
+ "name": "{{REEL_NAME}}",
  "format": "lead-gen",
  "lang": "ar",
  "fps": 30,
@@ -16,7 +16,7 @@
    "in": 0,
    "out": 2.5,
    "props": {
-    "text": "STUCK?"
+    "text": "{{HOOK_TITLE}}"
    }
   },
   {
@@ -42,8 +42,8 @@
    "in": 7,
    "out": 11,
    "props": {
-    "text": "WE FIX IT",
-    "sub": "FREE ADVICE"
+    "text": "{{BANNER_TITLE}}",
+    "sub": "{{BANNER_SUBTITLE}}"
    }
   },
   {
@@ -53,8 +53,8 @@
    "in": 15,
    "out": 24,
    "props": {
-    "headline": "GET THE PLAN",
-    "keyword": "KEYWORD"
+    "headline": "{{CTA_HEADLINE}}",
+    "keyword": "{{KEYWORD}}"
    }
   }
  ],
@@ -89,7 +89,7 @@
    "t": 0,
    "label": "Hook: the pain",
    "say": "Name the pain point in one line.",
-   "caption": "STUCK ON THIS?",
+   "caption": "{{HOOK_CAPTION}}",
    "components": [
     "hook-title"
    ],
@@ -103,7 +103,7 @@
    ],
    "hook_pattern": {
     "visual": "title behind the coach, coach mid-gesture",
-    "text": "STUCK?",
+    "text": "{{HOOK_TEXT}}",
     "sound": "impact on frame 0"
    }
   },
@@ -111,7 +111,7 @@
    "t": 3,
    "label": "The cause",
    "say": "Say why people get stuck.",
-   "caption": "HERE IS WHY",
+   "caption": "{{CAPTION_1}}",
    "components": [
     "ring"
    ],
@@ -128,7 +128,7 @@
    "t": 7,
    "label": "The offer",
    "say": "Say what you will send them.",
-   "caption": "WE FIX IT",
+   "caption": "{{CAPTION_2}}",
    "components": [
     "proof-banner"
    ],
@@ -145,7 +145,7 @@
    "t": 11,
    "label": "How",
    "say": "How to get it: DM.",
-   "caption": "HOW TO GET IT",
+   "caption": "{{CAPTION_3}}",
    "components": [],
    "hook": false,
    "camera": "locked",
@@ -158,7 +158,7 @@
    "t": 15,
    "label": "CTA",
    "say": "DM the keyword.",
-   "caption": "DM US",
+   "caption": "DM {{KEYWORD}}",
    "components": [
     "cta"
    ],
@@ -199,11 +199,85 @@
   },
   {
    "key": "keyword",
-   "ask": "What DM keyword for the call to action?"
+   "ask": "What DM keyword for the call to action?",
+   "fills": [
+    "{{KEYWORD}}"
+   ]
+  },
+  {
+   "key": "banner_subtitle",
+   "ask": "What is the banner sub-line for this beat?",
+   "fills": [
+    "{{BANNER_SUBTITLE}}"
+   ]
+  },
+  {
+   "key": "banner_title",
+   "ask": "What is the banner text for this beat?",
+   "fills": [
+    "{{BANNER_TITLE}}"
+   ]
+  },
+  {
+   "key": "caption_1",
+   "ask": "What does the caption say for beat 'The cause' (usually from the transcript)?",
+   "fills": [
+    "{{CAPTION_1}}"
+   ]
+  },
+  {
+   "key": "caption_2",
+   "ask": "What does the caption say for beat 'The offer' (usually from the transcript)?",
+   "fills": [
+    "{{CAPTION_2}}"
+   ]
+  },
+  {
+   "key": "caption_3",
+   "ask": "What does the caption say for beat 'How' (usually from the transcript)?",
+   "fills": [
+    "{{CAPTION_3}}"
+   ]
+  },
+  {
+   "key": "cta_headline",
+   "ask": "What is the headline on the call-to-action card?",
+   "fills": [
+    "{{CTA_HEADLINE}}"
+   ]
+  },
+  {
+   "key": "hook_caption",
+   "ask": "What is the hook line the coach says at frame 0 (shown as the caption)?",
+   "fills": [
+    "{{HOOK_CAPTION}}"
+   ]
+  },
+  {
+   "key": "hook_text",
+   "ask": "What is the hook text (the line on screen at frame 0)?",
+   "fills": [
+    "{{HOOK_TEXT}}"
+   ]
+  },
+  {
+   "key": "hook_title",
+   "ask": "What is the hook title text on screen at frame 0?",
+   "fills": [
+    "{{HOOK_TITLE}}"
+   ]
+  },
+  {
+   "key": "reel_name",
+   "ask": "What short name should this reel's project folder have?",
+   "fills": [
+    "{{REEL_NAME}}"
+   ]
   }
  ],
  "cta": {
-  "handle": "@tripleonebars"
+  "handle": "@tripleonebars",
+  "keyword": "{{KEYWORD}}"
  },
  "music": {
   "file": null,

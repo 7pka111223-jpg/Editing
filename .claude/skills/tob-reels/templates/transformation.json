@@ -1,5 +1,5 @@
 {
- "name": "transformation-template",
+ "name": "{{REEL_NAME}}",
  "format": "transformation",
  "lang": "ar",
  "fps": 30,
@@ -16,8 +16,8 @@
    "in": 0,
    "out": 3,
    "props": {
-    "before_t": 0.5,
-    "after_t": 12.0,
+    "before_t": "{{BEFORE_TIME}}",
+    "after_t": "{{AFTER_TIME}}",
     "labels": [
      "BEFORE",
      "AFTER"
@@ -31,8 +31,8 @@
    "in": 3.2,
    "out": 6.2,
    "props": {
-    "name": "ATHLETE",
-    "role": "TOB ATHLETE"
+    "name": "{{ATHLETE_NAME}}",
+    "role": "{{ATHLETE_ROLE}}"
    }
   },
   {
@@ -43,8 +43,8 @@
    "out": 14,
    "props": {
     "from": 0,
-    "to": 6,
-    "unit": "MONTHS",
+    "to": "{{MONTHS}}",
+    "unit": "{{TIME_UNIT}}",
     "mono": true,
     "dur": 1.5
    }
@@ -72,8 +72,8 @@
    "in": 25,
    "out": 30,
    "props": {
-    "headline": "START YOUR OWN",
-    "keyword": "KEYWORD"
+    "headline": "{{CTA_HEADLINE}}",
+    "keyword": "{{KEYWORD}}"
    }
   }
  ],
@@ -111,7 +111,7 @@
    "t": 0,
    "label": "Hook: before/after flash",
    "say": "Open on the athlete's result line.",
-   "caption": "6 MONTHS. LOOK.",
+   "caption": "{{HOOK_CAPTION}}",
    "components": [
     "flash"
    ],
@@ -125,7 +125,7 @@
    ],
    "hook_pattern": {
     "visual": "before/after split flash",
-    "text": "<result in the athlete's words>",
+    "text": "{{HOOK_TEXT}}",
     "sound": "impact on frame 0"
    }
   },
@@ -133,7 +133,7 @@
    "t": 3.2,
    "label": "Who",
    "say": "Athlete says their name and starting point.",
-   "caption": "MEET THE ATHLETE",
+   "caption": "{{CAPTION_1}}",
    "components": [
     "who"
    ],
@@ -150,7 +150,7 @@
    "t": 7,
    "label": "The time",
    "say": "Athlete says how long it took.",
-   "caption": "IT TOOK 6 MONTHS",
+   "caption": "{{CAPTION_2}}",
    "components": [
     "months"
    ],
@@ -168,7 +168,7 @@
    "t": 15,
    "label": "The level",
    "say": "Say which TOB level they reached.",
-   "caption": "NOW A WARRIOR",
+   "caption": "{{CAPTION_3}}",
    "components": [
     "level"
    ],
@@ -185,7 +185,7 @@
    "t": 25,
    "label": "CTA",
    "say": "DM the keyword.",
-   "caption": "DM US",
+   "caption": "DM {{KEYWORD}}",
    "components": [
     "cta"
    ],
@@ -230,11 +230,106 @@
   },
   {
    "key": "keyword",
-   "ask": "What DM keyword for the call to action?"
+   "ask": "What DM keyword for the call to action?",
+   "fills": [
+    "{{KEYWORD}}"
+   ]
+  },
+  {
+   "key": "after_time",
+   "ask": "At what time in the footage is the AFTER frame (seconds)?",
+   "fills": [
+    "{{AFTER_TIME}}"
+   ]
+  },
+  {
+   "key": "athlete_name",
+   "ask": "What name goes on the athlete's name card?",
+   "fills": [
+    "{{ATHLETE_NAME}}"
+   ]
+  },
+  {
+   "key": "athlete_role",
+   "ask": "What role, level or credential goes under the athlete's name?",
+   "fills": [
+    "{{ATHLETE_ROLE}}"
+   ]
+  },
+  {
+   "key": "before_time",
+   "ask": "At what time in the footage is the BEFORE frame (seconds)?",
+   "fills": [
+    "{{BEFORE_TIME}}"
+   ]
+  },
+  {
+   "key": "caption_1",
+   "ask": "What does the caption say for beat 'Who' (usually from the transcript)?",
+   "fills": [
+    "{{CAPTION_1}}"
+   ]
+  },
+  {
+   "key": "caption_2",
+   "ask": "What does the caption say for beat 'The time' (usually from the transcript)?",
+   "fills": [
+    "{{CAPTION_2}}"
+   ]
+  },
+  {
+   "key": "caption_3",
+   "ask": "What does the caption say for beat 'The level' (usually from the transcript)?",
+   "fills": [
+    "{{CAPTION_3}}"
+   ]
+  },
+  {
+   "key": "cta_headline",
+   "ask": "What is the headline on the call-to-action card?",
+   "fills": [
+    "{{CTA_HEADLINE}}"
+   ]
+  },
+  {
+   "key": "hook_caption",
+   "ask": "What is the hook line the coach says at frame 0 (shown as the caption)?",
+   "fills": [
+    "{{HOOK_CAPTION}}"
+   ]
+  },
+  {
+   "key": "hook_text",
+   "ask": "What is the hook text (the line on screen at frame 0)?",
+   "fills": [
+    "{{HOOK_TEXT}}"
+   ]
+  },
+  {
+   "key": "months",
+   "ask": "How many months or weeks did the transformation take (a number)?",
+   "fills": [
+    "{{MONTHS}}"
+   ]
+  },
+  {
+   "key": "reel_name",
+   "ask": "What short name should this reel's project folder have?",
+   "fills": [
+    "{{REEL_NAME}}"
+   ]
+  },
+  {
+   "key": "time_unit",
+   "ask": "Which unit for the time counter (MONTHS or WEEKS)?",
+   "fills": [
+    "{{TIME_UNIT}}"
+   ]
   }
  ],
  "cta": {
-  "handle": "@tripleonebars"
+  "handle": "@tripleonebars",
+  "keyword": "{{KEYWORD}}"
  },
  "music": {
   "file": null,

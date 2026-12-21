@@ -1,4 +1,5 @@
 ﻿import json
+import re
 import sys
 from pathlib import Path
 
@@ -20,10 +21,29 @@ def load(fmt):
     return json.loads((TEMPLATES / f"{fmt}.json").read_text(encoding="utf-8"))
 
 
-def filled(fmt):
-    """The template with the intake answers a coach would give."""
-    r = load(fmt)
-    r["coach"] = "Farah" if fmt == "ladies-only-promo" else "Bebo"
+VALUES = {"MONTHS": 6, "BEFORE_TIME": 0.5, "AFTER_TIME": 12.0, "REP_COUNT": 10, "MUSCLE": "chest", "VIEW": "front",
+          "KEYWORD": "TESTKEY", "TIME_UNIT": "MONTHS"}
+PH = re.compile(r"\{\{([A-Z0-9_]+)\}\}")
+
+
+def fill(v):
+    if isinstance(v, str):
+        m = PH.fullmatch(v)
+        if m and m.group(1) in VALUES:
+            return VALUES[m.group(1)]
+        return PH.sub(lambda m: str(VALUES.get(m.group(1), m.group(1).title().replace("_", " "))), v)
+    if isinstance(v, dict):
+        return {k: fill(x) for k, x in v.items()}
+    if isinstance(v, list):
+        return [fill(x) for x in v]
+    return v
+
+
+def filled(fmt, coach=None):
+    """The template with the intake answers a coach would give (every placeholder filled, intake consumed)."""
+    r = fill(load(fmt))
+    del r["intake"]
+    r["coach"] = coach or ("Farah" if fmt == "ladies-only-promo" else "Bebo")
     r["transcript"] = {"file": "t.srt", "kind": "srt"}
     if fmt in ("science-fact", "myth-busting"):
         r["claims"] = [dict(CLAIM)]
@@ -33,6 +53,33 @@ def filled(fmt):
 @pytest.mark.parametrize("fmt", FORMATS)
 def test_template_validates_once_filled(fmt):
     assert validate(filled(fmt)) == []
+
+
+@pytest.mark.parametrize("fmt", FORMATS)
+def test_unfilled_template_fails_naming_placeholders(fmt):
+    r = load(fmt)
+    r["coach"] = "Bebo"
+    r["transcript"] = {"file": "t.srt", "kind": "srt"}
+    if fmt in ("science-fact", "myth-busting"):
+        r["claims"] = [dict(CLAIM)]
+    errs = validate(r)
+    text = "\n".join(errs)
+    assert "template 'intake' list" in text
+    for ph in set(re.findall(r"\{\{[A-Z0-9_]+\}\}", json.dumps({k: v for k, v in r.items() if k != "intake"}))):
+        assert f"Unfilled placeholder {ph} at" in text, ph
+
+
+@pytest.mark.parametrize("fmt", FORMATS)
+def test_every_placeholder_has_an_intake_question(fmt):
+    r = load(fmt)
+    asked = {f for q in r["intake"] for f in q.get("fills", [])}
+    used = set(re.findall(r"\{\{[A-Z0-9_]+\}\}", json.dumps({k: v for k, v in r.items() if k != "intake"})))
+    assert used <= asked, used - asked
+
+
+def test_female_coach_technique_breakdown_needs_figure():
+    errs = validate(filled("technique-breakdown", coach="Farah"))
+    assert any("anatomy figure" in e for e in errs)
 
 
 @pytest.mark.parametrize("fmt", FORMATS)

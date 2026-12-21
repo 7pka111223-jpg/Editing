@@ -1,5 +1,5 @@
 {
- "name": "ladies-only-promo-template",
+ "name": "{{REEL_NAME}}",
  "format": "ladies-only-promo",
  "lang": "ar",
  "fps": 30,
@@ -16,7 +16,7 @@
    "in": 0,
    "out": 2.5,
    "props": {
-    "text": "LADIES\nONLY"
+    "text": "{{HOOK_TITLE}}"
    }
   },
   {
@@ -26,20 +26,8 @@
    "in": 3,
    "out": 6,
    "props": {
-    "name": "COACH",
-    "role": "TOB COACH"
-   }
-  },
-  {
-   "id": "muscle-fig",
-   "component": "anatomy",
-   "depth": "front",
-   "in": 7,
-   "out": 13,
-   "props": {
-    "muscle": "glutes",
-    "view": "back",
-    "side": "right"
+    "name": "{{COACH_NAME}}",
+    "role": "{{COACH_ROLE}}"
    }
   },
   {
@@ -49,8 +37,8 @@
    "in": 16,
    "out": 24,
    "props": {
-    "headline": "BOOK YOUR SPOT",
-    "keyword": "LADIES"
+    "headline": "{{CTA_HEADLINE}}",
+    "keyword": "{{KEYWORD}}"
    }
   }
  ],
@@ -65,15 +53,14 @@
  "muscles": [
   {
    "mode": "figure",
-   "muscle": "glutes",
-   "view": "back",
-   "side": "right",
+   "muscle": "{{MUSCLE}}",
    "in": 7,
    "out": 13
   }
  ],
  "cta": {
-  "handle": "@tripleonebars"
+  "handle": "@tripleonebars",
+  "keyword": "{{KEYWORD}}"
  },
  "sfx": [
   {
@@ -98,7 +85,7 @@
    "t": 0,
    "label": "Hook: Ladies Only",
    "say": "Open by calling the women it is for.",
-   "caption": "LADIES ONLY CLASS",
+   "caption": "{{HOOK_CAPTION}}",
    "components": [
     "hook-title"
    ],
@@ -112,7 +99,7 @@
    ],
    "hook_pattern": {
     "visual": "title behind the coach, coach mid-gesture",
-    "text": "LADIES ONLY",
+    "text": "{{HOOK_TEXT}}",
     "sound": "impact on frame 0"
    }
   },
@@ -120,7 +107,7 @@
    "t": 3,
    "label": "Who",
    "say": "Name the coach.",
-   "caption": "WITH COACH",
+   "caption": "{{CAPTION_1}}",
    "components": [
     "coach-card"
    ],
@@ -137,10 +124,8 @@
    "t": 7,
    "label": "What you train",
    "say": "Say what the class trains (anatomy figure only, never on-body).",
-   "caption": "WHAT YOU TRAIN",
-   "components": [
-    "muscle-fig"
-   ],
+   "caption": "{{CAPTION_2}}",
+   "components": [],
    "hook": false,
    "camera": "locked",
    "framing": "left",
@@ -149,13 +134,13 @@
    "sfx": [
     "pop"
    ],
-   "muscle": "glutes"
+   "muscle": "{{MUSCLE}}"
   },
   {
    "t": 12,
    "label": "When and where",
    "say": "Day, time, branch.",
-   "caption": "DAY, TIME, BRANCH",
+   "caption": "{{CAPTION_3}}",
    "components": [],
    "hook": false,
    "camera": "locked",
@@ -168,7 +153,7 @@
    "t": 16,
    "label": "CTA",
    "say": "DM LADIES.",
-   "caption": "DM LADIES",
+   "caption": "DM {{KEYWORD}}",
    "components": [
     "cta"
    ],
@@ -205,11 +190,87 @@
   },
   {
    "key": "muscle",
-   "ask": "Which muscle does the class focus on? (shown with the anatomy figure; on-body highlights are never used in Ladies Only)"
+   "ask": "Which muscle does the class focus on? (shown with the anatomy figure; on-body highlights are never used in Ladies Only)",
+   "fills": [
+    "{{MUSCLE}}"
+   ]
   },
   {
    "key": "keyword",
-   "ask": "What DM keyword? (the last one used was LADIES)"
+   "ask": "What DM keyword? (the last one used was LADIES)",
+   "fills": [
+    "{{KEYWORD}}"
+   ]
+  },
+  {
+   "key": "caption_1",
+   "ask": "What does the caption say for beat 'Who' (usually from the transcript)?",
+   "fills": [
+    "{{CAPTION_1}}"
+   ]
+  },
+  {
+   "key": "caption_2",
+   "ask": "What does the caption say for beat 'What you train' (usually from the transcript)?",
+   "fills": [
+    "{{CAPTION_2}}"
+   ]
+  },
+  {
+   "key": "caption_3",
+   "ask": "What does the caption say for beat 'When and where' (usually from the transcript)?",
+   "fills": [
+    "{{CAPTION_3}}"
+   ]
+  },
+  {
+   "key": "coach_name",
+   "ask": "What name goes on the coach's name card?",
+   "fills": [
+    "{{COACH_NAME}}"
+   ]
+  },
+  {
+   "key": "coach_role",
+   "ask": "What role or credential goes under the coach's name?",
+   "fills": [
+    "{{COACH_ROLE}}"
+   ]
+  },
+  {
+   "key": "cta_headline",
+   "ask": "What is the headline on the call-to-action card?",
+   "fills": [
+    "{{CTA_HEADLINE}}"
+   ]
+  },
+  {
+   "key": "hook_caption",
+   "ask": "What is the hook line the coach says at frame 0 (shown as the caption)?",
+   "fills": [
+    "{{HOOK_CAPTION}}"
+   ]
+  },
+  {
+   "key": "hook_text",
+   "ask": "What is the hook text (the line on screen at frame 0)?",
+   "fills": [
+    "{{HOOK_TEXT}}"
+   ]
+  },
+  {
+   "key": "hook_title",
+   "ask": "What is the hook title text on screen at frame 0?",
+   "fills": [
+    "{{HOOK_TITLE}}"
+   ]
+  },
+  {
+   "key": "reel_name",
+   "ask": "What short name should this reel's project folder have?",
+   "fills": [
+    "{{REEL_NAME}}"
+   ]
   }
  ],
  "music": {

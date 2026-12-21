@@ -21,6 +21,20 @@ def _level_ok(s):
     return not LEVEL_RE.search(s) or s in LEVELS
 
 
+PLACEHOLDER_RE = re.compile(r"\{\{[A-Za-z0-9_ ]+\}\}")
+
+
+def _paths(v, p=""):
+    if isinstance(v, str):
+        yield p, v
+    elif isinstance(v, dict):
+        for k, x in v.items():
+            yield from _paths(x, f"{p}/{k}" if p else str(k))
+    elif isinstance(v, list):
+        for i, x in enumerate(v):
+            yield from _paths(x, f"{p}/{i}" if p else str(i))
+
+
 def _strings(v):
     if isinstance(v, str):
         yield v
@@ -40,6 +54,14 @@ def validate(reel):
         errs.append(f"Schema: {where}: {e.message}")
     if not isinstance(reel, dict):
         return errs
+
+    if "intake" in reel:
+        errs.append("reel.json still has the template 'intake' list: ask the user every intake question, fill the answers in, then delete 'intake'.")
+    for path, s in _paths(reel):
+        if path.startswith("intake"):
+            continue
+        for ph in dict.fromkeys(PLACEHOLDER_RE.findall(s)):
+            errs.append(f"Unfilled placeholder {ph} at {path}: ask the user for this value and replace it (the template's intake lists the question).")
 
     if not reel.get("transcript"):
         errs.append("Missing transcript: which transcript file (SRT/VTT/text) should I use, or should I run Whisper large-v3?")
