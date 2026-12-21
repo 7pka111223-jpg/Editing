@@ -69,6 +69,8 @@ def http_download(url, dest):
 def ok_item(it):
     lic = (it.get("license") or "").lower()
     dur = it.get("duration")
+    if lic == "by" and not (it.get("creator") or "").strip():
+        return False  # CC-BY needs an attributable creator
     return lic in ALLOWED and dur is not None and 0 < dur <= MAX_MS
 
 

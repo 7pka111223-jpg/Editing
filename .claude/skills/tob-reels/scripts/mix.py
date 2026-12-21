@@ -27,6 +27,8 @@ TARGET_LUFS = -14.0
 TARGET_TP = -1.5  # internal margin; delivery requires <= -1 dBTP after resample/encode
 ROLE_DB = {"impact": -8, "whoosh": -10, "pop": -14, "tick": -16, "ding": -12, "buzz": -12, "riser": -14,
            "click": -16, "shutter": -14}
+DRIFT_LU = 0.3
+MAX_TP = -1.0
 DEFAULT_UNDER_VOICE_DB = -18
 MUSIC_GAP_OFFSET_DB = 10  # music sits this much louder in gaps; the sidechain pulls it ~10 dB+ down under speech
 STEREO = f"aformat=sample_fmts=fltp:sample_rates={SR}:channel_layouts=stereo"
@@ -57,7 +59,30 @@ def _lufs(path):
     return float(m[-1]) if m and m[-1] != "-inf" else None
 
 
+def _measure(path):
+    err = ff(["-i", path, "-af", "ebur128=peak=true", "-f", "null", "-"], capture=True)
+    s = err[err.rfind("Summary:"):]
+    i, tp = re.search(r"I:\s+(-?[\d.]+|-inf) LUFS", s), re.search(r"Peak:\s+(-?[\d.]+|-inf) dBFS", s)
+    f = lambda m: float(m.group(1)) if m and "inf" not in m.group(1) else None
+    return f(i), f(tp)
+
+
 def _master(src, dst):
+    """loudnorm, then verify and trim any drift beyond DRIFT_LU (peak-safe)."""
+    _loudnorm(src, dst)
+    i, tp = _measure(dst)
+    if i is None or abs(i - TARGET_LUFS) <= DRIFT_LU:
+        return
+    gain = TARGET_LUFS - i
+    if tp is not None and tp + gain > MAX_TP:
+        gain = MAX_TP - tp
+        print(f"warning: {Path(dst).name} loudness limited by true peak ({i + gain:.2f} LUFS)", file=sys.stderr)
+    tmp = Path(dst).with_suffix(".fix.wav")
+    ff(["-i", dst, "-af", f"volume={gain:.3f}dB", "-ar", SR, "-c:a", "pcm_s16le", tmp])
+    tmp.replace(dst)
+
+
+def _loudnorm(src, dst):
     """Two-pass loudnorm (linear where the signal allows) to -14 LUFS / TP margin."""
     base = f"loudnorm=I={TARGET_LUFS}:TP={TARGET_TP}:LRA=11"
     err = ff(["-i", src, "-af", base + ":print_format=json", "-f", "null", "-"], capture=True)

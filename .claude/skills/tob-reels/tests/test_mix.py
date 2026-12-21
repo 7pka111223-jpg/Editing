@@ -30,7 +30,8 @@ def test_mix_loudness(tmp_path, media_root):
     out = mixmod.mix(_reel(tmp_path))
     for k in ("with_music", "no_music"):
         i, tp = loudness(out[k])
-        assert abs(i - -14) <= 1, (k, i)
+        print(k, i, tp)
+        assert abs(i - -14) <= 0.5, (k, i)
         assert tp <= -1.0, (k, tp)
 
 
