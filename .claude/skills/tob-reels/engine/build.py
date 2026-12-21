@@ -25,11 +25,20 @@ def build(reel_json, out_dir):
     reel.setdefault("size", [1080, 1920])
     reel.setdefault("layers", [])
     root = media_root() / reel.get("name", reel_json.parent.name)
-    if reel.get("plate") is not None:
+    if reel.get("plate") is not None or reel.get("source") is not None:
+        work = root / "work"
+
+        def frames(sub):
+            d = work / sub
+            return sorted(int(p.stem) for p in d.glob("*.*") if p.stem.isdigit()) if d.is_dir() else []
         reel["_media"] = {
             "root": root.as_uri(),
-            "plate": (root / "work" / "plate").as_uri(),
-            "cutout": (root / "work" / "cutout").as_uri(),
+            "plate": (work / "plate").as_uri(),
+            "cut": (work / "cut").as_uri(),
+            "matte": (work / "matte").as_uri(),
+            "plate_frames": len(frames("plate")),
+            "cut_frames": frames("cut"),
+            "matte_frames": frames("matte"),
         }
     tokens = json.loads((DESIGN / "tokens.json").read_text(encoding="utf-8"))
     css = (DESIGN / "tokens.css").read_text(encoding="utf-8")
