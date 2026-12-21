@@ -33,11 +33,23 @@ TONEMAP = ("zscale=t=linear:npl=100,format=gbrpf32le,tonemap=hable:desat=0,"
 
 def probe(path):
     r = subprocess.run(["ffprobe", "-v", "error", "-select_streams", "v:0", "-show_entries",
-                        "stream=color_transfer:format=duration", "-of", "json", str(path)],
+                        "stream=color_transfer,color_space,color_primaries:format=duration", "-of", "json", str(path)],
                        capture_output=True, text=True)
     j = json.loads(r.stdout)
-    return {"trc": (j.get("streams") or [{}])[0].get("color_transfer", ""),
+    s0 = (j.get("streams") or [{}])[0]
+    return {"trc": s0.get("color_transfer", ""), "space": s0.get("color_space", ""), "prim": s0.get("color_primaries", ""),
             "duration": float(j.get("format", {}).get("duration") or 0)}
+
+
+def _colour_chain(info):
+    """Always normalise to SDR BT.709: HDR is tone-mapped; SDR is converted from its tagged matrix/primaries
+    (untagged is assumed BT.709). The JPEG stage (yuvj420p, JFIF = BT.601 matrix) is what browsers decode."""
+    if info["trc"] in HDR_TRC:
+        return TONEMAP
+    pin = {"bt2020": "2020", "smpte170m": "170m", "bt470bg": "470bg"}.get(info["prim"], "709")
+    min_ = {"bt2020nc": "2020_ncl", "smpte170m": "170m", "bt470bg": "470bg"}.get(info["space"], "709")
+    tin = {"smpte170m": "601", "bt470bg": "601"}.get(info["trc"], "709")
+    return f"zscale=min={min_}:pin={pin}:tin={tin}:rin=tv:m=bt709:p=bt709:t=bt709:r=tv,format=yuv420p"
 
 
 def _frames(a, b, n):
@@ -72,10 +84,11 @@ def _extract_plate(src, reel, work, n):
     shutil.rmtree(d, ignore_errors=True)
     d.mkdir(parents=True)
     info = probe(src)
-    vf = [TONEMAP] if info["trc"] in HDR_TRC else []
+    vf = [_colour_chain(info)]
     w, h = reel.get("size", [1080, 1920])
     vf += [f"fps={FPS}", f"scale={w}:{h}:force_original_aspect_ratio=increase", f"crop={w}:{h}",
-           "tpad=stop_mode=clone:stop_duration=2", "format=yuvj420p"]
+           "tpad=stop_mode=clone:stop_duration=2",
+           "scale=in_range=tv:out_range=pc:in_color_matrix=bt709:out_color_matrix=smpte170m", "format=yuvj420p"]
     cmd = ["ffmpeg", "-y", "-v", "error", "-ss", str(reel["source"].get("in", 0)), "-i", str(src),
            "-an", "-vf", ",".join(vf), "-frames:v", str(n), "-q:v", "2", "-start_number", "0",
            str(d / "%05d.jpg")]
