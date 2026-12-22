@@ -180,7 +180,12 @@ install_tobreels() {
     [ "$DARWIN" = 1 ] && echo "  macOS: brew install ffmpeg-full && export PATH=\"\$(brew --prefix ffmpeg-full)/bin:\$PATH\"" >&2
     return 1
   fi
-  if stamp_ok "$stamp" && [ -s "$model" ] && [ -d "$eng/node_modules" ]; then echo "tobreels: already installed"; return; fi
+  if stamp_ok "$stamp" && [ -s "$model" ] && [ -d "$eng/node_modules" ]; then
+    echo "tobreels: already installed"
+    py="$venv/bin/python"; [ -x "$py" ] || py="$venv/Scripts/python.exe"
+    tobreels_sfx "$py"
+    return
+  fi
   need_python || return 1
   rm -f "$stamp"
   [ -d "$venv" ] || "$PYTHON" -m venv "$venv"
@@ -195,6 +200,15 @@ install_tobreels() {
   fi
   sha256sum "$eng/package.json" "$0" > "$stamp"
   echo "tobreels: installed -> $venv (pose model: $model; optional: pip install openai-whisper for --allow-whisper)"
+  tobreels_sfx "$py"
+}
+
+# Sound effects: download the committed manifest's CC0/CC-BY files into TOB_MEDIA/sfx (skips files already there).
+# A network failure only warns, so the rest of the install still counts; rerun the command it prints.
+tobreels_sfx() {
+  local sk="$ROOT/.claude/skills/tob-reels/scripts/sfx_kit.py"
+  echo "tobreels: syncing sound effects"
+  "$1" "$sk" sync || echo "tobreels: WARNING some sound effects are missing; rerun: $1 $sk sync" >&2
 }
 
 for t in "$@"; do

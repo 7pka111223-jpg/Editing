@@ -54,7 +54,7 @@ def test_skill_required_words():
     assert "ask" in low and "never guess" in low
     assert "whisper" in low and "only when the user asks" in low
     for w in ("@tripleonebars", "WARRIORS", "SPARTANS", "LEGENDS", "unproven on real TOB footage",
-              "sfx_kit.py fetch"):
+              "sfx_kit.py sync"):
         assert w in SKILL, w
 
 

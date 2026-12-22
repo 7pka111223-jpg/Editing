@@ -59,8 +59,10 @@ Then install only the heavy models you need: `bash scripts/install-ml.sh roto|as
   `zscale` filter that iPhone colour conversion needs), and install Google Chrome (or run
   `npx playwright install chromium` in `.claude/skills/tob-reels/engine`). Then run the same two commands.
 
-The first time you mix a `tob-reels` reel, fetch its sound effects (they stay outside git):
-`<venv python> .claude/skills/tob-reels/scripts/sfx_kit.py fetch`.
+`install-ml.sh tobreels` also downloads the 18 credited CC0/CC-BY sound effects listed in
+`.claude/skills/tob-reels/assets/sfx/manifest.json` into `TOB_MEDIA/sfx/` (outside git), re-checking each licence.
+Re-running it fills in any that are missing. If the network drops, it prints the command to retry:
+`<venv python> .claude/skills/tob-reels/scripts/sfx_kit.py sync`.
 
 ## Layout
 

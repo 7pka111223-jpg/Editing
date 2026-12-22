@@ -69,6 +69,36 @@ def test_fetch_skips_when_by_id_record_fails(tmp_path, monkeypatch):
     assert json.loads((tmp_path / "m.json").read_text(encoding="utf-8"))[0]["id"] == "id3"
 
 
+def test_sync_downloads_only_missing_manifest_items(tmp_path):
+    manifest = [{"role": "click", "id": "id1", "license": "cc0", "creator": "c", "url": "u", "file": "click_1.wav"},
+                {"role": "click", "id": "id2", "license": "by", "creator": "c", "url": "u", "file": "click_2.mp3"},
+                {"role": "pop", "id": "id3", "license": "by", "creator": "c", "url": "u", "file": "pop_1.mp3"}]
+    mpath = tmp_path / "manifest.json"
+    mpath.write_text(json.dumps(manifest), encoding="utf-8")
+    before = mpath.read_bytes()
+    out = tmp_path / "sfx"
+    out.mkdir()
+    (out / "click_1.wav").write_bytes(b"already here")
+    by_id = {"id2": _item(2, "by"), "id3": dict(_item(3, "by"), license="by-nc")}  # id3 lost its CC-BY licence
+    asked, downloaded = [], []
+
+    def get_json(url):
+        i = url.rstrip("/").rsplit("/", 1)[1]
+        asked.append(i)
+        return by_id[i]
+
+    def download(url, dest):
+        downloaded.append((url, Path(dest).name))
+        Path(dest).write_bytes(b"audio")
+
+    missing = sfx_kit.sync(out, mpath, get_json, download, delay=0, log=lambda *_: None)
+    assert asked == ["id2", "id3"]                                    # present file not re-verified or re-downloaded
+    assert downloaded == [("https://x/2.mp3", "click_2.mp3.part")]
+    assert (out / "click_2.mp3").read_bytes() == b"audio"             # saved under the manifest's file name
+    assert not (out / "pop_1.mp3").exists() and [m["id"] for m in missing] == ["id3"]
+    assert mpath.read_bytes() == before                               # manifest never rewritten
+
+
 def test_onset_and_peak(tmp_path):
     x = np.zeros(SR // 2, dtype="<f4")
     x[SR // 10:SR // 10 + 100] = 0.5

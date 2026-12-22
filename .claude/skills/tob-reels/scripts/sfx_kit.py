@@ -1,7 +1,11 @@
-"""SFX kit: `sfx_kit.py fetch` builds assets/sfx/manifest.json + CREDITS.md and downloads the files to TOB_MEDIA/sfx/.
+"""SFX kit for tob-reels. Audio files live in TOB_MEDIA/sfx/ and never go into git.
 
-Only CC0 and CC-BY items (Openverse, source freesound, <= 3 s) are accepted; each pick's licence is re-verified by ID
-against /v1/audio/<id>/ before download. Audio files never go into git.
+`sfx_kit.py sync`  downloads the sounds listed in the committed assets/sfx/manifest.json that are missing locally
+                   (run automatically by `scripts/install-ml.sh tobreels`).
+`sfx_kit.py fetch` searches Openverse again and rebuilds manifest.json + CREDITS.md (only to change the sound set).
+
+Only CC0 and CC-BY items (Openverse, source freesound, <= 3 s) are accepted; each item's licence is re-verified by ID
+against /v1/audio/<id>/ before download.
 """
 import argparse
 import json
@@ -181,11 +185,54 @@ def credits_md(manifest):
     return "\n".join(lines) + "\n"
 
 
+def sync(out_dir=None, manifest_path=None, get_json=http_json, download=http_download, delay=1.0, log=print):
+    """Download the committed manifest's items that are missing from TOB_MEDIA/sfx, under their manifest file names.
+
+    Each missing item's licence is re-verified by ID first; the manifest and CREDITS.md are never rewritten, so every
+    machine gets the same, already-credited sounds. Returns the list of manifest entries still missing afterwards.
+    """
+    out_dir = Path(out_dir or media_root() / "sfx")
+    out_dir.mkdir(parents=True, exist_ok=True)
+    manifest_path = Path(manifest_path or SK / "assets" / "sfx" / "manifest.json")
+    manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+    missing = []
+    for m in manifest:
+        dest = out_dir / m["file"]
+        if dest.is_file() and dest.stat().st_size > 0:
+            continue
+        try:
+            v = verify(m, get_json, delay)
+            if not v:
+                log(f"  {m['file']}: {m['id']} is no longer CC0/CC-BY or too long; skipped (run `fetch` to replace)")
+                missing.append(m)
+                continue
+            part = dest.with_name(dest.name + ".part")
+            for attempt in (1, 2):  # one retry: transient resets (e.g. WinError 10054) are common on this network
+                try:
+                    download(v["url"], part)
+                    break
+                except OSError:
+                    if attempt == 2:
+                        raise
+                    time.sleep(2)
+            part.replace(dest)
+            log(f"  {m['file']}: downloaded ({m['id']})")
+        except Exception as e:
+            log(f"  {m['file']}: download failed: {e}")
+            missing.append(m)
+    return missing
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__)
     sub = ap.add_subparsers(dest="cmd", required=True)
-    sub.add_parser("fetch")
-    ap.parse_args(argv)
+    sub.add_parser("fetch", help="search Openverse, rebuild manifest.json + CREDITS.md, download")
+    sub.add_parser("sync", help="download the committed manifest's missing files (used by install-ml.sh tobreels)")
+    args = ap.parse_args(argv)
+    if args.cmd == "sync":
+        missing = sync()
+        print(f"sfx: {'all files present' if not missing else f'{len(missing)} missing'} in {media_root() / 'sfx'}")
+        return 1 if missing else 0
     m = fetch()
     missing = [r for r in ROLES if not any(i["role"] == r for i in m)]
     print(f"{len(m)} items; roles missing: {missing or 'none'}")
