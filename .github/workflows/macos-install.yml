@@ -33,16 +33,19 @@ jobs:
           echo "$out"
           echo "$out" | grep -q "tobreels: already installed"
       - name: sha256sum shim and bash 3.2 syntax
+        # Newer runner images ship a real sha256sum; macOS 15 (the Mac mini target) does not. Strip the
+        # "command -v sha256sum ||" guard so the shim is always defined and, as a function, shadows the binary.
         run: |
           /bin/bash --version | head -1
+          command -v sha256sum || echo "no system sha256sum (shim needed on this image)"
           /bin/bash -n scripts/bootstrap.sh
           /bin/bash -n scripts/install-ml.sh
           for f in scripts/bootstrap.sh scripts/install-ml.sh; do
-            sed -n '/^command -v sha256sum/,/^}/p' "$f" > shim.sh
+            sed -n '/^command -v sha256sum/,/^}/p' "$f" | sed '1s/^command -v sha256sum >\/dev\/null || //' > shim.sh
             /bin/bash -c '
               set -euo pipefail
-              ! command -v sha256sum >/dev/null || { echo "real sha256sum present, shim not exercised"; exit 1; }
               . ./shim.sh
+              [ "$(type -t sha256sum)" = function ] || { echo "shim not defined as a function"; exit 1; }
               d="$(mktemp -d)"; echo hello > "$d/f"
               sha256sum "$d/f" > "$d/f.sha256"
               grep -Eq "^[0-9a-f]{64}  " "$d/f.sha256"
