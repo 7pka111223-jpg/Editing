@@ -17,6 +17,7 @@ REPO = SK.parents[2]
 sys.path.insert(0, str(REPO / "scripts"))
 sys.path.insert(0, str(SK / "engine"))
 from roto import ff_popen  # noqa: E402
+from tobenv import load_reel  # noqa: E402
 
 W, H, FPS = 1080, 1920, 30
 LUFS, LUFS_TOL, MAX_TP = -14.0, 1.0, -1.0
@@ -154,7 +155,7 @@ def qa(mp4, reel_json=None):
     pr = probe(mp4)
     expected = None
     if reel_json:
-        expected = json.loads(Path(reel_json).read_text(encoding="utf-8-sig")).get("duration")
+        expected = load_reel(reel_json).get("duration")
     lufs, tp = loudness(mp4)
     luma = frame0_luma(mp4)
     checks = {

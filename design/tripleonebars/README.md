@@ -53,7 +53,7 @@ beginners. Never print a social handle the user hasn't confirmed; use the brand 
 
 ## Banned
 
-Bouncy easing, particles, glows, gradients on UI chrome, rounded "template" looks, mixed icon strokes, dead
+Bouncy easing, particles, glows (exception: the tob-reels kit allows glows in TOB colours only), gradients on UI chrome, rounded "template" looks, mixed icon strokes, dead
 time, made-up data, other brands' names or logos on mockups, unconfirmed handles.
 
 ## Applying it per tool

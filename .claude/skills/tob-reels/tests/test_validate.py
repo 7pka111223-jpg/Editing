@@ -60,3 +60,33 @@ def test_cli_exit_code(tmp_path):
     p.write_text('{"name":"x"}')
     r = subprocess.run([sys.executable, str(SK / "scripts" / "validate.py"), str(p)], capture_output=True, text=True)
     assert r.returncode == 1 and r.stdout.strip()
+
+
+def test_validate_file_expands_media_variable(tmp_path, monkeypatch):
+    import json
+    from validate import validate_file
+    monkeypatch.setenv("TOB_MEDIA", str(tmp_path / "m"))
+    r = copy.deepcopy(GOOD)
+    r["source"] = {"video": "${TOB_MEDIA}/t/v.mp4"}
+    p = tmp_path / "reel.json"
+    p.write_text(json.dumps(r), encoding="utf-8")
+    assert validate_file(p) == []
+
+
+import pytest  # noqa: E402
+
+
+@pytest.mark.parametrize("key,val", [
+    ("coach", ["Bebo"]), ("claims", "x"), ("claims", [5]), ("claims", {"a": 1}), ("layers", "x"), ("layers", {"a": 1}),
+    ("muscles", "x"), ("muscles", [7]), ("muscles", {"a": 1}), ("cta", ["x"]), ("cta", {"keyword": 5}),
+    ("format", ["science-fact"]), ("transcript", 5),
+])
+def test_malformed_input_reports_instead_of_crashing(key, val):
+    r = copy.deepcopy(GOOD)
+    r[key] = val
+    out = validate(r)
+    assert out and all(isinstance(m, str) for m in out)
+
+
+def test_non_dict_reel_reports():
+    assert validate([1, 2]) and validate("x")

@@ -5,6 +5,8 @@ import sys
 from pathlib import Path
 
 SK = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(SK / "engine"))
+from tobenv import load_reel  # noqa: E402
 SCHEMA = json.loads((SK / "schema" / "reel.schema.json").read_text(encoding="utf-8"))
 COACHES = {c["name"]: c for c in json.loads((SK / "assets" / "coaches.json").read_text(encoding="utf-8"))}
 _MUSCLES = json.loads((SK / "assets" / "muscles.json").read_text(encoding="utf-8"))
@@ -52,7 +54,7 @@ def validate(reel):
     for e in sorted(Draft7Validator(SCHEMA).iter_errors(reel), key=lambda e: list(map(str, e.path))):
         where = "/".join(map(str, e.path)) or "reel"
         errs.append(f"Schema: {where}: {e.message}")
-    if not isinstance(reel, dict):
+    if errs or not isinstance(reel, dict):
         return errs
 
     if "intake" in reel:
@@ -115,10 +117,15 @@ def validate(reel):
     return errs
 
 
+def validate_file(path):
+    """Validate a reel.json on disk, with ${TOB_MEDIA} and ~ media paths expanded like every other script does."""
+    return validate(load_reel(path))
+
+
 if __name__ == "__main__":
     if len(sys.argv) != 2:
         sys.exit("usage: validate.py projects/<name>/reel.json")
-    out = validate(json.loads(Path(sys.argv[1]).read_text(encoding="utf-8-sig")))
+    out = validate_file(sys.argv[1])
     for m in out:
         print("-", m)
     sys.exit(1 if out else 0)

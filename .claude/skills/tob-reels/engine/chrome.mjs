@@ -22,12 +22,16 @@ export function resolveChrome({ env = process.env, platform = process.platform, 
   if (platform !== 'win32' && platform !== 'darwin') {
     for (const n of LINUX_NAMES) { const p = which(n); if (p) return { path: p, source: 'PATH' }; }
   }
-  return { path: null, source: 'playwright-bundled' };
+  return { path: null, source: platform === 'win32' ? 'missing' : 'playwright-bundled' };
 }
 
-// For chromium.launch({ executablePath }): undefined makes Playwright use its bundled Chromium. Logs the choice.
+// For chromium.launch({ executablePath }): undefined makes Playwright use its bundled Chromium (non-Windows only).
+// On Windows a missing Chrome is an error: set TOB_CHROME. Logs the choice.
 export function chromePath() {
   const r = resolveChrome();
+  if (r.source === 'missing') {
+    throw new Error('Chrome not found at C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe: install Chrome or set TOB_CHROME to its chrome.exe path.');
+  }
   console.error(`chrome: ${r.source}${r.path ? ' ' + r.path : ''}`);
   return r.path || undefined;
 }

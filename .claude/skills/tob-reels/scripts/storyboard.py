@@ -14,6 +14,7 @@ SK = Path(__file__).resolve().parents[1]
 REPO = SK.parents[2]
 sys.path.insert(0, str(SK / "engine"))
 from build import build, media_root  # noqa: E402
+from tobenv import load_reel  # noqa: E402
 
 IPHONE = "iPhone 17: 4K 30 fps (never 24), HDR off, AE/AF lock (tap and hold), 1x lens, DJI Mic Mini 2 on the coach."
 
@@ -23,7 +24,8 @@ def _projects_root(root=None):
 
 
 def _read(p):
-    return json.loads(Path(p).read_text(encoding="utf-8-sig"))
+    data = json.loads(Path(p).read_text(encoding="utf-8-sig"))
+    return load_reel(p) if isinstance(data, dict) else data
 
 
 def shotlist(fmt, name=None, projects_root=None):

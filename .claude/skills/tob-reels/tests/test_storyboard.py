@@ -45,3 +45,10 @@ def test_board_stills(tmp_path, media_root):
     assert "figure" in html and "no track file" in html
     md = (proj / "boardfix" / "board.md").read_text(encoding="utf-8")
     assert "no track file" in md and "title" in md
+
+
+def test_storyboard_reads_reel_with_media_variable(tmp_path, monkeypatch):
+    monkeypatch.setenv("TOB_MEDIA", str(tmp_path / "m"))
+    p = tmp_path / "reel.json"
+    p.write_text(json.dumps({"source": {"video": "${TOB_MEDIA}/n/v.mp4"}}), encoding="utf-8")
+    assert storyboard._read(p)["source"]["video"] == str(tmp_path / "m" / "n" / "v.mp4")

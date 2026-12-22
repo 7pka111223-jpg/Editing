@@ -152,7 +152,7 @@
   {
    "t": 16,
    "label": "CTA",
-   "say": "DM LADIES.",
+   "say": "DM {{KEYWORD}}.",
    "caption": "DM {{KEYWORD}}",
    "components": [
     "cta"
@@ -197,7 +197,7 @@
   },
   {
    "key": "keyword",
-   "ask": "What DM keyword? (the last one used was LADIES)",
+   "ask": "What DM keyword for the call to action?",
    "fills": [
     "{{KEYWORD}}"
    ]

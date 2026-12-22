@@ -1,5 +1,6 @@
 Bebas Neue, Inter, JetBrains Mono and Cairo (Cairo Project Authors, github.com/google/fonts/tree/main/ofl/cairo): SIL Open Font License 1.1 (via Fontsource).
 Copyright 2019 The Bebas Neue Project Authors (https://github.com/dharmatype/Bebas-Neue)
+Copyright 2009 The Cairo Project Authors (https://github.com/Gue3bara/Cairo)
 
 This Font Software is licensed under the SIL Open Font License, Version 1.1.
 This license is copied below, and is also available with a FAQ at:

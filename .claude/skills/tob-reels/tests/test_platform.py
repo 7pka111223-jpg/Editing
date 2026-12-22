@@ -124,4 +124,16 @@ def test_chrome_platform_defaults():
 def test_chrome_falls_back_to_bundled():
     r = chrome({}, "darwin", [])
     assert r["path"] is None and r["source"] == "playwright-bundled"
-    assert chrome({}, "win32", [MAC])["path"] is None
+    assert chrome({}, "linux", [])["source"] == "playwright-bundled"
+
+
+def test_chrome_windows_never_falls_back_to_bundled():
+    r = chrome({}, "win32", [MAC])
+    assert r["path"] is None and r["source"] == "missing"
+    js = ("import { chromePath } from './chrome.mjs'; try { chromePath(); console.log('{\"ok\":true}'); }"
+          " catch (e) { console.log(JSON.stringify({ ok: false, msg: e.message })); }")
+    if sys.platform == "win32":
+        import os
+        if not os.path.exists(WIN):
+            out = run_node(js)
+            assert out["ok"] is False and "TOB_CHROME" in out["msg"]
