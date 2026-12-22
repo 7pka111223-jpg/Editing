@@ -6,7 +6,7 @@ on:
 
 jobs:
   tobreels:
-    runs-on: macos-14   # Apple Silicon (arm64)
+    runs-on: macos-latest   # Apple Silicon (arm64); macos-14 was retired
     timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4

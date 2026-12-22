@@ -148,7 +148,7 @@ from the cloud:
   when you redirect `2>&1`; judge success by the tool's own output and files, or run through `cmd /c`.
 
 **macOS (Apple Silicon) setup** (target: Mac mini M4, 24 GB, macOS 15, no NVIDIA GPU). Not tested on a Mac here:
-the manually triggered workflow `.github/workflows/macos-install.yml` (macos-14, arm64) proves the install and the
+the manually triggered workflow `.github/workflows/macos-install.yml` (macos-latest, arm64) proves the install and the
 tob-reels test suite.
 1. `brew install python@3.12 node ffmpeg git` (the system `python3` is 3.9; the scripts prefer `python3.12`, or set `PYTHON=`).
 2. Google Chrome from google.com/chrome, or `cd .claude/skills/tob-reels/engine && npx playwright install chromium`
