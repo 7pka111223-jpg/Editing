@@ -79,7 +79,20 @@ def _source(reel, reel_json):
     raise FileNotFoundError(f"source video not found: {v}")
 
 
+def has_zscale(filters_listing):
+    """True when `ffmpeg -filters` output lists the zscale filter (needs ffmpeg built with zimg)."""
+    return any(len(p) > 1 and p[1] == "zscale" for p in (line.split() for line in filters_listing.splitlines()))
+
+
+def require_zscale():
+    out = subprocess.run(["ffmpeg", "-hide_banner", "-filters"], capture_output=True, text=True).stdout
+    if not has_zscale(out):
+        raise RuntimeError("this ffmpeg has no zscale filter (built without zimg), which plate colour conversion needs. "
+                           "macOS: brew install ffmpeg-full, then put \"$(brew --prefix ffmpeg-full)/bin\" first on PATH.")
+
+
 def _extract_plate(src, reel, work, n):
+    require_zscale()
     d = work / "plate"
     shutil.rmtree(d, ignore_errors=True)
     d.mkdir(parents=True)

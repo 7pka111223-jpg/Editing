@@ -17,9 +17,13 @@ set -euo pipefail
 command -v sha256sum >/dev/null || sha256sum() {
   if [ "${1:-}" = --check ] && [ "${2:-}" = --status ]; then shift 2; shasum -a 256 -c -s "$@"; else shasum -a 256 "$@"; fi
 }
-# Interpreter for the venvs: $PYTHON, else python3.12 on macOS (the system python3 is 3.9), else python3. Needs >= 3.10.
+# Interpreter for the venvs: $PYTHON, else the first of python3.12 / python3 / python that is >= 3.10
+# (macOS's system python3 is 3.9; Git Bash on Windows usually only has `python`).
 if [ -z "${PYTHON:-}" ]; then
-  if [ "$(uname -s)" = Darwin ] && command -v python3.12 >/dev/null 2>&1; then PYTHON=python3.12; else PYTHON=python3; fi
+  PYTHON=python3
+  for c in python3.12 python3 python; do
+    if "$c" -c 'import sys; sys.exit(sys.version_info < (3, 10))' >/dev/null 2>&1; then PYTHON=$c; break; fi
+  done
 fi
 
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"

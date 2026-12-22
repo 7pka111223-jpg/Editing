@@ -54,7 +54,9 @@ bash scripts/install-ml.sh tobreels  # tob-reels kit: Python venv, engine npm in
 Then install only the heavy models you need: `bash scripts/install-ml.sh roto|asr|acestep|mmaudio`.
 
 - **Windows:** run the `.sh` scripts in Git Bash. Needs Python 3.12, Node 24, ffmpeg and Google Chrome.
-- **macOS (Apple Silicon):** first `brew install python@3.12 node ffmpeg git` and install Google Chrome (or run
+- **macOS (Apple Silicon):** first `brew install python@3.12 node ffmpeg-full git`, add
+  `export PATH="$(brew --prefix ffmpeg-full)/bin:$PATH"` to `~/.zprofile` (the plain `ffmpeg` formula lacks the
+  `zscale` filter that iPhone colour conversion needs), and install Google Chrome (or run
   `npx playwright install chromium` in `.claude/skills/tob-reels/engine`). Then run the same two commands.
 
 The first time you mix a `tob-reels` reel, fetch its sound effects (they stay outside git):

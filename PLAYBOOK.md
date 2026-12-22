@@ -150,7 +150,7 @@ from the cloud:
 **macOS (Apple Silicon) setup** (target: Mac mini M4, 24 GB, macOS 15, no NVIDIA GPU). Not tested on a Mac here:
 the manually triggered workflow `.github/workflows/macos-install.yml` (macos-latest, arm64) proves the install and the
 tob-reels test suite.
-1. `brew install python@3.12 node ffmpeg git` (the system `python3` is 3.9; the scripts prefer `python3.12`, or set `PYTHON=`).
+1. `brew install python@3.12 node ffmpeg-full git`, then `export PATH="$(brew --prefix ffmpeg-full)/bin:$PATH"` (add it to `~/.zprofile`). The plain `ffmpeg` formula lacks the `zscale` filter (zimg) that `tob-reels` needs for iPhone colour; `ffmpeg-full` has it but Homebrew doesn't put it on PATH. The system `python3` is 3.9; the scripts prefer `python3.12`, or set `PYTHON=`.
 2. Google Chrome from google.com/chrome, or `cd .claude/skills/tob-reels/engine && npx playwright install chromium`
    (the engine uses `TOB_CHROME`, then `/Applications/Google Chrome.app`, then Playwright's Chromium, and logs which).
 3. `bash scripts/bootstrap.sh`, then on demand `bash scripts/install-ml.sh tobreels|roto|asr|acestep|mmaudio`.

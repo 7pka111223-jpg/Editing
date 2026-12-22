@@ -16,8 +16,10 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: "24"
-      - name: Install ffmpeg
-        run: brew install ffmpeg
+      - name: Install ffmpeg (ffmpeg-full has zscale/zimg; the plain formula does not)
+        run: |
+          brew install ffmpeg-full
+          echo "$(brew --prefix ffmpeg-full)/bin" >> "$GITHUB_PATH"
       - name: Show toolchain
         run: |
           uname -m

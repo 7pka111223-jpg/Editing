@@ -38,9 +38,13 @@ else
   CPU_INDEX="--index-url https://download.pytorch.org/whl/cpu"; CPU_EXTRA="--extra-index-url https://download.pytorch.org/whl/cpu"
 fi
 
-# Interpreter for the venvs: $PYTHON, else python3.12 on macOS (the system python3 is 3.9), else python3. Needs >= 3.10.
+# Interpreter for the venvs: $PYTHON, else the first of python3.12 / python3 / python that is >= 3.10
+# (macOS's system python3 is 3.9; Git Bash on Windows usually only has `python`).
 if [ -z "${PYTHON:-}" ]; then
-  if [ "$DARWIN" = 1 ] && command -v python3.12 >/dev/null 2>&1; then PYTHON=python3.12; else PYTHON=python3; fi
+  PYTHON=python3
+  for c in python3.12 python3 python; do
+    if "$c" -c 'import sys; sys.exit(sys.version_info < (3, 10))' >/dev/null 2>&1; then PYTHON=$c; break; fi
+  done
 fi
 need_python() {
   "$PYTHON" -c 'import sys; sys.exit(sys.version_info < (3, 10))' 2>/dev/null && return 0
@@ -171,6 +175,11 @@ install_tobreels() {
   media="${TOB_MEDIA:-$HOME/video-research/tob-reels}"; model="$media/models/pose_landmarker_full.task"
   url="https://storage.googleapis.com/mediapipe-models/pose_landmarker/pose_landmarker_full/float16/latest/pose_landmarker_full.task"
   command -v npm >/dev/null || { echo "tobreels needs Node.js (npm)" >&2; return 1; }
+  if ! ffmpeg -hide_banner -filters 2>/dev/null | grep -qw zscale; then
+    echo "tobreels needs ffmpeg with the zscale filter (zimg)." >&2
+    [ "$DARWIN" = 1 ] && echo "  macOS: brew install ffmpeg-full && export PATH=\"\$(brew --prefix ffmpeg-full)/bin:\$PATH\"" >&2
+    return 1
+  fi
   if stamp_ok "$stamp" && [ -s "$model" ] && [ -d "$eng/node_modules" ]; then echo "tobreels: already installed"; return; fi
   need_python || return 1
   rm -f "$stamp"

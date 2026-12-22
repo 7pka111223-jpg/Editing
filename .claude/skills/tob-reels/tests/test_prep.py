@@ -11,7 +11,7 @@ from PIL import Image
 SK = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(SK / "scripts"))
 sys.path.insert(0, str(SK / "engine"))
-from prep import prep  # noqa: E402
+from prep import has_zscale, prep  # noqa: E402
 import tobenv  # noqa: E402
 
 
@@ -34,6 +34,14 @@ def work(media_root):
 
 def nums(d):
     return sorted(int(p.stem) for p in d.glob("*.*"))
+
+
+def test_has_zscale_parses_filter_listing():
+    with_z = (" .. scale             V->V       Scale the input video size.\n"
+              " .S zscale            V->V       Apply resizing, colorspace and bit depth conversion.\n")
+    without_z = " .. scale             V->V       Scale the input video size.\n .. scale_vulkan      V->V       Scale\n"
+    assert has_zscale(with_z)
+    assert not has_zscale(without_z)
 
 
 def test_prep_frame_count_vfr(tmp_path, media_root, vfr_clip):
