@@ -4,7 +4,7 @@ from pathlib import Path
 SK = Path(__file__).resolve().parents[1]
 REPO = SK.parents[2]
 SKILL = (SK / "SKILL.md").read_text(encoding="utf-8")
-DOCS = [SK / "SKILL.md"] + sorted((SK / "references").glob("*.md"))
+DOCS = [SK / "SKILL.md"] + sorted(p for p in (SK / "references").glob("*.md") if not p.name.startswith("._"))
 REFS = ["hooks", "formats", "captions", "rotoscoping", "motion-graphics", "muscles", "sfx", "music",
         "storyboard", "shooting", "qa", "tesseract"]
 

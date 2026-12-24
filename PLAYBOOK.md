@@ -5,7 +5,8 @@ it, when not to, and the exact commands. Read section 1 before promising anythin
 running a GPU or desktop tool somewhere it cannot run.
 
 **Making a TikTok / Instagram Reel** (the main job here): §0 is the delivery spec every reel must meet,
-§1 says what runs where, §3.A–E are the reel pipelines, §4.7 is rotoscoping (cutting a subject out).
+§1 says what runs where, **§3.G is the default drop-in two-version pipeline (videos + SRT → start editing immediately)**,
+§3.A–F are the other reel pipelines, §4.7 is rotoscoping (cutting a subject out).
 
 - Pinned versions: [`tools/repos.tsv`](tools/repos.tsv)
 - Full upstream checkouts: `vendor/<name>/` (git-ignored, recreated by `scripts/bootstrap.sh`)
@@ -147,21 +148,18 @@ from the cloud:
 - PowerShell 5 wraps anything a native tool writes to stderr as `NativeCommandError` and sets exit code 1
   when you redirect `2>&1`; judge success by the tool's own output and files, or run through `cmd /c`.
 
-**macOS (Apple Silicon) setup** (target: Mac mini M4, 24 GB, macOS 15, no NVIDIA GPU). Not tested on a Mac here:
-the manually triggered workflow `.github/workflows/macos-install.yml` (macos-latest, arm64) proves the install and the
-tob-reels test suite.
-1. `brew install python@3.12 node ffmpeg-full git`, then `export PATH="$(brew --prefix ffmpeg-full)/bin:$PATH"` (add it to `~/.zprofile`). The plain `ffmpeg` formula lacks the `zscale` filter (zimg) that `tob-reels` needs for iPhone colour; `ffmpeg-full` has it but Homebrew doesn't put it on PATH. The system `python3` is 3.9; the scripts prefer `python3.12`, or set `PYTHON=`.
-2. Google Chrome from google.com/chrome, or `cd .claude/skills/tob-reels/engine && npx playwright install chromium`
-   (the engine uses `TOB_CHROME`, then `/Applications/Google Chrome.app`, then Playwright's Chromium, and logs which).
-3. `bash scripts/bootstrap.sh`, then on demand `bash scripts/install-ml.sh tobreels|roto|asr|acestep|mmaudio`.
-   venv executables are in `bin/`, not `Scripts\`; `sha256sum` is shimmed with `shasum -a 256`.
-4. raea and Tesseract install through their own macOS installers (§4.6, §4.15), not bootstrap.
-- What runs where on an M4: SAM 2.1 on MPS (`roto.py --device auto` picks cuda, then mps, then cpu; sets
-  `PYTORCH_ENABLE_MPS_FALLBACK=1`); RVM/rembg on CPU ONNX; faster-whisper on CPU int8; MediaPipe pose on CPU;
-  ACE-Step with PyPI torch on MPS and no nano-vllm (upstream's MLX backend: `ACESTEP_LM_BACKEND=mlx`, unverified here);
-  MMAudio untested.
-- Media defaults to `~/video-research/tob-reels` on every platform (`TOB_MEDIA` overrides). `reel.json` paths may start
-  with `${TOB_MEDIA}/` or `~`.
+**macOS (Apple Silicon) setup** (verified 2026-12 on Mac mini M4, 24 GB RAM, external exFAT SSD `/Volumes/HIKSEMI/triple one bar/editing/`):
+1. `brew install python@3.12 node ffmpeg-full git`, then source `/Volumes/HIKSEMI/triple one bar/editing/env.sh` (puts `/opt/homebrew/opt/ffmpeg-full/bin` first on `PATH`, sets `TOB_MEDIA`, caches, and `TMPDIR` on the external SSD). The plain `ffmpeg` formula lacks `drawtext` and `zscale`; always invoke `/opt/homebrew/opt/ffmpeg-full/bin/ffmpeg` (9.1). The system `python3` is 3.9; scripts prefer `python3.12`.
+2. Google Chrome at `/Applications/Google Chrome.app/Contents/MacOS/Google Chrome` is driven headlessly via `vendor/lemo-opuscar/node_modules/playwright-core` (or `.claude/skills/tob-reels/engine`).
+3. `bash scripts/bootstrap.sh`, then `bash scripts/install-ml.sh tobreels|roto|asr|acestep|mmaudio`. For offline English voiceovers, `lemo-opuscar` `voice` tier installs Kokoro-82M (`kokoro-v1.0.onnx` + `voices-v1.0.bin`) into `vendor/lemo-opuscar/.venv`.
+4. raea and Tesseract install under `../tools/{raea,tesseract}` (macOS installers, §4.6, §4.15).
+- Verified performance on M4 24 GB:
+  - **RVM (`scripts/matte.py --downsample 0.35`)**: CPU ONNX (`vendor/models/rvm_mobilenetv3_fp32.onnx`), ~9–10 fps at 1080×1920.
+  - **Chromium transparent PNG overlays (`playwright-core` + Google Chrome)**: `--no-sandbox --disable-gpu --disable-dev-shm-usage --allow-file-access-from-files` with 4 parallel pages sequentially → ~45–55 fps at 1080×1920.
+  - **Offline Egyptian Arabic + English ASR (`egy-codeswitch-turbo-ct2`)**: CPU int8 via `vendor/.venvs/asr`, fast dual-pass word timestamps.
+  - **Offline English TTS (Kokoro-82M `am_fenrir`)**: CPU ONNX via `vendor/lemo-opuscar/.venv`, near real-time.
+  - SAM 2.1 on MPS (`roto.py --device auto`, `PYTORCH_ENABLE_MPS_FALLBACK=1`); MediaPipe pose on CPU; ACE-Step on MPS/MLX.
+- Media and scratch files stay strictly on `/Volumes/HIKSEMI/triple one bar/editing/` (`TOB_MEDIA=/Volumes/HIKSEMI/triple one bar/editing/tob-reels-media`, `TMPDIR=.../tmp`), never on the internal SSD and never in git.
 
 When a tool cannot run here, the connected **ChatCut** MCP (`mcp__chatcut__*`) covers much of the same
 ground in the cloud: timeline edits, captions, `submit_music`, `submit_sound`, `isolate_voice`, stock media.
@@ -186,6 +184,8 @@ When two tools can do a job, take the first choice unless its row in §1 says it
 
 | Goal | First choice | Fallback / partner |
 |---|---|---|
+| **Drop-in TripleOneBars reel (videos + SRT attached)** | **§3.G Default two-version pipeline** (start immediately → `<Name>_JeffNippard_TOB.mp4` + `<Name>_TripleOneBars.mp4` + `SOURCES.md`) | `tob-reels` (§3.F) when muscle tracking / `reel.json` workflow is needed |
+| **English voiceover on app / screen-recording video** | **Kokoro-82M (`am_fenrir`)** via `vendor/lemo-opuscar/.venv` (§3.G / §4.14), lossless `-c:v copy`, ~6 dB duck | Deepgram / user-supplied VO |
 | Word-timed transcript (any language) | **Deepgram nova-3** (`language=ar-EG` for Egyptian Arabic; configured in the cloud) | `scripts/transcribe.py` offline (§4.12); `npx hyperframes transcribe --model small --language <code>` (its default `small.en` *translates* non-English) |
 | Strip silences, ums, false starts, repeated takes | **rough-cut** (cuts from the transcript) | ChatCut `clean_script`; never a global `silencedetect` or `auto-editor` threshold pass |
 | **TripleOneBars coach reel** (technique breakdown, myth-busting, quiz, transformation, level breakdown, Ladies Only promo, class, interview, science fact, lead gen) in the Jeff Nippard Shorts style | **tob-reels** house skill (§3.F, §4.21): captions, muscle highlights, graphics, SFX, two masters | `t1motion` only when the user names it |
@@ -292,13 +292,90 @@ OpenScreen `openscreen-demo` end to end with 9:16 export (`openscreen-deliver`).
 MCP server on the user's machine; not possible in a cloud container. Otherwise mock the UI in HyperFrames.
 
 
-### F. TripleOneBars coach reel (Jeff style)
+### F. TripleOneBars coach reel (Jeff style — `tob-reels` skill)
 
-The `tob-reels` house skill (`.claude/skills/tob-reels/SKILL.md`) is the default for TOB coach reels; `t1motion` only
-when the user names it. Order: intake (`reel.json` from a format template, `validate.py`) → captions from the
-user's transcript → prep (plate, cut-outs) → muscles → tracking if needed → storyboard board and approval →
-`deliver.py` (two 1080×1920 masters, with and without music) → `qa.py` and look at both sheets. Ends in the §0
-encode. Status: unproven on real TOB footage.
+The `tob-reels` house skill (`.claude/skills/tob-reels/SKILL.md`) provides the `reel.json` + muscle-tracking kit
+(`validate.py` → `captions.py` → `prep.py` → `muscles_track.py` → `storyboard.py board` → `deliver.py` → `qa.py`).
+Use it when on-body muscle tracking or the `reel.json` template pipeline is specifically needed; for standard drop-in
+editing when the user attaches videos + SRT, use **§3.G** below (proven end-to-end on real TOB footage).
+
+### G. Default drop-in TripleOneBars reel (Videos + SRT → 2 versions, start immediately)
+
+**Trigger & zero-friction rule:** Whenever the user attaches or points to **video file(s)** (cut talking-head video +
+optional B-roll) and an **SRT file** without asking for something else, **start editing immediately**—do not pause to
+ask style, spec, or intake questions. Only ask if a file is missing/unreadable or if an unconfirmed promo claim
+(price, offer, date, `@handle`) would otherwise be invented.
+
+**Default deliverables** (written to the SRT/source folder unless another output folder is specified; never overwrite
+source files):
+- `<Name>_JeffNippard_TOB.mp4` — **Jeff Nippard × TripleOneBars style**
+- `<Name>_TripleOneBars.mp4` — **Normal TripleOneBars style**
+- `SOURCES.md` — Openverse commercial+modification-safe (`CC0`, `CC BY`, `CC BY-SA`) audio attribution & license log
+
+**The 8 mandatory elements included by default in both versions:**
+1. **Motion graphics** — bespoke TOB-branded cards, callouts, evidence charts/HUDs, CTA card; when featuring the
+   TripleOneBars app, clone `https://github.com/7pka111223-jpg/T1Transfer.git` as needed and render faithful real app
+   screens floating in 3D space (`perspective`, extruded bezel, sheen, `+Z` pop-out badges).
+2. **Trendy visual, text, and sound hook (if needed)** — Frame 0–2.5 s must be a real, attention-grabbing hook frame
+   (never black, never a bare logo) paired with an impact/riser/whoosh transient so the reel hooks both muted and unmuted.
+3. **Word-synced bilingual captions** — Egyptian Arabic in **Cairo 900** + English terms in **Bebas Neue** (Latin script).
+   Always cross-check the supplied SRT against offline dual-pass ASR (`egy-codeswitch-turbo-ct2` `language="ar"`, plus a
+   targeted `language="en"` slice for rapid English movement names) to fix `0.3–0.9 s` SRT drift and trim trailing
+   off-camera words (e.g. `"ماشي"`).
+4. **Transitions** — color-matched B-roll cuts (match white balance/exposure on backlit B-roll), architectural red wipes,
+   flash-blooms, subtle punch-ins.
+5. **SFX** — verified Openverse CC0/CC-BY (`$TOB_MEDIA/sfx/` or fresh API hits), aligned on exact visual transients
+   (hook land, every B-roll cut, card pop, wipe, CTA reveal).
+6. **Background music** — commercial+modification-safe Openverse track (`CC0`, `CC BY`, or `CC BY-SA` only; flag
+   `CC BY` / `CC BY-SA` attribution in `SOURCES.md`), EQ'd out of the vocal pocket (`-3..-4 dB @ 2.4–2.5 kHz`,
+   `-2 dB @ 350 Hz`), sidechain-ducked under speech, with a dynamic lift/drop locked to the climax or CTA cut.
+7. **Overlays (if needed)** — RVM depth-sandwich text behind speaker, freeze-frame lockout callouts with vector pointers,
+   B-roll cutaways, floating 3D app screens, badges (`white-space: nowrap`).
+8. **Instagram Reels safe zone** — `1080×1920`, `30 fps CFR` (upgrade `24 fps`/VFR sources via `fps=30`), all text,
+   captions, badges, and graphics strictly inside `y = 210..1500` and `x = 60..940` (lower half), visually verified
+   against the §0 keep-out red-box overlay.
+
+**Side-by-side style split:**
+
+| Aspect | Version 1: Jeff Nippard × TripleOneBars (`_JeffNippard_TOB.mp4`) | Version 2: Normal TripleOneBars (`_TripleOneBars.mp4`) |
+|---|---|---|
+| **Hook (0–2.5 s)** | Depth-sandwich kinetic title behind RVM matte (`scripts/matte.py --downsample 0.35`) when framing allows, plus clean hook text & sound | Peak B-roll climax or high-impact Onyx/Red hook panel on Frame 0 → flash-bloom into speaker + hit SFX |
+| **Captions** | Calm plain outlined phrase captions (no box/pill, no karaoke) moving dynamically to empty space clear of face & graphics | Signature gliding `#E10600` Triple Red square (`0–4 px`) word-highlight bar anchored at `y = 1362 px` (`max-width: 760 px` centered) |
+| **Motion & framing** | Subtle `1.10×–1.16×` digital punch-ins on key beats, freeze-frame callouts, evidence charts/HUDs, clean editorial cuts | Architectural red wipes, bold Onyx/Chalk cards, one **Hero Red-Field** moment per reel (caption highlight flips to Onyx during that moment so "one red thing per frame" holds) |
+| **Music bed level** | Quieter under voice (~`-19 dB` relative to dialogue, smooth ducking) | Punchier beat-synced under voice (~`-16 dB` relative to dialogue, crisp CTA drop/lift) |
+| **Brand guardrails** | `#E10600` one accent per frame, `#0A0A0A` Onyx, `#F4F4F4` Chalk, square `0–4 px` corners, non-bouncy cubic ease-out, **never small red body text on black**, **never on-body muscles on female coaches** | Same TripleOneBars tokens & guardrails |
+
+**Proven M4 execution pipeline & gotchas (follow every run):**
+1. **Probe & normalize CFR**: Use `/opt/homebrew/opt/ffmpeg-full/bin/ffprobe` and `ffmpeg`. Check fps/DAR/loudness;
+   convert `24 fps` or VFR clips via `fps=30` and append `,setsar=1` after every `scale+crop` before `concat`.
+2. **Visual & audio audit**: Extract 1–2 fps contact sheets of A-roll and B-roll to pick peak hook/cutaway moments and
+   check lighting; run dual-pass ASR (`vendor/.venvs/asr/bin/python`) to align every SRT word to real speech.
+3. **RVM matte (when using depth-sandwich)**: Run `vendor/.venvs/roto/bin/python scripts/matte.py ... --downsample 0.35`
+   only on the hook/depth-sandwich frame range (~9–10 fps on M4 CPU).
+4. **Deterministic Chromium PNG overlays**: Render 1080×1920 transparent PNG sequences via `/opt/homebrew/bin/node` +
+   `vendor/lemo-opuscar/node_modules/playwright-core` driving `/Applications/Google Chrome.app/Contents/MacOS/Google Chrome`
+   with `--no-sandbox --disable-gpu --disable-dev-shm-usage --allow-file-access-from-files` using **4 parallel pages
+   sequentially** (never two Chrome processes at once) and a 4-attempt screenshot retry loop.
+   - **Mandatory font preloader**: include an `opacity: 0` `<div id="preload">` rendering all 4 local fonts
+     (`BebasNeue`, `Inter`, `JetBrainsMono`, `Cairo` from `design/tripleonebars/fonts/`) so Chromium never measures
+     fallback Arial metrics on Frame 0.
+   - **Word highlight geometry**: measure word boxes via `getBoundingClientRect()` relative to `#capInner` before scaling;
+     keep mixed Arabic+English cards to 2–4 words (`max-width: 760–780 px`); isolate trailing Arabic `؟` as its own
+     Arabic token so BiDi never flips it onto the wrong side of an English word; set `white-space: nowrap` on all badges.
+5. **Preview before full render**: Render a 6–8 keyframe preview contact sheet for each version and inspect it visually
+   for typography, highlight alignment, BiDi ordering, and safe zones before running the full 30 fps render.
+6. **Audio mix & master encode**: Mix dialogue + ducked Openverse music + transient-aligned SFX; master to §0 spec
+   (`1080×1920`, `30 fps CFR`, H.264 High `yuv420p` BT.709, `+faststart`, AAC `48 kHz` stereo `256k`, `-14.0 ± 1.0 LUFS`,
+   `≤ -1.0 dBTP`, mono-sum delta `≤ 2.5 dB`).
+7. **Final delivery QA (mandatory)**: Inspect 1 fps final contact sheets + IG safe-zone overlay grids for both MP4s,
+   verify `ffprobe`, `ebur128`, and mono-sum delta, and state clearly what was measured vs. what could not be heard.
+
+**Special case — App screen-capture videos + English voiceover SRT:** When the user attaches screen-recorded app videos
+and English VO SRT script(s), generate offline TTS via Kokoro-82M (`am_fenrir`, speed `1.02–1.12×`, `0.035 s` lead pad,
+`0.004 s` fade-in, `≥ 0.25 s` tail) using `vendor/lemo-opuscar/.venv/bin/python`, sync each cue to 2 fps UI transitions,
+preserve video losslessly (`-c:v copy`), duck any existing music/SFX bed (~`6 dB` via `-8 dB` base + `sidechaincompress`
+`threshold=0.055:ratio=2.4:attack=25:release=320` + `-3 dB @ 2.4 kHz` vocal pocket), normalize to `-14 LUFS / ≤ -1 dBTP`,
+and verify post-mix word timestamps with `faster-whisper`.
 
 ---
 
@@ -690,8 +767,10 @@ To tint only one of several people (a quiz guest, a contestant), matte that pers
 - **Reels:** default is 1920×1080 at 24 fps: pass `--size 1080x1920` to every render tool and render at 30 fps
   (§0). Subtitles burned in + `.srt`; `core/render/mux.sh` normalises to −14 LUFS.
 - **Setup:** `LEMO_OPUSCAR_HOME=vendor/lemo-opuscar sh .claude/skills/lemo-opuscar/scripts/setup.sh`, then
-  `… setup.sh deps` (Node 20+, ffmpeg 7+, Python 3.11+; on Windows via Git Bash). ✦ styles need an image
-  generator the user provides.
+  `… setup.sh deps` (Node 20+, ffmpeg 7+, Python 3.11+; on Windows via Git Bash). On this Mac, the optional
+  `voice` tier is installed in `vendor/lemo-opuscar/.venv` with offline **Kokoro-82M** (`kokoro-v1.0.onnx` +
+  `voices-v1.0.bin`; `am_fenrir` verified for English app/promo voiceovers in §3.G), and `vendor/lemo-opuscar/node_modules/playwright-core`
+  drives local Google Chrome for deterministic PNG renders. ✦ styles need an image generator the user provides.
 - **Licence:** code MIT, docs CC BY-NC 4.0, demos CC BY 4.0; films you make are yours, commercial included; six
   demo TTS voices and Clawd are excluded (`UPSTREAM-LICENSE`). Each style brings its own look: TripleOneBars
   does not apply unless the user asks for a TOB version.

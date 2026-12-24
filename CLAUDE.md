@@ -3,6 +3,39 @@
 This repository is a video-editing workspace for short-form vertical video (TikTok / Instagram Reels), with a
 pinned toolkit of 20 upstream repos (`tools/repos.tsv`).
 
+## Default Drop-In Editing Mode (Videos + SRT → Start Immediately)
+When the user attaches or points to **video file(s)** (cut talking-head clip + optional B-roll) and an **SRT file**
+without specifying otherwise, **start editing immediately**—do not pause to ask style/spec/intake questions. Ask only
+if a file is missing/broken or an unconfirmed fact (price, offer, `@handle`) would otherwise be invented.
+
+Default output = **2 finished 1080×1920 30 fps CFR masters** saved alongside the SRT/source (unless another path is
+given), plus `SOURCES.md` (full proven recipe in `PLAYBOOK.md` §3.G):
+1. **`<Name>_JeffNippard_TOB.mp4`** — Jeff Nippard × TripleOneBars style: RVM depth-sandwich typography behind the
+   speaker (`scripts/matte.py --downsample 0.35`), Frame 0 visual/text/sound hook, calm plain outlined phrase captions
+   placed dynamically in empty space (no box/pill, no karaoke), subtle `1.10×–1.16×` punch-ins, freeze-frame callouts,
+   evidence charts/HUDs (or 3D floating screens from `T1Transfer` for app reels), quieter Openverse music bed
+   (~`-19 dB` under voice, ducked).
+2. **`<Name>_TripleOneBars.mp4`** — Normal TripleOneBars style: high-impact Frame 0 visual/text/sound hook
+   → flash-bloom into speaker, signature gliding `#E10600` square (`0–4 px`) word-highlight captions at `y = 1362 px`
+   (`max-width: 760 px` centered), architectural red wipes, one Hero Red-Field moment per reel (caption highlight flips
+   to Onyx so "one red thing per frame" holds), punchier beat-synced Openverse music bed (~`-16 dB` under voice, ducked).
+
+Both versions include by default:
+1. **Motion graphics** (cards, callouts, charts/HUDs, 3D app screens when relevant, CTA card)
+2. **Trendy visual, text, and sound hook** (Frame 0–2.5 s, if needed)
+3. **Word-synced bilingual captions** (Arabic Cairo 900 + English Bebas Neue, reconciled against offline dual-pass ASR
+   `egy-codeswitch-turbo-ct2` to fix SRT drift and trim trailing off-camera speech)
+4. **Transitions** (color-matched B-roll cuts, red wipes, flash-blooms, subtle punch-ins)
+5. **SFX** (verified Openverse CC0/CC-BY aligned to visual transients)
+6. **Background music** (commercial+modification-safe Openverse CC0/CC-BY/CC-BY-SA, EQ vocal pocket, ducked, credited)
+7. **Overlays if needed** (RVM depth-sandwich text, B-roll cutaways, freeze-frame callouts, 3D mockups, `nowrap` badges)
+8. **Instagram Reels safe zone** (`1080×1920`, `30 fps CFR`, all graphics/captions inside `y = 210..1500` and
+   `x = 60..940` lower half, verified visually with keep-out boxes)
+
+*Exception:* If the user provides **app screen-recording videos + English voiceover SRTs**, generate offline Kokoro-82M
+voiceover (`am_fenrir` in `vendor/lemo-opuscar/.venv`), sync to 2 fps UI transitions, keep video lossless (`-c:v copy`),
+smoothly duck any existing audio bed (~6 dB), and verify post-mix word timing (`PLAYBOOK.md` §3.G).
+
 ## Before any video task
 - Read `PLAYBOOK.md`: §0 is the reel delivery spec (1080×1920, 30 fps, −14 LUFS, safe zones, final encode, QA),
   §1 says what can run in the current environment (cloud containers have no GPU; model hosts are reachable

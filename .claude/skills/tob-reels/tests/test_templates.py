@@ -12,7 +12,7 @@ from validate import validate, COACHES  # noqa: E402
 TEMPLATES = SK / "templates"
 FORMATS = ["technique-breakdown", "myth-busting", "quiz", "transformation", "class-announcement",
            "athlete-interview", "science-fact", "level-breakdown", "ladies-only-promo", "lead-gen"]
-COMPONENTS = {p.stem for p in (SK / "engine" / "components").glob("*.js")} | {"counter", "quiz"}
+COMPONENTS = {p.stem for p in (SK / "engine" / "components").glob("*.js") if not p.name.startswith("._")} | {"counter", "quiz"}
 CLAIM = {"text": "Training close to failure builds muscle", "author": "Schoenfeld", "year": 2017,
          "journal": "J Strength Cond Res"}
 

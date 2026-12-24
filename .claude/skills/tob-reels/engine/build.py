@@ -116,7 +116,7 @@ def build(reel_json, out_dir, graphics_only=False):
     css = (DESIGN / "tokens.css").read_text(encoding="utf-8")
     css = re.sub(r"url\((fonts/[^)]+)\)", lambda m: f"url({(DESIGN / m.group(1)).as_uri()})", css)
     comps = "".join(f"<script>\n{p.read_text(encoding='utf-8')}\n</script>\n"
-                    for p in sorted((ENGINE / "components").glob("*.js")))
+                    for p in sorted((ENGINE / "components").glob("*.js")) if not p.name.startswith("._"))
     html = (ENGINE / "reel.html").read_text(encoding="utf-8")
     subs = {
         "__IMPORTMAP__": importmap, "__LANG__": reel.get("lang", "en"), "__NAME__": reel.get("name", "reel"),

@@ -31,7 +31,7 @@ def _read(p):
 def shotlist(fmt, name=None, projects_root=None):
     tpl = SK / "templates" / f"{fmt}.json"
     if not tpl.is_file():
-        raise SystemExit(f"unknown format '{fmt}': expected one of {', '.join(sorted(p.stem for p in tpl.parent.glob('*.json')))}")
+        raise SystemExit(f"unknown format '{fmt}': expected one of {', '.join(sorted(p.stem for p in tpl.parent.glob('*.json') if not p.name.startswith('._')))}")
     t = _read(tpl)
     name = name or fmt
     out = _projects_root(projects_root) / name / "shotlist.md"

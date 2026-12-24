@@ -1,3 +1,7 @@
+# macOS / external exFAT metadata
+._*
+.DS_Store
+
 # Upstream tool checkouts and their virtualenvs (recreated by scripts/bootstrap.sh)
 /vendor/
 __pycache__/

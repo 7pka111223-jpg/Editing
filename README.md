@@ -10,8 +10,13 @@ TikTok and Instagram Reels**. It pins 20 upstream repos, ships their agent skill
 - **§3** holds the pipelines.
 - **§4** has one card per tool.
 
-House rules for agents are in [CLAUDE.md](CLAUDE.md); every graphic uses the
+House rules for agents are in [CLAUDE.md](CLAUDE.md) (mirrored in [AGENTS.md](AGENTS.md)); every graphic uses the
 [TripleOneBars design system](design/tripleonebars/README.md) unless the user says otherwise.
+
+**Default drop-in workflow ([PLAYBOOK.md §3.G](PLAYBOOK.md)):** attaching video(s) + an SRT file starts editing
+immediately into **2 finished 1080×1920 30 fps Instagram Reels** — **Jeff Nippard × TripleOneBars** and **Normal
+TripleOneBars** — complete with motion graphics, trendy visual/text/sound hooks, word-synced bilingual captions,
+transitions, Openverse SFX & background music, overlays, and safe-zone QA.
 
 ## Make a reel: which tool for which job
 

@@ -33,7 +33,7 @@ def work(media_root):
 
 
 def nums(d):
-    return sorted(int(p.stem) for p in d.glob("*.*"))
+    return sorted(int(p.stem) for p in d.glob("*.*") if p.stem.isdigit())
 
 
 def test_has_zscale_parses_filter_listing():

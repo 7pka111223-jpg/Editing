@@ -39,7 +39,7 @@ def test_board_stills(tmp_path, media_root):
     out = storyboard.board(fixture_reel(tmp_path), projects_root=proj)
     d = media_root / "boardfix" / "storyboard"
     assert out == d / "index.html"
-    assert len(list(d.glob("beat-*.png"))) == 2
+    assert len([p for p in d.glob("beat-*.png") if not p.name.startswith("._")]) == 2
     html = out.read_text(encoding="utf-8")
     assert "STOP DOING THIS" in html and "impact" in html and "Schoenfeld" in html
     assert "figure" in html and "no track file" in html
